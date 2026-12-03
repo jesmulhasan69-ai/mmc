@@ -37,26 +37,15 @@
                 theme_color: "#4f46e5",
                 orientation: "portrait",
                 icons: [
-                    {
-                        src: iconDataUrl,
-                        sizes: "192x192",
-                        type: "image/svg+xml",
-                        purpose: "any maskable"
-                    },
-                    {
-                        src: iconDataUrl,
-                        sizes: "512x512",
-                        type: "image/svg+xml",
-                        purpose: "any maskable"
-                    }
+                    { src: iconDataUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                    { src: iconDataUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
                 ]
             };
 
             const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-            const manifestUrl = URL.createObjectURL(manifestBlob);
             const manifestEl = document.createElement('link');
             manifestEl.rel = 'manifest';
-            manifestEl.href = manifestUrl;
+            manifestEl.href = URL.createObjectURL(manifestBlob);
             document.head.appendChild(manifestEl);
         })();
     </script>
@@ -68,15 +57,15 @@
         .menu-pad { transition: all 0.3s ease; }
         .menu-pad:hover { background-color: #4f46e5; color: white; transform: translateX(5px); }
 
-        .view-section { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .view-section { display: none; animation: fadeIn 0.25s ease-in-out; }
         .view-section.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
         input, select, textarea { background-color: #1e293b; color: #f8fafc; border-color: #334155; }
         input:focus, select:focus, textarea:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 2px rgba(99,102,241,0.5); }
 
-        #toast { visibility: hidden; min-width: 250px; background-color: #10b981; color: #fff; text-align: center; border-radius: 8px; padding: 16px; position: fixed; z-index: 1000; left: 50%; bottom: 30px; font-size: 17px; transform: translateX(-50%); box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
-        #toast.show { visibility: visible; animation: fadeinToast 0.5s, fadeoutToast 0.5s 2.5s; }
+        #toast { visibility: hidden; min-width: 250px; background-color: #10b981; color: #fff; text-align: center; border-radius: 8px; padding: 14px 18px; position: fixed; z-index: 1000; left: 50%; bottom: 30px; font-size: 16px; transform: translateX(-50%); box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
+        #toast.show { visibility: visible; animation: fadeinToast 0.3s, fadeoutToast 0.4s 2.4s; }
         @keyframes fadeinToast { from { bottom: 0; opacity: 0; } to { bottom: 30px; opacity: 1; } }
         @keyframes fadeoutToast { from { bottom: 30px; opacity: 1; } to { bottom: 0; opacity: 0; } }
 
@@ -853,6 +842,7 @@
 
         let lastSavedDataString = null;
         let isSyncing = false;
+        let hasUnsavedChanges = false;
         let today = new Date().toISOString().split('T')[0];
 
         let appData = {
@@ -871,35 +861,86 @@
             bkashProfitReports: []
         };
 
+        function sanitizeAppData(raw) {
+            if (!raw || typeof raw !== 'object') return;
+            if (Array.isArray(raw.admins)) appData.admins = raw.admins;
+            if (Array.isArray(raw.capital)) appData.capital = raw.capital.map(i => ({ ...i, transactions: Array.isArray(i.transactions) ? i.transactions : [] }));
+            if (Array.isArray(raw.transaction)) appData.transaction = raw.transaction.map(i => ({ ...i, transactions: Array.isArray(i.transactions) ? i.transactions : [] }));
+            if (Array.isArray(raw.denadar)) appData.denadar = raw.denadar.map(i => ({ ...i, transactions: Array.isArray(i.transactions) ? i.transactions : [] }));
+            if (Array.isArray(raw.expense)) appData.expense = raw.expense.map(i => ({ ...i, transactions: Array.isArray(i.transactions) ? i.transactions : [] }));
+            if (Array.isArray(raw.sim)) appData.sim = raw.sim.map(i => ({ ...i, amount: Number(i.amount) || 0, isEditing: false }));
+            if (Array.isArray(raw.cash)) appData.cash = raw.cash.map(i => ({ ...i, amount: Number(i.amount) || 0, isEditing: false }));
+            if (Array.isArray(raw.bank)) appData.bank = raw.bank.map(i => ({ ...i, amount: Number(i.amount) || 0, isEditing: false }));
+            if (Array.isArray(raw.baki)) appData.baki = raw.baki.map(c => ({ ...c, transactions: Array.isArray(c.transactions) ? c.transactions : [] }));
+            if (Array.isArray(raw.mcTransactions)) appData.mcTransactions = raw.mcTransactions;
+            if (Array.isArray(raw.shortList)) appData.shortList = raw.shortList;
+            if (Array.isArray(raw.bkashExpense)) appData.bkashExpense = raw.bkashExpense;
+            if (Array.isArray(raw.bkashProfitReports)) appData.bkashProfitReports = raw.bkashProfitReports;
+        }
+
+        function saveLocalSnapshot() {
+            try {
+                const str = JSON.stringify(appData);
+                localStorage.setItem('cachedAppData', str);
+                hasUnsavedChanges = true;
+            } catch (e) {
+                console.error("Local Save Error:", e);
+            }
+        }
+
+        async function pushToCloudNow() {
+            if (isSyncing) return;
+            const currentDataString = JSON.stringify(appData);
+            if (lastSavedDataString === currentDataString && !hasUnsavedChanges) return;
+
+            isSyncing = true;
+            updateSyncUI('syncing');
+            try {
+                const res = await fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ data: appData })
+                });
+                const json = await res.json();
+                if (json && json.status === 'success') {
+                    lastSavedDataString = currentDataString;
+                    hasUnsavedChanges = false;
+                    localStorage.setItem('cachedAppData', currentDataString);
+                    updateSyncUI('connected');
+                } else {
+                    updateSyncUI('error');
+                }
+            } catch (err) {
+                console.log("Sync Error:", err);
+                updateSyncUI('error');
+            } finally {
+                isSyncing = false;
+            }
+        }
+
         if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             const swCode = `
-                const CACHE_NAME = 'mmc-app-cache-v1';
-                self.addEventListener('install', (event) => {
-                    self.skipWaiting();
-                });
-                self.addEventListener('activate', (event) => {
-                    event.waitUntil(self.clients.claim());
-                });
-                self.addEventListener('fetch', (event) => {
-                    if (event.request.method !== 'GET') return;
-                    event.respondWith(
-                        fetch(event.request).catch(() => caches.match(event.request))
-                    );
+                self.addEventListener('install', (e) => self.skipWaiting());
+                self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+                self.addEventListener('fetch', (e) => {
+                    if (e.request.method !== 'GET') return;
+                    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
                 });
             `;
             const swBlob = new Blob([swCode], { type: 'application/javascript' });
-            const swUrl = URL.createObjectURL(swBlob);
-            navigator.serviceWorker.register(swUrl).catch(() => {});
+            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
         }
 
         async function loadInitialData() {
             let cached = localStorage.getItem('cachedAppData');
+            let hadLocalCache = false;
             if (cached) {
                 try {
                     let parsedCache = JSON.parse(cached);
                     if (parsedCache && typeof parsedCache === 'object') {
-                        appData = { ...appData, ...parsedCache };
+                        sanitizeAppData(parsedCache);
                         lastSavedDataString = JSON.stringify(appData);
+                        hadLocalCache = true;
                     }
                 } catch (e) {}
             }
@@ -913,9 +954,8 @@
 
             document.getElementById('initialLoader').style.display = 'none';
             updateUI();
-
-            if (document.getElementById('mcTableBody')) renderMcLedger();
-            if (document.getElementById('shortListUl')) renderShortList();
+            renderMcLedger();
+            renderShortList();
             generateBkashReport();
 
             try {
@@ -923,17 +963,19 @@
                 let res = await fetch(WEB_APP_URL);
                 let json = await res.json();
 
-                if (json && Object.keys(json).length > 0 && (json.capital || json.baki || json.mcTransactions)) {
-                    appData = { ...appData, ...json };
+                if (!hasUnsavedChanges && json && Object.keys(json).length > 0 && (json.capital || json.baki || json.mcTransactions)) {
+                    sanitizeAppData(json);
                     localStorage.setItem('cachedAppData', JSON.stringify(appData));
-                }
-                lastSavedDataString = JSON.stringify(appData);
-                updateSyncUI('connected');
+                    lastSavedDataString = JSON.stringify(appData);
 
-                updateUI();
-                if (document.getElementById('mcTableBody')) renderMcLedger();
-                if (document.getElementById('shortListUl')) renderShortList();
-                generateBkashReport();
+                    updateUI();
+                    renderMcLedger();
+                    renderShortList();
+                    generateBkashReport();
+                } else if (!hadLocalCache) {
+                    lastSavedDataString = JSON.stringify(appData);
+                }
+                updateSyncUI('connected');
             } catch (err) {
                 console.error("Background Loading Error: ", err);
                 updateSyncUI('error');
@@ -941,34 +983,10 @@
         }
 
         setInterval(() => {
-            let currentDataString = JSON.stringify(appData);
-            if (lastSavedDataString !== currentDataString && lastSavedDataString !== null && !isSyncing) {
-                isSyncing = true;
-                updateSyncUI('syncing');
-
-                fetch(WEB_APP_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ data: appData })
-                })
-                .then(res => res.json())
-                .then(res => {
-                    if (res.status === 'success') {
-                        lastSavedDataString = currentDataString;
-                        localStorage.setItem('cachedAppData', currentDataString);
-                        updateSyncUI('connected');
-                    } else {
-                        updateSyncUI('error');
-                    }
-                    isSyncing = false;
-                })
-                .catch(err => {
-                    console.log("Sync Error: ", err);
-                    updateSyncUI('error');
-                    isSyncing = false;
-                });
+            if (hasUnsavedChanges || (lastSavedDataString !== null && lastSavedDataString !== JSON.stringify(appData))) {
+                pushToCloudNow();
             }
-        }, 3000);
+        }, 2500);
 
         function updateSyncUI(status) {
             let dot = document.getElementById('syncDot');
@@ -989,12 +1007,12 @@
         let currentBakiCustomerId = null;
 
         function getLedgerBal(item) {
-            if (!item.transactions) return 0;
-            return item.transactions.reduce((t, tr) => tr.type === 'dr' ? t + Number(tr.amount) : t - Number(tr.amount), 0);
+            if (!item || !Array.isArray(item.transactions)) return 0;
+            return item.transactions.reduce((t, tr) => tr.type === 'dr' ? t + (Number(tr.amount) || 0) : t - (Number(tr.amount) || 0), 0);
         }
         function getCatTotal(cat) {
-            if (!appData[cat]) return 0;
-            return appData[cat].reduce((s, i) => s + (['sim', 'cash', 'bank'].includes(cat) ? Number(i.amount || 0) : getLedgerBal(i)), 0);
+            if (!Array.isArray(appData[cat])) return 0;
+            return appData[cat].reduce((s, i) => s + (['sim', 'cash', 'bank'].includes(cat) ? (Number(i.amount) || 0) : getLedgerBal(i)), 0);
         }
         function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); }
         function toggleDropdown(id) { document.getElementById(id).classList.toggle('hidden'); }
@@ -1016,53 +1034,67 @@
             let t = document.getElementById("toast");
             t.innerText = msg;
             t.className = "show";
-            setTimeout(() => t.className = "", 3000);
+            setTimeout(() => t.className = "", 2800);
         }
 
         function toggleSimpleEdit(type, id) {
             let s = appData[type].find(x => x.id === id);
+            if (!s) return;
             s.isEditing = !s.isEditing;
             updateUI();
         }
         function saveSimpleAmt(type, id, val) {
             let s = appData[type].find(x => x.id === id);
-            s.amount = Number(val);
+            if (!s) return;
+            s.amount = Number(val) || 0;
             s.isEditing = false;
+            saveLocalSnapshot();
             updateUI();
+            pushToCloudNow();
+            showToast("আপডেট হয়েছে!");
         }
 
         function addMcTransaction() {
             let d = document.getElementById('mcDate').value,
                 t = document.getElementById('mcType').value,
-                a = document.getElementById('mcAmount').value,
+                a = Number(document.getElementById('mcAmount').value) || 0,
                 n = document.getElementById('mcNote').value;
-            if (!d || !a) return showToast("তারিখ এবং পরিমাণ দিন!");
-            appData.mcTransactions.push({ id: Date.now(), date: d, type: t, amount: Number(a), note: n });
+            if (!d || a <= 0) return showToast("তারিখ এবং সঠিক পরিমাণ দিন!");
+            appData.mcTransactions.push({ id: Date.now(), date: d, type: t, amount: a, note: n });
             document.getElementById('mcAmount').value = '';
             document.getElementById('mcNote').value = '';
+            saveLocalSnapshot();
             renderMcLedger();
             updateUI();
+            pushToCloudNow();
             showToast("সেভ হয়েছে!");
         }
         function deleteMcTransaction(id) {
             if (confirm("ডিলিট করবেন?")) {
                 appData.mcTransactions = appData.mcTransactions.filter(t => t.id !== id);
+                saveLocalSnapshot();
                 renderMcLedger();
                 updateUI();
+                pushToCloudNow();
             }
         }
         function renderMcLedger() {
             let f = document.getElementById('mcFilterMonth').value,
                 tb = document.getElementById('mcTableBody'),
                 b = 0;
+            if (!tb) return;
             tb.innerHTML = '';
-            let s = [...appData.mcTransactions].sort((x, y) => new Date(x.date) - new Date(y.date));
+            let s = [...appData.mcTransactions].sort((x, y) => {
+                let diff = new Date(x.date) - new Date(y.date);
+                return diff !== 0 ? diff : x.id - y.id;
+            });
             s.forEach(t => {
+                let amt = Number(t.amount) || 0;
                 let isDr = t.type === 'MC SALE';
-                b += isDr ? t.amount : -t.amount;
+                b += isDr ? amt : -amt;
                 if (f && !t.date.startsWith(f)) return;
                 tb.innerHTML += `<tr><td class="px-4 py-3">${t.date}</td><td><span class="font-bold block">${t.type}</span><span class="text-xs text-slate-500">${t.note || ''}</span></td>
-                <td class="text-right text-emerald-400">${isDr ? '+' + t.amount : '-'}</td><td class="text-right text-pink-400">${!isDr ? '-' + t.amount : '-'}</td>
+                <td class="text-right text-emerald-400">${isDr ? '+' + amt : '-'}</td><td class="text-right text-pink-400">${!isDr ? '-' + amt : '-'}</td>
                 <td class="text-right font-bold text-white">৳${b}</td><td class="text-center"><button onclick="deleteMcTransaction(${t.id})" class="text-slate-500 hover:text-red-500"><i class="fas fa-trash"></i></button></td></tr>`;
             });
         }
@@ -1077,19 +1109,29 @@
             document.getElementById('medName').value = '';
             document.getElementById('medQty').value = '';
             document.getElementById('medPrice').value = '';
+            saveLocalSnapshot();
             renderShortList();
             updateUI();
+            pushToCloudNow();
+        }
+        function removeShortListItem(id) {
+            appData.shortList = appData.shortList.filter(x => x.id !== id);
+            saveLocalSnapshot();
+            renderShortList();
+            updateUI();
+            pushToCloudNow();
         }
         function renderShortList() {
             let f = document.getElementById('shortListDate').value,
                 ul = document.getElementById('shortListUl');
+            if (!ul) return;
             ul.innerHTML = '';
             document.getElementById('displayShortListDate').innerText = f;
             (f ? appData.shortList.filter(i => i.date === f) : appData.shortList).forEach((i, idx) => {
                 let priceHtml = i.price ? `৳${i.price}` : '';
                 ul.innerHTML += `<li class="flex justify-between items-end border-b-2 border-dotted border-slate-300 pb-1">
                     <span><span class="font-bold text-base">${idx + 1}. ${i.name}</span> <span class="font-medium text-sm ml-2">- ${i.qty} pcs</span></span>
-                    <div class="flex items-center gap-3"><span class="font-bold text-base">${priceHtml}</span><button onclick="appData.shortList=appData.shortList.filter(x=>x.id!==${i.id});renderShortList();updateUI();" class="text-slate-400 hover:text-red-500 no-print"><i class="fas fa-times"></i></button></div>
+                    <div class="flex items-center gap-3"><span class="font-bold text-base">${priceHtml}</span><button onclick="removeShortListItem(${i.id})" class="text-slate-400 hover:text-red-500 no-print"><i class="fas fa-times"></i></button></div>
                 </li>`;
             });
         }
@@ -1123,16 +1165,16 @@
         function closeNewCustomerModal() { document.getElementById('newCustomerModal').classList.add('hidden'); }
 
         function addNewBakiCustomer() {
-            let n = document.getElementById('newCustomerName').value;
-            let m = document.getElementById('newCustomerMobile').value;
-            let a = document.getElementById('newCustomerAddress').value;
+            let n = document.getElementById('newCustomerName').value.trim();
+            let m = document.getElementById('newCustomerMobile').value.trim();
+            let a = document.getElementById('newCustomerAddress').value.trim();
             let bal = Number(document.getElementById('newCustomerBalance').value) || 0;
 
             if (!n) return showToast("নাম দিন!");
             let newCustomer = { id: Date.now(), name: n, mobile: m, address: a, transactions: [] };
 
             if (bal > 0) {
-                newCustomer.transactions.push({ id: Date.now(), date: today, details: 'পূর্বের বকেয়া (ওপেনিং ব্যালেন্স)', type: 'dr', amount: bal });
+                newCustomer.transactions.push({ id: Date.now() + 1, date: today, details: 'পূর্বের বকেয়া (ওপেনিং ব্যালেন্স)', type: 'dr', amount: bal });
             }
 
             appData.baki.unshift(newCustomer);
@@ -1141,13 +1183,16 @@
             document.getElementById('newCustomerAddress').value = '';
             document.getElementById('newCustomerBalance').value = '';
             closeNewCustomerModal();
+            saveLocalSnapshot();
             updateUI();
+            pushToCloudNow();
             showToast("কাস্টমার সেভড!");
         }
 
         function openBakiLedger(id) {
             currentBakiCustomerId = id;
             let c = appData.baki.find(x => x.id === id);
+            if (!c) return;
             document.getElementById('bakiLedgerTitle').innerText = c.name;
             document.getElementById('pdfCustomerName').innerText = c.name;
             document.getElementById('bakiLedgerPhone').innerText = c.mobile || 'N/A';
@@ -1167,26 +1212,32 @@
             renderBakiTable(c);
             document.getElementById('bakiLedgerModal').classList.remove('hidden');
         }
-        function closeBakiLedger() { document.getElementById('bakiLedgerModal').classList.add('hidden'); updateUI(); }
+        function closeBakiLedger() {
+            document.getElementById('bakiLedgerModal').classList.add('hidden');
+            updateUI();
+        }
 
         function saveBakiTransaction(t) {
             let d = document.getElementById('bakiDate').value,
-                det = document.getElementById('bakiDetails').value,
-                a = document.getElementById('bakiAmount').value,
+                det = document.getElementById('bakiDetails').value.trim(),
+                a = Number(document.getElementById('bakiAmount').value) || 0,
                 e = document.getElementById('bakiEditId').value;
             let smsChecked = document.getElementById('bakiSmsCheckbox').checked;
-            if (!d || !det || !a) return showToast("সব তথ্য দিন!");
+            if (!d || !det || a <= 0) return showToast("সব তথ্য সঠিকভাবে দিন!");
             let c = appData.baki.find(x => x.id === currentBakiCustomerId);
+            if (!c) return;
 
             if (e) {
                 let targetTr = c.transactions.find(x => x.id == e);
-                targetTr.date = d;
-                targetTr.details = det;
-                targetTr.amount = Number(a);
-                targetTr.type = t;
+                if (targetTr) {
+                    targetTr.date = d;
+                    targetTr.details = det;
+                    targetTr.amount = a;
+                    targetTr.type = t;
+                }
                 showToast("এডিট করা হয়েছে!");
             } else {
-                c.transactions.push({ id: Date.now(), date: d, details: det, type: t, amount: Number(a) });
+                c.transactions.push({ id: Date.now(), date: d, details: det, type: t, amount: a });
                 appData.baki = [c, ...appData.baki.filter(x => x.id !== currentBakiCustomerId)];
                 showToast("সেভ হয়েছে!");
             }
@@ -1200,10 +1251,16 @@
             document.getElementById('bakiDetails').value = '';
             document.getElementById('bakiAmount').value = '';
             document.getElementById('bakiFormTitle').innerHTML = '<i class="fas fa-plus-circle mr-2 text-indigo-400"></i>নতুন লেনদেন';
+            saveLocalSnapshot();
             renderBakiTable(c);
+            updateUI();
+            pushToCloudNow();
         }
         function editBakiTransaction(id) {
-            let tr = appData.baki.find(x => x.id === currentBakiCustomerId).transactions.find(x => x.id == id);
+            let c = appData.baki.find(x => x.id === currentBakiCustomerId);
+            if (!c) return;
+            let tr = c.transactions.find(x => x.id == id);
+            if (!tr) return;
             document.getElementById('bakiEditId').value = id;
             document.getElementById('bakiDate').value = tr.date;
             document.getElementById('bakiDetails').value = tr.details;
@@ -1213,8 +1270,12 @@
         function deleteBakiTransaction(id) {
             if (confirm("ডিলিট?")) {
                 let cust = appData.baki.find(x => x.id === currentBakiCustomerId);
+                if (!cust) return;
                 cust.transactions = cust.transactions.filter(x => x.id !== id);
+                saveLocalSnapshot();
                 renderBakiTable(cust);
+                updateUI();
+                pushToCloudNow();
                 showToast("মুছে ফেলা হয়েছে!");
             }
         }
@@ -1229,8 +1290,9 @@
             });
 
             let computedRows = chronological.map(t => {
-                b += t.type === 'dr' ? Number(t.amount) : -Number(t.amount);
-                return { ...t, runningBal: b };
+                let amt = Number(t.amount) || 0;
+                b += t.type === 'dr' ? amt : -amt;
+                return { ...t, amount: amt, runningBal: b };
             });
 
             let filteredRows = computedRows.filter(t => {
@@ -1261,23 +1323,18 @@
             document.getElementById('pdfTotalDue').innerText = `৳ ${Math.abs(finalBal).toLocaleString()} ${finalBal >= 0 ? '(বকেয়া)' : '(জমা)'}`;
         }
 
-        function openBakiPdfDrawer() {
-            document.getElementById('bakiPdfDrawer').classList.toggle('hidden');
-        }
-        function closeBakiPdfDrawer() {
-            document.getElementById('bakiPdfDrawer').classList.add('hidden');
-        }
+        function openBakiPdfDrawer() { document.getElementById('bakiPdfDrawer').classList.toggle('hidden'); }
+        function closeBakiPdfDrawer() { document.getElementById('bakiPdfDrawer').classList.add('hidden'); }
         function filterBakiLedgerForPdf() {
             let c = appData.baki.find(x => x.id === currentBakiCustomerId);
-            let fromD = document.getElementById('pdfFilterFromDate').value;
-            let toD = document.getElementById('pdfFilterToDate').value;
-            renderBakiTable(c, fromD, toD);
+            if (!c) return;
+            renderBakiTable(c, document.getElementById('pdfFilterFromDate').value, document.getElementById('pdfFilterToDate').value);
         }
         function resetBakiPdfFilter() {
             document.getElementById('pdfFilterFromDate').value = '';
             document.getElementById('pdfFilterToDate').value = '';
             let c = appData.baki.find(x => x.id === currentBakiCustomerId);
-            renderBakiTable(c);
+            if (c) renderBakiTable(c);
         }
         function generateFilteredBakiPDF() {
             const element = document.getElementById('printableBakiLedger');
@@ -1349,6 +1406,15 @@
             }
         }
 
+        function deleteBakiCustomer(id) {
+            if (confirm('কাস্টমারটি মুছতে চান?')) {
+                appData.baki = appData.baki.filter(x => x.id !== id);
+                saveLocalSnapshot();
+                updateUI();
+                pushToCloudNow();
+            }
+        }
+
         function updateBakiCustomerList() {
             let searchTerm = document.getElementById('bakiCustomerSearch').value.toLowerCase();
             let amtFilter = Number(document.getElementById('bakiAmountSearch').value) || 0;
@@ -1369,7 +1435,7 @@
                     if (dayTrans.length === 0) {
                         showCustomer = false;
                     } else {
-                        dayTrans.forEach(t => { if (t.type === 'dr') dateSpecificDue += t.amount; });
+                        dayTrans.forEach(t => { if (t.type === 'dr') dateSpecificDue += (Number(t.amount) || 0); });
                     }
                 }
 
@@ -1394,7 +1460,7 @@
 
                     bakiListEl.innerHTML += `<div class="bg-slate-800 p-5 rounded-2xl shadow-lg border border-slate-700 flex justify-between items-center cursor-pointer hover:border-indigo-500 transition" onclick="openBakiLedger(${c.id})">
                         <div><div class="font-bold text-white text-lg">${c.name} <span class="text-xs text-slate-500 font-normal ml-2">${c.mobile || ''}</span></div><div class="text-xs text-slate-400 mt-1"><i class="fas fa-map-marker-alt mr-1"></i>${c.address || ''}</div>${dateDueHtml}</div>
-                        <div class="flex gap-4 items-center"><div class="text-xl font-bold ${colorClass}">৳${Math.abs(bal).toLocaleString()} <span class="text-xs font-normal">${statusText}</span></div><button onclick="event.stopPropagation(); if(confirm('কাস্টমারটি মুছতে চান?')){ appData.baki = appData.baki.filter(x=>x.id!==${c.id}); updateUI(); }" class="text-slate-500 hover:text-red-500 p-2"><i class="fas fa-trash"></i></button></div></div>`;
+                        <div class="flex gap-4 items-center"><div class="text-xl font-bold ${colorClass}">৳${Math.abs(bal).toLocaleString()} <span class="text-xs font-normal">${statusText}</span></div><button onclick="event.stopPropagation(); deleteBakiCustomer(${c.id});" class="text-slate-500 hover:text-red-500 p-2"><i class="fas fa-trash"></i></button></div></div>`;
                 }
             });
 
@@ -1413,25 +1479,37 @@
 
         function addDynamicKhat() {
             let t = document.getElementById('settingCategoryType').value,
-                n = document.getElementById('settingKhatName').value,
+                n = document.getElementById('settingKhatName').value.trim(),
                 a = Number(document.getElementById('settingInitialBalance').value) || 0;
             if (!n) return showToast("নাম দিন!");
             let obj = { id: Date.now(), name: n, isEditing: false };
             if (['sim', 'cash', 'bank'].includes(t)) obj.amount = a;
             else {
                 obj.transactions = [];
-                if (a > 0) obj.transactions.push({ id: Date.now(), date: today, details: 'Opening', type: 'dr', amount: a });
+                if (a > 0) obj.transactions.push({ id: Date.now() + 1, date: today, details: 'Opening', type: 'dr', amount: a });
             }
             appData[t].push(obj);
             document.getElementById('settingKhatName').value = '';
             document.getElementById('settingInitialBalance').value = '';
-            showToast("খাত যুক্ত হয়েছে!");
+            saveLocalSnapshot();
             updateUI();
+            pushToCloudNow();
+            showToast("খাত যুক্ত হয়েছে!");
+        }
+
+        function deleteKhatItem(type, id) {
+            if (confirm('Delete?')) {
+                appData[type] = appData[type].filter(x => x.id !== id);
+                saveLocalSnapshot();
+                updateUI();
+                pushToCloudNow();
+            }
         }
 
         function openLedger(t, id) {
             currentLedgerView = { type: t, id: id };
             let i = appData[t].find(x => x.id === id);
+            if (!i) return;
 
             let catName = t === 'transaction' ? 'বিকাশ লেনদেন' : (t === 'capital' ? 'বিকাশ মূলধন' : (t === 'denadar' ? 'A/R-দেনাদার' : 'লেজার'));
             document.getElementById('ledgerCategoryName').innerText = catName;
@@ -1451,41 +1529,50 @@
             document.getElementById('ledgerModal').classList.remove('hidden');
         }
 
-        function closeLedger() { document.getElementById('ledgerModal').classList.add('hidden'); updateUI(); }
+        function closeLedger() {
+            document.getElementById('ledgerModal').classList.add('hidden');
+            updateUI();
+        }
 
         function addLedgerTransaction() {
             let { type, id } = currentLedgerView,
                 d = document.getElementById('ledgerDate').value,
-                det = document.getElementById('ledgerDetails').value,
-                amt = document.getElementById('ledgerAmount').value,
+                det = document.getElementById('ledgerDetails').value.trim(),
+                amt = Number(document.getElementById('ledgerAmount').value) || 0,
                 trt = document.getElementById('ledgerType').value;
             let editId = document.getElementById('genLedgerEditId').value;
-            if (!d || !amt) return;
+            if (!d || amt <= 0) return showToast("তারিখ এবং সঠিক পরিমাণ দিন!");
 
             let item = appData[type].find(x => x.id === id);
+            if (!item) return;
             if (editId) {
                 let tr = item.transactions.find(x => x.id == editId);
                 if (tr) {
                     tr.date = d;
                     tr.details = det;
                     tr.type = trt;
-                    tr.amount = Number(amt);
+                    tr.amount = amt;
                     showToast("এডিট করা হয়েছে!");
                 }
             } else {
-                item.transactions.push({ id: Date.now(), date: d, details: det, type: trt, amount: Number(amt) });
+                item.transactions.push({ id: Date.now(), date: d, details: det, type: trt, amount: amt });
                 showToast("সেভ হয়েছে!");
             }
-            renderLedger(item);
             document.getElementById('genLedgerEditId').value = '';
             document.getElementById('ledgerAmount').value = '';
             document.getElementById('ledgerDetails').value = '';
             document.getElementById('genLedgerSaveBtn').innerText = 'Save';
+            saveLocalSnapshot();
+            renderLedger(item);
+            updateUI();
+            pushToCloudNow();
         }
 
         function editGenLedgerTransaction(tId) {
             let item = appData[currentLedgerView.type].find(x => x.id === currentLedgerView.id);
+            if (!item) return;
             let tr = item.transactions.find(x => x.id == tId);
+            if (!tr) return;
             document.getElementById('genLedgerEditId').value = tr.id;
             document.getElementById('ledgerDate').value = tr.date;
             document.getElementById('ledgerDetails').value = tr.details;
@@ -1494,12 +1581,25 @@
             document.getElementById('genLedgerSaveBtn').innerText = 'Update';
         }
 
+        function deleteGenLedgerTransaction(itemId, tId) {
+            if (confirm('Delete?')) {
+                let item = appData[currentLedgerView.type].find(x => x.id === itemId);
+                if (!item) return;
+                item.transactions = item.transactions.filter(x => x.id !== tId);
+                saveLocalSnapshot();
+                renderLedger(item);
+                updateUI();
+                pushToCloudNow();
+            }
+        }
+
         function renderLedger(i) {
             let tb = document.getElementById('ledgerTableBody'), b = 0;
             tb.innerHTML = '';
             i.transactions.forEach(t => {
-                b += t.type === 'dr' ? t.amount : -t.amount;
-                tb.innerHTML += `<tr><td class="px-4 py-3">${t.date}</td><td>${t.details}</td><td class="text-right text-emerald-400">${t.type === 'dr' ? '+' + t.amount : '-'}</td><td class="text-right text-pink-400">${t.type === 'cr' ? '-' + t.amount : '-'}</td><td class="text-right font-bold text-white pdf-black">৳${b}</td><td class="text-center no-print"><button onclick="editGenLedgerTransaction(${t.id})" class="text-blue-400 mr-2"><i class="fas fa-pen"></i></button><button onclick="if(confirm('Delete?')){let item=appData['${currentLedgerView.type}'].find(x=>x.id===${i.id});item.transactions=item.transactions.filter(x=>x.id!==${t.id});renderLedger(item);}" class="text-red-500"><i class="fas fa-trash"></i></button></td></tr>`;
+                let amt = Number(t.amount) || 0;
+                b += t.type === 'dr' ? amt : -amt;
+                tb.innerHTML += `<tr><td class="px-4 py-3">${t.date}</td><td>${t.details}</td><td class="text-right text-emerald-400">${t.type === 'dr' ? '+' + amt : '-'}</td><td class="text-right text-pink-400">${t.type === 'cr' ? '-' + amt : '-'}</td><td class="text-right font-bold text-white pdf-black">৳${b}</td><td class="text-center no-print"><button onclick="editGenLedgerTransaction(${t.id})" class="text-blue-400 mr-2"><i class="fas fa-pen"></i></button><button onclick="deleteGenLedgerTransaction(${i.id}, ${t.id})" class="text-red-500"><i class="fas fa-trash"></i></button></td></tr>`;
             });
             document.getElementById('ledgerCurrentBalance').innerText = b;
             document.getElementById('pdfGenTotalBal').innerText = `৳ ${b.toLocaleString()}`;
@@ -1548,8 +1648,8 @@
 
                 if (monthTransactions.length > 0 || amtFilter > 0) {
                     monthTransactions.forEach(t => {
-                        if (t.type === 'dr') cp += Number(t.amount);
-                        else if (t.type === 'cr') cd += Number(t.amount);
+                        if (t.type === 'dr') cp += Number(t.amount) || 0;
+                        else if (t.type === 'cr') cd += Number(t.amount) || 0;
                     });
                     p += cp;
                     d += cd;
@@ -1565,9 +1665,10 @@
             let mMed = document.getElementById('reportMedMonth').value;
             let sl = 0, pr = 0, ex = 0;
             appData.mcTransactions.filter(t => t.date.startsWith(mMed)).forEach(t => {
-                if (t.type === 'MC SALE') sl += t.amount;
-                if (t.type === 'MC PURCHASE') pr += t.amount;
-                if (t.type === 'EXPENSE') ex += t.amount;
+                let amt = Number(t.amount) || 0;
+                if (t.type === 'MC SALE') sl += amt;
+                if (t.type === 'MC PURCHASE') pr += amt;
+                if (t.type === 'EXPENSE') ex += amt;
             });
             document.getElementById('reportMedSale').innerText = sl;
             document.getElementById('reportMedPurchase').innerText = pr;
@@ -1593,7 +1694,7 @@
         function getBkashProfit() {
             let cap = getCatTotal('capital'), sim = getCatTotal('sim'), trn = getCatTotal('transaction');
             let den = getCatTotal('denadar'), cash = getCatTotal('cash'), bnk = getCatTotal('bank');
-            let uttolon = (appData.bkashExpense || []).reduce((s, t) => s + t.amount, 0);
+            let uttolon = (appData.bkashExpense || []).reduce((s, t) => s + (Number(t.amount) || 0), 0);
             let totalOutstanding = sim + trn + den + cash + bnk + uttolon;
             return totalOutstanding - cap;
         }
@@ -1660,7 +1761,7 @@
                 let item = appData[type].find(x => x.id === id);
                 targetName = item.name;
                 if (['sim', 'cash', 'bank'].includes(type)) {
-                    item.amount = Number(item.amount) - adjAmount;
+                    item.amount = (Number(item.amount) || 0) - adjAmount;
                 } else {
                     item.transactions.push({ id: Date.now(), date: todayDate, details: "Profit Adjustment (Withdraw)", type: "cr", amount: adjAmount });
                 }
@@ -1668,19 +1769,31 @@
 
             appData.bkashProfitReports.push({ id: Date.now(), date: todayDate, amount: adjAmount, targetKhat: targetName });
 
+            saveLocalSnapshot();
             showToast(`প্রফিট ${targetName} খাত থেকে ৳${adjAmount} কমানো/এডজাস্ট করা হয়েছে!`);
             closeProfitModal();
             generateBkashReport();
             updateUI();
+            pushToCloudNow();
+        }
+
+        function deleteBkashProfitReport(id) {
+            if (confirm('প্রফিট রিপোর্ট মুছতে চান?')) {
+                appData.bkashProfitReports = appData.bkashProfitReports.filter(x => x.id !== id);
+                saveLocalSnapshot();
+                generateBkashReport();
+                pushToCloudNow();
+            }
         }
 
         function generateBkashReport() {
             let month = document.getElementById('reportBkashMonth').value,
                 tbody = document.getElementById('reportBkashTableBody');
+            if (!tbody) return;
             tbody.innerHTML = '';
             (appData.bkashProfitReports || []).filter(r => r.date.startsWith(month)).forEach(r => {
                 let targetLabel = r.targetKhat ? `(খাত: ${r.targetKhat})` : '';
-                tbody.innerHTML += `<tr><td class="px-4 py-3">${r.date}</td><td class="px-4 py-3 text-indigo-300">প্রফিট এডজাস্টমেন্ট <br/><span class="text-xs text-slate-400">${targetLabel}</span></td><td class="px-4 py-3 text-right text-pink-400 font-bold">- ${r.amount}</td><td class="px-4 py-3 text-right text-emerald-400 font-bold">+ ${r.amount}</td><td class="px-4 py-3 text-center text-slate-500"><button onclick="if(confirm('প্রফিট রিপোর্ট মুছতে চান?')){appData.bkashProfitReports=appData.bkashProfitReports.filter(x=>x.id!==${r.id});generateBkashReport();}" class="text-red-500"><i class="fas fa-trash"></i></button></td></tr>`;
+                tbody.innerHTML += `<tr><td class="px-4 py-3">${r.date}</td><td class="px-4 py-3 text-indigo-300">প্রফিট এডজাস্টমেন্ট <br/><span class="text-xs text-slate-400">${targetLabel}</span></td><td class="px-4 py-3 text-right text-pink-400 font-bold">- ${r.amount}</td><td class="px-4 py-3 text-right text-emerald-400 font-bold">+ ${r.amount}</td><td class="px-4 py-3 text-center text-slate-500"><button onclick="deleteBkashProfitReport(${r.id})" class="text-red-500"><i class="fas fa-trash"></i></button></td></tr>`;
             });
             if (tbody.innerHTML === '') tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-slate-500">এই মাসে কোনো প্রফিট হিসাব নেই</td></tr>`;
         }
@@ -1694,7 +1807,7 @@
 
             let cap = getCatTotal('capital'), sim = getCatTotal('sim'), trn = getCatTotal('transaction');
             let den = getCatTotal('denadar'), cash = getCatTotal('cash'), bnk = getCatTotal('bank');
-            let uttolon = (appData.bkashExpense || []).reduce((s, t) => s + t.amount, 0);
+            let uttolon = (appData.bkashExpense || []).reduce((s, t) => s + (Number(t.amount) || 0), 0);
 
             let totalOutstanding = sim + trn + den + cash + bnk + uttolon;
 
@@ -1726,17 +1839,18 @@
             let mcTotalBal = 0, ts = 0, tex = 0, tb = 0;
 
             appData.mcTransactions.forEach(t => {
-                if (t.type === 'MC SALE') mcTotalBal += t.amount;
-                else mcTotalBal -= t.amount;
+                let amt = Number(t.amount) || 0;
+                if (t.type === 'MC SALE') mcTotalBal += amt;
+                else mcTotalBal -= amt;
 
                 if (t.date === todayDate) {
-                    if (t.type === 'MC SALE') ts += t.amount;
-                    if (t.type === 'EXPENSE') tex += t.amount;
+                    if (t.type === 'MC SALE') ts += amt;
+                    if (t.type === 'EXPENSE') tex += amt;
                 }
             });
             document.getElementById('dashMedTotalBalance').innerText = mcTotalBal.toLocaleString();
 
-            appData.baki.forEach(c => c.transactions.filter(t => t.date === todayDate && t.type === 'dr').forEach(t => tb += t.amount));
+            appData.baki.forEach(c => c.transactions.filter(t => t.date === todayDate && t.type === 'dr').forEach(t => tb += (Number(t.amount) || 0)));
             document.getElementById('dashMedTodayBaki').innerText = tb.toLocaleString();
 
             let tp = (ts * 0.10) - tex;
@@ -1748,7 +1862,7 @@
             const rl = (t, id) => {
                 let el = document.getElementById(id);
                 if (!el) return;
-                el.innerHTML = appData[t].map(i => `<div class="bg-slate-800 p-5 rounded-xl border border-slate-700 flex justify-between items-center cursor-pointer hover:border-indigo-500" onclick="openLedger('${t}',${i.id})"><div><div class="font-bold text-white text-lg">${i.name}</div></div><div class="flex gap-4 items-center"><div class="text-xl font-bold text-indigo-400">৳${getLedgerBal(i)}</div><button onclick="event.stopPropagation();if(confirm('Delete?')){appData['${t}']=appData['${t}'].filter(x=>x.id!==${i.id});updateUI();}" class="text-red-500"><i class="fas fa-trash"></i></button></div></div>`).join('');
+                el.innerHTML = appData[t].map(i => `<div class="bg-slate-800 p-5 rounded-xl border border-slate-700 flex justify-between items-center cursor-pointer hover:border-indigo-500" onclick="openLedger('${t}',${i.id})"><div><div class="font-bold text-white text-lg">${i.name}</div></div><div class="flex gap-4 items-center"><div class="text-xl font-bold text-indigo-400">৳${getLedgerBal(i)}</div><button onclick="event.stopPropagation();deleteKhatItem('${t}', ${i.id});" class="text-red-500"><i class="fas fa-trash"></i></button></div></div>`).join('');
             };
             const rs = (t, id) => {
                 let el = document.getElementById(id);
@@ -1756,7 +1870,7 @@
                 el.innerHTML = appData[t].map(i => `<div class="bg-slate-800 p-5 rounded-xl border border-slate-700 flex justify-between items-center">
                     <div class="font-bold text-white text-lg">${i.name}</div>
                     <div class="flex items-center gap-2">
-                        ${i.isEditing ? `<input type="number" value="${i.amount}" class="w-24 bg-slate-900 border border-slate-600 rounded p-2 text-white" id="inp_${t}_${i.id}"><button onclick="saveSimpleAmt('${t}', ${i.id}, document.getElementById('inp_${t}_${i.id}').value)" class="bg-emerald-500 text-white px-3 py-2 rounded">Save</button>` : `<span class="text-xl text-indigo-400 font-bold mr-3">৳${i.amount}</span><button onclick="toggleSimpleEdit('${t}', ${i.id})" class="text-blue-400 mr-2"><i class="fas fa-edit"></i></button><button onclick="if(confirm('Delete?')){appData['${t}']=appData['${t}'].filter(x=>x.id!==${i.id});updateUI();}" class="text-red-500"><i class="fas fa-trash"></i></button>`}
+                        ${i.isEditing ? `<input type="number" value="${Number(i.amount) || 0}" class="w-24 bg-slate-900 border border-slate-600 rounded p-2 text-white" id="inp_${t}_${i.id}"><button onclick="saveSimpleAmt('${t}', ${i.id}, document.getElementById('inp_${t}_${i.id}').value)" class="bg-emerald-500 text-white px-3 py-2 rounded">Save</button>` : `<span class="text-xl text-indigo-400 font-bold mr-3">৳${Number(i.amount) || 0}</span><button onclick="toggleSimpleEdit('${t}', ${i.id})" class="text-blue-400 mr-2"><i class="fas fa-edit"></i></button><button onclick="deleteKhatItem('${t}', ${i.id});" class="text-red-500"><i class="fas fa-trash"></i></button>`}
                     </div></div>`).join('');
             };
 
