@@ -2,8 +2,10 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="description" content="মঈজুদ্দীন শাহ মেডিসিন এন্ড টেলিকম - বিকাশ, মেডিসিন ক্যাশ বুক, শর্ট লিস্ট ও ট্যালি খাতা হিসাব অ্যাপ">
     <title>মঈজুদ্দীন শাহ মেডিসিন এন্ড টেলিকম</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -34,7 +36,7 @@
                 scope: "./",
                 display: "standalone",
                 background_color: "#0f172a",
-                theme_color: "#4f46e5",
+                theme_color: "#0f172a",
                 orientation: "portrait",
                 icons: [
                     { src: iconDataUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
@@ -52,22 +54,22 @@
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
-        body { font-family: 'Hind Siliguri', sans-serif; background-color: #0f172a; color: #e2e8f0; }
+        body { font-family: 'Hind Siliguri', sans-serif; background-color: #0f172a; color: #e2e8f0; -webkit-tap-highlight-color: transparent; }
 
-        .menu-pad { transition: all 0.3s ease; }
-        .menu-pad:hover { background-color: #4f46e5; color: white; transform: translateX(5px); }
+        .menu-pad { transition: all 0.2s ease; }
+        .menu-pad:hover { background-color: #4f46e5; color: white; transform: translateX(4px); }
 
-        .view-section { display: none; animation: fadeIn 0.25s ease-in-out; }
+        .view-section { display: none; animation: fadeIn 0.2s ease-in-out; }
         .view-section.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
         input, select, textarea { background-color: #1e293b; color: #f8fafc; border-color: #334155; }
         input:focus, select:focus, textarea:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 2px rgba(99,102,241,0.5); }
 
-        #toast { visibility: hidden; min-width: 250px; background-color: #10b981; color: #fff; text-align: center; border-radius: 8px; padding: 14px 18px; position: fixed; z-index: 1000; left: 50%; bottom: 30px; font-size: 16px; transform: translateX(-50%); box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
-        #toast.show { visibility: visible; animation: fadeinToast 0.3s, fadeoutToast 0.4s 2.4s; }
-        @keyframes fadeinToast { from { bottom: 0; opacity: 0; } to { bottom: 30px; opacity: 1; } }
-        @keyframes fadeoutToast { from { bottom: 30px; opacity: 1; } to { bottom: 0; opacity: 0; } }
+        #toast { visibility: hidden; min-width: 240px; background-color: #10b981; color: #fff; text-align: center; border-radius: 12px; padding: 12px 18px; position: fixed; z-index: 1000; left: 50%; bottom: 78px; font-size: 15px; font-weight: 600; transform: translateX(-50%); box-shadow: 0 6px 16px rgba(0,0,0,0.45); }
+        #toast.show { visibility: visible; animation: fadeinToast 0.25s, fadeoutToast 0.35s 2.2s; }
+        @keyframes fadeinToast { from { bottom: 40px; opacity: 0; } to { bottom: 78px; opacity: 1; } }
+        @keyframes fadeoutToast { from { bottom: 78px; opacity: 1; } to { bottom: 40px; opacity: 0; } }
 
         #initialLoader { display: flex; position: fixed; inset: 0; background: #0f172a; z-index: 999999; justify-content: center; align-items: center; flex-direction: column; }
         .spinner { border: 4px solid rgba(255,255,255,0.1); border-left-color: #6366f1; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 15px auto; }
@@ -81,10 +83,13 @@
         .pdf-mode thead { background-color: #f1f5f9 !important; color: #0f172a !important; }
         .pdf-mode .pdf-black { color: #0f172a !important; }
 
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        .bottom-nav-btn.active-nav { color: #818cf8; }
+        .bottom-nav-btn.active-nav i { transform: translateY(-2px); }
 
         @media print {
             body * { visibility: hidden; }
@@ -94,7 +99,7 @@
         }
     </style>
 </head>
-<body class="h-screen flex overflow-hidden relative">
+<body class="h-screen flex overflow-hidden relative select-none md:select-auto">
 
     <!-- Initial Loading Screen -->
     <div id="initialLoader">
@@ -105,22 +110,22 @@
         </div>
     </div>
 
-    <!-- Sync Status Indicator -->
-    <div id="syncStatus" class="fixed top-20 md:top-4 right-4 z-[200] bg-slate-800 text-xs px-3 py-1.5 rounded-full border border-slate-600 shadow-lg text-slate-300 flex items-center gap-2 transition-all">
-        <div class="w-2 h-2 rounded-full bg-slate-500" id="syncDot"></div>
-        <span id="syncText">Connecting...</span>
-    </div>
+    <!-- Sidebar Backdrop for Mobile App Drawer -->
+    <div id="sidebarBackdrop" onclick="toggleSidebar()" class="hidden fixed inset-0 bg-black/60 z-40 md:hidden backdrop-blur-xs"></div>
 
-    <!-- Sidebar / 3-Dot Menu -->
-    <div id="sidebar" class="bg-slate-900 border-r border-slate-800 w-64 flex-shrink-0 flex flex-col transition-all duration-300 absolute md:relative z-50 h-full -translate-x-full md:translate-x-0 shadow-2xl">
+    <!-- Sidebar / App Drawer -->
+    <div id="sidebar" class="bg-slate-900 border-r border-slate-800 w-72 flex-shrink-0 flex flex-col transition-transform duration-300 fixed md:relative z-50 h-full -translate-x-full md:translate-x-0 shadow-2xl">
         <div class="p-5 bg-slate-950 flex justify-between items-center border-b border-slate-800">
-            <div>
-                <h1 class="text-lg font-bold text-indigo-400">মঈজুদ্দীন শাহ</h1>
-                <p class="text-xs text-slate-400">মেডিসিন এন্ড টেলিকম</p>
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-lg">M</div>
+                <div>
+                    <h1 class="text-base font-bold text-white leading-tight">মঈজুদ্দীন শাহ</h1>
+                    <p class="text-xs text-indigo-400">মেডিসিন এন্ড টেলিকম</p>
+                </div>
             </div>
-            <button onclick="toggleSidebar()" class="md:hidden text-slate-400 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+            <button onclick="toggleSidebar()" class="md:hidden text-slate-400 hover:text-white p-2"><i class="fas fa-times text-xl"></i></button>
         </div>
-        <div class="flex-1 overflow-y-auto p-4 space-y-2">
+        <div class="flex-1 overflow-y-auto p-4 space-y-2 pb-24">
 
             <a href="#" onclick="switchFromSidebar('dashboardView')" class="menu-pad block px-4 py-3 rounded-xl bg-slate-800/50 text-sm font-medium mb-2 border border-slate-700 hover:border-indigo-500"><i class="fas fa-chart-pie mr-3 text-emerald-400"></i>ড্যাশবোর্ড</a>
 
@@ -129,7 +134,7 @@
                     <span><i class="fas fa-wallet mr-3 text-pink-500"></i>bKash Business</span>
                     <i class="fas fa-chevron-down text-xs"></i>
                 </button>
-                <div id="bkashMenu" class="hidden pl-4 pr-2 py-2 space-y-2 bg-slate-900/50 rounded-b-xl mt-1 border-l-2 border-indigo-500 ml-2">
+                <div id="bkashMenu" class="pl-4 pr-2 py-2 space-y-2 bg-slate-900/50 rounded-b-xl mt-1 border-l-2 border-indigo-500 ml-2">
                     <a href="#" onclick="switchFromSidebar('bkashCapitalView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-coins mr-2 text-yellow-400"></i>বিকাশ মূলধন (Ledger)</a>
                     <a href="#" onclick="switchFromSidebar('bkashSimView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-sim-card mr-2 text-indigo-400"></i>সিমের তথ্য</a>
                     <a href="#" onclick="switchFromSidebar('bkashTransactionView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-exchange-alt mr-2 text-blue-400"></i>bKash Transaction (Ledger)</a>
@@ -144,7 +149,7 @@
                     <span><i class="fas fa-pills mr-3 text-blue-400"></i>Medicine Business</span>
                     <i class="fas fa-chevron-down text-xs"></i>
                 </button>
-                <div id="medicineMenu" class="hidden pl-4 pr-2 py-2 space-y-2 bg-slate-900/50 rounded-b-xl mt-1 border-l-2 border-indigo-500 ml-2">
+                <div id="medicineMenu" class="pl-4 pr-2 py-2 space-y-2 bg-slate-900/50 rounded-b-xl mt-1 border-l-2 border-indigo-500 ml-2">
                     <a href="#" onclick="switchFromSidebar('medicineCashBookView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-cash-register mr-2 text-teal-400"></i>ক্যাশ বুক (Ledger)</a>
                     <a href="#" onclick="switchFromSidebar('medicineShortListView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-list-ol mr-2 text-orange-400"></i>শর্ট লিস্ট প্যাড</a>
                 </div>
@@ -158,22 +163,30 @@
         </div>
     </div>
 
-    <!-- Main Content -->
+    <!-- Main App Container -->
     <div class="flex-1 flex flex-col w-full h-full relative bg-slate-900">
 
-        <div class="bg-slate-950 border-b border-slate-800 px-6 py-4 flex items-center justify-between z-10 shadow-md">
-            <div class="flex items-center gap-4">
-                <button onclick="toggleSidebar()" class="md:hidden text-slate-400 hover:text-indigo-400">
-                    <i class="fas fa-bars text-2xl"></i>
+        <!-- App Top Header -->
+        <div class="bg-slate-950 border-b border-slate-800 px-4 md:px-6 py-3 flex items-center justify-between z-20 shadow-md">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleSidebar()" class="md:hidden text-slate-300 hover:text-indigo-400 p-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                    <i class="fas fa-bars text-xl"></i>
                 </button>
                 <div>
-                    <h2 class="text-xl font-bold text-white">মঈজুদ্দীন শাহ <span class="text-indigo-500">মেডিসিন এন্ড টেলিকম</span></h2>
-                    <p class="text-xs text-slate-400">01816533969, 01690070909 | <i class="fas fa-map-marker-alt mr-1 text-pink-500"></i>পূর্ব গুমানমর্দ্দন, চৌমুহনী বাজার, চট্টগ্রাম</p>
+                    <h2 class="text-base md:text-xl font-bold text-white leading-tight">মঈজুদ্দীন শাহ <span class="text-indigo-400">মেডিসিন এন্ড টেলিকম</span></h2>
+                    <p class="text-[11px] md:text-xs text-slate-400">01816533969, 01690070909 | পূর্ব গুমানমর্দ্দন, চট্টগ্রাম</p>
                 </div>
             </div>
+
+            <!-- Instant Sync Status Pill -->
+            <button onclick="forceManualSync()" id="syncStatus" title="ক্লিক করে সিংক করুন" class="bg-slate-900 hover:bg-slate-800 text-xs px-3 py-1.5 rounded-full border border-slate-700 shadow-lg text-slate-200 flex items-center gap-2 transition-all shrink-0">
+                <div class="w-2.5 h-2.5 rounded-full bg-slate-500" id="syncDot"></div>
+                <span id="syncText" class="font-semibold">Loading...</span>
+            </button>
         </div>
 
-        <div class="flex-1 overflow-y-auto p-4 md:p-6 pb-20" id="mainContainer">
+        <!-- Scrollable App Body -->
+        <div class="flex-1 overflow-y-auto p-4 md:p-6 pb-28 md:pb-20" id="mainContainer">
 
             <!-- BAKI KHATA VIEW -->
             <div id="bakiKhataView" class="view-section">
@@ -596,7 +609,7 @@
                 <div id="bankList" class="space-y-4"></div>
             </div>
 
-            <!-- GENERAL LEDGER MODAL -->
+            <!-- GENERAL LEDGER MODAL (bKash Transaction, Capital, A/R) -->
             <div id="ledgerModal" class="hidden fixed inset-0 bg-slate-900/95 z-[100] flex flex-col p-4 md:p-10 backdrop-blur-sm overflow-y-auto">
                 <div class="max-w-4xl w-full mx-auto bg-slate-800 rounded-2xl shadow-2xl border border-slate-700 flex flex-col">
                     <div class="p-6 border-b border-slate-700 flex justify-between items-start bg-slate-800/80 rounded-t-2xl no-print">
@@ -606,27 +619,56 @@
                             <p class="text-sm text-slate-400 mt-2">বর্তমান ব্যালেন্স: <span class="text-xl font-bold text-emerald-400 ml-1">৳ <span id="ledgerCurrentBalance">0</span></span></p>
                         </div>
                         <div class="flex items-center gap-3">
-                            <button onclick="downloadGenLedgerPDF()" class="bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg px-4 py-2 font-bold transition flex items-center"><i class="fas fa-file-pdf mr-2"></i>Send PDF</button>
+                            <button onclick="openGenPdfDrawer()" class="bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg px-4 py-2 font-bold transition flex items-center"><i class="fas fa-file-pdf mr-2"></i>Send PDF</button>
                             <button onclick="closeLedger()" class="bg-slate-700 hover:bg-slate-600 text-white rounded-full w-10 h-10 flex items-center justify-center transition"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- DATE-WISE SEND PDF & MESSAGE DRAWER -->
+                    <div id="genPdfDrawer" class="hidden bg-slate-900 border-b border-indigo-500/40 p-5 no-print">
+                        <div class="flex justify-between items-center mb-3">
+                            <h4 class="font-bold text-indigo-400 text-sm"><i class="fas fa-calendar-check mr-2"></i>তারিখ অনুযায়ী PDF ও রিমাইন্ডার মেসেজ পাঠান</h4>
+                            <button onclick="closeGenPdfDrawer()" class="text-slate-400 hover:text-white text-sm"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">শুরুর তারিখ (From Date)</label>
+                                <input type="date" id="genPdfFilterFromDate" onchange="filterGenLedgerForPdf()" class="w-full border border-slate-600 p-2 rounded-lg text-sm bg-slate-800 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">শেষ তারিখ (To Date)</label>
+                                <input type="date" id="genPdfFilterToDate" onchange="filterGenLedgerForPdf()" class="w-full border border-slate-600 p-2 rounded-lg text-sm bg-slate-800 text-white">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="block text-xs text-slate-400 mb-1">কাস্টমারকে পাঠানোর মেসেজ (বাংলায় লিখুন)</label>
+                            <textarea id="genReminderMessage" rows="2" class="w-full border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-800 text-white">আপনার হিসাব চেক করে নিন, প্রয়োজনীয় ব্যবস্থা নিন।</textarea>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="generateFilteredGenPDF()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition"><i class="fas fa-file-pdf mr-2"></i>Download / Share PDF</button>
+                            <button onclick="sendGenWhatsAppMessage()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition"><i class="fab fa-whatsapp mr-2"></i>Send WhatsApp Message</button>
+                            <button onclick="resetGenPdfFilter()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold py-2.5 px-3 rounded-lg text-xs transition">সব দেখুন</button>
                         </div>
                     </div>
 
                     <div id="printableGenLedger" class="bg-slate-800 rounded-b-2xl">
                         <div class="hidden print-header bg-white p-6 border-b-2 border-indigo-600 text-slate-800">
                             <div class="text-center mb-4">
-                                <h2 class="text-2xl font-bold text-indigo-700">মঈজুদ্দীন শাহ মেডিসিন</h2>
+                                <h2 class="text-2xl font-bold text-indigo-700">মঈজুদ্দীন শাহ মেডিসিন এন্ড টেলিকম</h2>
                                 <p class="text-sm font-medium mt-1">পূর্ব গুমানমর্দ্দন, চৌমুহনী বাজার, চট্টগ্রাম</p>
                                 <p class="text-sm font-bold mt-1"><i class="fas fa-phone-alt mr-1"></i> 01816533969, 01690070909</p>
                             </div>
-                            <div class="flex justify-between border-t border-slate-300 pt-4">
+                            <div class="flex justify-between border-t border-slate-300 pt-4 text-sm">
                                 <div>
-                                    <p class="font-bold">খাতের নাম: <span id="pdfGenLedgerName" class="font-normal"></span></p>
+                                    <p class="font-bold">খাত: <span id="pdfGenLedgerName" class="font-normal"></span></p>
                                     <p class="font-bold">ক্যাটাগরি: <span id="pdfGenLedgerCat" class="font-normal"></span></p>
                                 </div>
-                                <div>
-                                    <p class="font-bold text-right">তারিখ: <span class="font-normal" id="pdfGenLedgerDate"></span></p>
+                                <div class="text-right">
+                                    <p class="font-bold">তারিখ: <span class="font-normal" id="pdfGenLedgerDate"></span></p>
+                                    <p class="font-bold text-indigo-700" id="pdfGenDateRangeText"></p>
                                 </div>
                             </div>
+                            <div id="pdfGenReminderNoteBox" class="mt-3 p-2.5 bg-amber-50 border border-amber-300 rounded text-xs font-semibold text-slate-800 text-center"></div>
                         </div>
 
                         <div class="p-6 bg-slate-850 border-b border-slate-700 no-print">
@@ -658,7 +700,7 @@
                                 <tbody id="ledgerTableBody" class="divide-y divide-slate-700/50 pdf-tbody"></tbody>
                             </table>
                             <div class="hidden print-footer text-right p-4 text-slate-800 font-bold text-lg mt-4 bg-slate-100 rounded-b-lg">
-                                মোট ব্যালেন্স: <span id="pdfGenTotalBal"></span>
+                                বর্তমান ব্যালেন্স: <span id="pdfGenTotalBal"></span>
                             </div>
                         </div>
                     </div>
@@ -830,7 +872,31 @@
 
         </div>
 
-        <div class="bg-slate-950 border-t border-slate-800 py-3 px-6 text-center text-xs text-slate-500 z-10 w-full shadow-inner no-print">
+        <!-- Mobile Bottom App Bar -->
+        <div class="md:hidden fixed bottom-0 left-0 right-0 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 flex justify-around items-center py-2 px-1 z-30 no-print shadow-2xl">
+            <button onclick="switchView('dashboardView')" data-nav="dashboardView" class="bottom-nav-btn active-nav flex flex-col items-center justify-center text-slate-400 hover:text-indigo-400 py-1 px-2 text-[11px] font-medium transition">
+                <i class="fas fa-home text-lg mb-0.5 transition-transform"></i>
+                <span>হোম</span>
+            </button>
+            <button onclick="switchView('bakiKhataView')" data-nav="bakiKhataView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-indigo-400 py-1 px-2 text-[11px] font-medium transition">
+                <i class="fas fa-book-open text-lg mb-0.5 transition-transform"></i>
+                <span>ট্যালি খাতা</span>
+            </button>
+            <button onclick="switchView('bkashTransactionView')" data-nav="bkashTransactionView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-indigo-400 py-1 px-2 text-[11px] font-medium transition">
+                <i class="fas fa-exchange-alt text-lg mb-0.5 transition-transform"></i>
+                <span>বিকাশ</span>
+            </button>
+            <button onclick="switchView('medicineCashBookView')" data-nav="medicineCashBookView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-indigo-400 py-1 px-2 text-[11px] font-medium transition">
+                <i class="fas fa-pills text-lg mb-0.5 transition-transform"></i>
+                <span>মেডিসিন</span>
+            </button>
+            <button onclick="switchView('reportView')" data-nav="reportView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-indigo-400 py-1 px-2 text-[11px] font-medium transition">
+                <i class="fas fa-file-invoice text-lg mb-0.5 transition-transform"></i>
+                <span>রিপোর্ট</span>
+            </button>
+        </div>
+
+        <div class="hidden md:block bg-slate-950 border-t border-slate-800 py-3 px-6 text-center text-xs text-slate-500 z-10 w-full shadow-inner no-print">
             <p>&copy; 2026 মঈজুদ্দীন শাহ মেডিসিন এন্ড টেলিকম</p>
         </div>
     </div>
@@ -842,10 +908,13 @@
 
         let lastSavedDataString = null;
         let isSyncing = false;
+        let pendingSync = false;
         let hasUnsavedChanges = false;
+        let syncDebounceTimer = null;
         let today = new Date().toISOString().split('T')[0];
 
         let appData = {
+            lastUpdated: 0,
             admins: ['jesmulhasan69@gmail.com'],
             capital: [{ id: 1, name: 'নিজস্ব ফান্ড', transactions: [{ id: 101, date: '2026-11-01', details: 'Opening Balance', type: 'dr', amount: 50000 }] }],
             transaction: [{ id: 1, name: 'Today Trans', transactions: [] }],
@@ -863,6 +932,7 @@
 
         function sanitizeAppData(raw) {
             if (!raw || typeof raw !== 'object') return;
+            appData.lastUpdated = Number(raw.lastUpdated) || 0;
             if (Array.isArray(raw.admins)) appData.admins = raw.admins;
             if (Array.isArray(raw.capital)) appData.capital = raw.capital.map(i => ({ ...i, transactions: Array.isArray(i.transactions) ? i.transactions : [] }));
             if (Array.isArray(raw.transaction)) appData.transaction = raw.transaction.map(i => ({ ...i, transactions: Array.isArray(i.transactions) ? i.transactions : [] }));
@@ -878,45 +948,100 @@
             if (Array.isArray(raw.bkashProfitReports)) appData.bkashProfitReports = raw.bkashProfitReports;
         }
 
-        function saveLocalSnapshot() {
+        function instantSaveAndQueueSync() {
             try {
+                appData.lastUpdated = Date.now();
                 const str = JSON.stringify(appData);
                 localStorage.setItem('cachedAppData', str);
+                localStorage.setItem('hasUnsavedFlag', '1');
                 hasUnsavedChanges = true;
+                updateSyncUI('syncing');
+
+                if (syncDebounceTimer) clearTimeout(syncDebounceTimer);
+                syncDebounceTimer = setTimeout(() => {
+                    pushToCloudNow();
+                }, 150);
             } catch (e) {
-                console.error("Local Save Error:", e);
+                console.error("Instant Save Error:", e);
             }
         }
 
+        function forceManualSync() {
+            hasUnsavedChanges = true;
+            pushToCloudNow();
+            showToast("ডাটা সিংক হচ্ছে...");
+        }
+
         async function pushToCloudNow() {
-            if (isSyncing) return;
+            if (isSyncing) {
+                pendingSync = true;
+                return;
+            }
             const currentDataString = JSON.stringify(appData);
-            if (lastSavedDataString === currentDataString && !hasUnsavedChanges) return;
+            if (lastSavedDataString === currentDataString && !hasUnsavedChanges) {
+                updateSyncUI('connected');
+                return;
+            }
 
             isSyncing = true;
+            pendingSync = false;
             updateSyncUI('syncing');
             try {
                 const res = await fetch(WEB_APP_URL, {
                     method: 'POST',
+                    redirect: 'follow',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({ data: appData })
                 });
-                const json = await res.json();
+                const textRes = await res.text();
+                let json = {};
+                try { json = JSON.parse(textRes); } catch (e) {}
+
                 if (json && json.status === 'success') {
                     lastSavedDataString = currentDataString;
-                    hasUnsavedChanges = false;
+                    if (!pendingSync) {
+                        hasUnsavedChanges = false;
+                        localStorage.removeItem('hasUnsavedFlag');
+                    }
                     localStorage.setItem('cachedAppData', currentDataString);
                     updateSyncUI('connected');
                 } else {
+                    hasUnsavedChanges = true;
                     updateSyncUI('error');
                 }
             } catch (err) {
                 console.log("Sync Error:", err);
+                hasUnsavedChanges = true;
                 updateSyncUI('error');
             } finally {
                 isSyncing = false;
+                if (pendingSync || hasUnsavedChanges) {
+                    setTimeout(() => pushToCloudNow(), 800);
+                }
             }
         }
+
+        window.addEventListener('beforeunload', () => {
+            try {
+                localStorage.setItem('cachedAppData', JSON.stringify(appData));
+                if (hasUnsavedChanges && navigator.sendBeacon) {
+                    navigator.sendBeacon(WEB_APP_URL, JSON.stringify({ data: appData }));
+                }
+            } catch (e) {}
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') {
+                try {
+                    localStorage.setItem('cachedAppData', JSON.stringify(appData));
+                    if (hasUnsavedChanges && navigator.sendBeacon) {
+                        navigator.sendBeacon(WEB_APP_URL, JSON.stringify({ data: appData }));
+                    }
+                } catch (e) {}
+            } else if (document.visibilityState === 'visible' && hasUnsavedChanges) {
+                pushToCloudNow();
+            }
+        });
 
         if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             const swCode = `
@@ -933,14 +1058,17 @@
 
         async function loadInitialData() {
             let cached = localStorage.getItem('cachedAppData');
-            let hadLocalCache = false;
+            let unsavedFlag = localStorage.getItem('hasUnsavedFlag') === '1';
+            let localTimestamp = 0;
+
             if (cached) {
                 try {
                     let parsedCache = JSON.parse(cached);
                     if (parsedCache && typeof parsedCache === 'object') {
                         sanitizeAppData(parsedCache);
+                        localTimestamp = Number(appData.lastUpdated) || 0;
                         lastSavedDataString = JSON.stringify(appData);
-                        hadLocalCache = true;
+                        if (unsavedFlag) hasUnsavedChanges = true;
                     }
                 } catch (e) {}
             }
@@ -960,10 +1088,13 @@
 
             try {
                 updateSyncUI('syncing');
-                let res = await fetch(WEB_APP_URL);
+                let res = await fetch(WEB_APP_URL + (WEB_APP_URL.includes('?') ? '&' : '?') + 't=' + Date.now());
                 let json = await res.json();
 
-                if (!hasUnsavedChanges && json && Object.keys(json).length > 0 && (json.capital || json.baki || json.mcTransactions)) {
+                let cloudTimestamp = (json && typeof json === 'object') ? (Number(json.lastUpdated) || 0) : 0;
+                let hasValidCloudData = json && typeof json === 'object' && Object.keys(json).length > 0 && (json.capital || json.baki || json.mcTransactions);
+
+                if (hasValidCloudData && !hasUnsavedChanges && cloudTimestamp > localTimestamp) {
                     sanitizeAppData(json);
                     localStorage.setItem('cachedAppData', JSON.stringify(appData));
                     lastSavedDataString = JSON.stringify(appData);
@@ -972,10 +1103,13 @@
                     renderMcLedger();
                     renderShortList();
                     generateBkashReport();
-                } else if (!hadLocalCache) {
-                    lastSavedDataString = JSON.stringify(appData);
+                    updateSyncUI('connected');
+                } else if (hasUnsavedChanges || localTimestamp > cloudTimestamp) {
+                    hasUnsavedChanges = true;
+                    await pushToCloudNow();
+                } else {
+                    updateSyncUI('connected');
                 }
-                updateSyncUI('connected');
             } catch (err) {
                 console.error("Background Loading Error: ", err);
                 updateSyncUI('error');
@@ -986,20 +1120,20 @@
             if (hasUnsavedChanges || (lastSavedDataString !== null && lastSavedDataString !== JSON.stringify(appData))) {
                 pushToCloudNow();
             }
-        }, 2500);
+        }, 2000);
 
         function updateSyncUI(status) {
             let dot = document.getElementById('syncDot');
             let text = document.getElementById('syncText');
             if (status === 'syncing') {
-                dot.className = "w-2 h-2 rounded-full bg-yellow-500 animate-pulse";
-                text.innerText = "Syncing...";
+                dot.className = "w-2.5 h-2.5 rounded-full bg-yellow-400 animate-pulse";
+                text.innerText = "Saving...";
             } else if (status === 'connected') {
-                dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+                dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
                 text.innerText = "Saved";
             } else {
-                dot.className = "w-2 h-2 rounded-full bg-red-500";
-                text.innerText = "Offline";
+                dot.className = "w-2.5 h-2.5 rounded-full bg-amber-500";
+                text.innerText = "Device Saved";
             }
         }
 
@@ -1014,12 +1148,25 @@
             if (!Array.isArray(appData[cat])) return 0;
             return appData[cat].reduce((s, i) => s + (['sim', 'cash', 'bank'].includes(cat) ? (Number(i.amount) || 0) : getLedgerBal(i)), 0);
         }
-        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); }
+        function toggleSidebar() {
+            const sb = document.getElementById('sidebar');
+            const bd = document.getElementById('sidebarBackdrop');
+            sb.classList.toggle('-translate-x-full');
+            if (sb.classList.contains('-translate-x-full')) {
+                bd.classList.add('hidden');
+            } else {
+                bd.classList.remove('hidden');
+            }
+        }
         function toggleDropdown(id) { document.getElementById(id).classList.toggle('hidden'); }
 
         function switchView(vid) {
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
             document.getElementById(vid).classList.add('active');
+            document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-nav') === vid) btn.classList.add('active-nav');
+                else btn.classList.remove('active-nav');
+            });
             if (vid === 'reportView') generateReports();
             updateUI();
         }
@@ -1027,6 +1174,7 @@
             switchView(vid);
             if (window.innerWidth < 768) {
                 document.getElementById('sidebar').classList.add('-translate-x-full');
+                document.getElementById('sidebarBackdrop').classList.add('hidden');
             }
         }
 
@@ -1034,7 +1182,7 @@
             let t = document.getElementById("toast");
             t.innerText = msg;
             t.className = "show";
-            setTimeout(() => t.className = "", 2800);
+            setTimeout(() => t.className = "", 2500);
         }
 
         function toggleSimpleEdit(type, id) {
@@ -1048,9 +1196,8 @@
             if (!s) return;
             s.amount = Number(val) || 0;
             s.isEditing = false;
-            saveLocalSnapshot();
+            instantSaveAndQueueSync();
             updateUI();
-            pushToCloudNow();
             showToast("আপডেট হয়েছে!");
         }
 
@@ -1063,19 +1210,17 @@
             appData.mcTransactions.push({ id: Date.now(), date: d, type: t, amount: a, note: n });
             document.getElementById('mcAmount').value = '';
             document.getElementById('mcNote').value = '';
-            saveLocalSnapshot();
+            instantSaveAndQueueSync();
             renderMcLedger();
             updateUI();
-            pushToCloudNow();
             showToast("সেভ হয়েছে!");
         }
         function deleteMcTransaction(id) {
             if (confirm("ডিলিট করবেন?")) {
                 appData.mcTransactions = appData.mcTransactions.filter(t => t.id !== id);
-                saveLocalSnapshot();
+                instantSaveAndQueueSync();
                 renderMcLedger();
                 updateUI();
-                pushToCloudNow();
             }
         }
         function renderMcLedger() {
@@ -1084,10 +1229,7 @@
                 b = 0;
             if (!tb) return;
             tb.innerHTML = '';
-            let s = [...appData.mcTransactions].sort((x, y) => {
-                let diff = new Date(x.date) - new Date(y.date);
-                return diff !== 0 ? diff : x.id - y.id;
-            });
+            let s = getSortedTransactions(appData.mcTransactions);
             s.forEach(t => {
                 let amt = Number(t.amount) || 0;
                 let isDr = t.type === 'MC SALE';
@@ -1109,17 +1251,15 @@
             document.getElementById('medName').value = '';
             document.getElementById('medQty').value = '';
             document.getElementById('medPrice').value = '';
-            saveLocalSnapshot();
+            instantSaveAndQueueSync();
             renderShortList();
             updateUI();
-            pushToCloudNow();
         }
         function removeShortListItem(id) {
             appData.shortList = appData.shortList.filter(x => x.id !== id);
-            saveLocalSnapshot();
+            instantSaveAndQueueSync();
             renderShortList();
             updateUI();
-            pushToCloudNow();
         }
         function renderShortList() {
             let f = document.getElementById('shortListDate').value,
@@ -1174,7 +1314,7 @@
             let newCustomer = { id: Date.now(), name: n, mobile: m, address: a, transactions: [] };
 
             if (bal > 0) {
-                newCustomer.transactions.push({ id: Date.now() + 1, date: today, details: 'পূর্বের বকেয়া (ওপেনিং ব্যালেন্স)', type: 'dr', amount: bal });
+                newCustomer.transactions.push({ id: 1, date: today, details: 'পূর্বের বকেয়া (ওপেনিং ব্যালেন্স)', type: 'dr', amount: bal });
             }
 
             appData.baki.unshift(newCustomer);
@@ -1183,9 +1323,8 @@
             document.getElementById('newCustomerAddress').value = '';
             document.getElementById('newCustomerBalance').value = '';
             closeNewCustomerModal();
-            saveLocalSnapshot();
+            instantSaveAndQueueSync();
             updateUI();
-            pushToCloudNow();
             showToast("কাস্টমার সেভড!");
         }
 
@@ -1251,10 +1390,9 @@
             document.getElementById('bakiDetails').value = '';
             document.getElementById('bakiAmount').value = '';
             document.getElementById('bakiFormTitle').innerHTML = '<i class="fas fa-plus-circle mr-2 text-indigo-400"></i>নতুন লেনদেন';
-            saveLocalSnapshot();
+            instantSaveAndQueueSync();
             renderBakiTable(c);
             updateUI();
-            pushToCloudNow();
         }
         function editBakiTransaction(id) {
             let c = appData.baki.find(x => x.id === currentBakiCustomerId);
@@ -1272,22 +1410,81 @@
                 let cust = appData.baki.find(x => x.id === currentBakiCustomerId);
                 if (!cust) return;
                 cust.transactions = cust.transactions.filter(x => x.id !== id);
-                saveLocalSnapshot();
+                instantSaveAndQueueSync();
                 renderBakiTable(cust);
                 updateUI();
-                pushToCloudNow();
                 showToast("মুছে ফেলা হয়েছে!");
             }
         }
+
+        function getSortedTransactions(transactions) {
+            return [...transactions].sort((x, y) => {
+                const isOpenX = (x.details || '').toLowerCase().includes('opening') || (x.details || '').includes('ওপেনিং') || (x.details || '').includes('পূর্বের বকেয়া');
+                const isOpenY = (y.details || '').toLowerCase().includes('opening') || (y.details || '').includes('ওপেনিং') || (y.details || '').includes('পূর্বের বকেয়া');
+                if (isOpenX && !isOpenY) return -1;
+                if (!isOpenX && isOpenY) return 1;
+                let dDiff = new Date(x.date) - new Date(y.date);
+                return dDiff !== 0 ? dDiff : (Number(x.id) || 0) - (Number(y.id) || 0);
+            });
+        }
+
+        async function sharePdfWithMessage(element, fileName, shareTitle, messageText) {
+            element.classList.add('pdf-mode');
+            showToast("PDF তৈরি হচ্ছে...");
+            try {
+                const opt = {
+                    margin: 0.4,
+                    filename: fileName,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true },
+                    jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+                };
+                const pdfBlob = await html2pdf().set(opt).from(element).outputPdf('blob');
+                const file = new File([pdfBlob], fileName, { type: 'application/pdf' });
+
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            files: [file],
+                            title: shareTitle,
+                            text: messageText
+                        });
+                        showToast("PDF ও হিসাব শেয়ার করা হয়েছে!");
+                        return;
+                    } catch (shareErr) {
+                        if (shareErr.name === 'AbortError') return;
+                        try {
+                            await navigator.share({ files: [file], title: shareTitle });
+                            showToast("PDF শেয়ার করা হয়েছে!");
+                            return;
+                        } catch (e2) {}
+                    }
+                }
+
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(pdfBlob);
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                if (navigator.clipboard && messageText) {
+                    navigator.clipboard.writeText(messageText).catch(() => {});
+                }
+                showToast("PDF ডাউনলোড ও মেসেজ কপি হয়েছে!");
+            } catch (err) {
+                console.error("PDF Error:", err);
+                showToast("PDF তৈরিতে সমস্যা হয়েছে!");
+            } finally {
+                element.classList.remove('pdf-mode');
+            }
+        }
+
         function renderBakiTable(c, fromDate = '', toDate = '') {
             let tb = document.getElementById('bakiLedgerTableBody'),
                 b = 0;
             tb.innerHTML = '';
 
-            let chronological = [...c.transactions].sort((x, y) => {
-                let dDiff = new Date(x.date) - new Date(y.date);
-                return dDiff !== 0 ? dDiff : x.id - y.id;
-            });
+            let chronological = getSortedTransactions(c.transactions);
 
             let computedRows = chronological.map(t => {
                 let amt = Number(t.amount) || 0;
@@ -1301,16 +1498,14 @@
                 return true;
             });
 
-            let displayRows = [...filteredRows].reverse();
-
-            displayRows.forEach(t => {
+            filteredRows.forEach(t => {
                 tb.innerHTML += `<tr><td class="px-4 py-3">${t.date}</td><td class="px-4 py-3">${t.details}</td>
                 <td class="px-4 py-3 text-right text-pink-400">${t.type === 'dr' ? '+' + t.amount : '-'}</td><td class="px-4 py-3 text-right text-emerald-400">${t.type === 'cr' ? '-' + t.amount : '-'}</td>
                 <td class="px-4 py-3 text-right font-bold text-white pdf-black">৳${t.runningBal}</td><td class="px-4 py-3 text-center no-print">
                 <button onclick="editBakiTransaction(${t.id})" class="text-blue-400 mr-2"><i class="fas fa-pen"></i></button><button onclick="deleteBakiTransaction(${t.id})" class="text-red-500"><i class="fas fa-trash"></i></button></td></tr>`;
             });
 
-            if (displayRows.length === 0) {
+            if (filteredRows.length === 0) {
                 tb.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-slate-500">নির্বাচিত তারিখে কোনো লেনদেন পাওয়া যায়নি</td></tr>`;
             }
 
@@ -1336,12 +1531,17 @@
             let c = appData.baki.find(x => x.id === currentBakiCustomerId);
             if (c) renderBakiTable(c);
         }
+        function buildBakiShareMessage(customer, bal, fromD, toD, reminderMsg) {
+            let dateLine = (fromD || toD) ? `তারিখ: ${fromD || 'শুরু'} হতে ${toD || 'আজ'}\n` : '';
+            return `আসসালামু আলাইকুম ${customer.name},\nমঈজুদ্দীন শাহ মেডিসিন এন্ড টেলিকম\n${dateLine}বর্তমান মোট বকেয়া: ৳${Math.abs(bal).toLocaleString()} ${bal >= 0 ? '(পাবো)' : '(জমা)'}\n\n${reminderMsg}\nযোগাযোগ: 01816533969`;
+        }
         function generateFilteredBakiPDF() {
             const element = document.getElementById('printableBakiLedger');
             const customer = appData.baki.find(c => c.id === currentBakiCustomerId);
+            if (!customer) return;
             const fromD = document.getElementById('pdfFilterFromDate').value;
             const toD = document.getElementById('pdfFilterToDate').value;
-            const reminderMsg = document.getElementById('bakiReminderMessage').value.trim();
+            const reminderMsg = document.getElementById('bakiReminderMessage').value.trim() || "আপনার বকেয়া হিসাব চেক করে নিন, বাকি টাকা পরিশোধ করুন।";
 
             let rangeLabel = "সকল লেনদেনের হিসাব";
             if (fromD && toD) rangeLabel = `তারিখ: ${fromD} হতে ${toD}`;
@@ -1350,56 +1550,32 @@
             document.getElementById('pdfDateRangeText').innerText = rangeLabel;
 
             const noteBox = document.getElementById('pdfReminderNoteBox');
-            if (reminderMsg) {
-                noteBox.innerText = reminderMsg;
-                noteBox.style.display = 'block';
-            } else {
-                noteBox.style.display = 'none';
-            }
+            noteBox.innerText = reminderMsg;
+            noteBox.style.display = 'block';
 
-            const fileName = `Ledger_${customer.name}_${new Date().toISOString().split('T')[0]}.pdf`;
-            element.classList.add('pdf-mode');
-            showToast("PDF তৈরি হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...");
-
-            const opt = { margin: 0.4, filename: fileName, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' } };
-            html2pdf().set(opt).from(element).outputPdf('blob').then((pdfBlob) => {
-                element.classList.remove('pdf-mode');
-                const file = new File([pdfBlob], fileName, { type: 'application/pdf' });
-                const shareText = `${customer.name} - ${reminderMsg || 'বকেয়া হিসাব বিবরণী'}`;
-                if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-                    navigator.share({ files: [file], title: `${customer.name} - Ledger Account`, text: shareText })
-                        .then(() => showToast('PDF শেয়ার করা হয়েছে!'))
-                        .catch(error => console.error('Share error:', error));
-                } else {
-                    const link = document.createElement('a');
-                    link.href = URL.createObjectURL(pdfBlob);
-                    link.download = fileName;
-                    link.click();
-                    showToast("PDF ডাউনলোড করা হয়েছে!");
-                }
-            });
+            const bal = getLedgerBal(customer);
+            const msg = buildBakiShareMessage(customer, bal, fromD, toD, reminderMsg);
+            const fileName = `Ledger_${customer.name.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`;
+            sharePdfWithMessage(element, fileName, `${customer.name} - বাকি খাতা হিসাব`, msg);
         }
         function sendBakiWhatsAppMessage() {
             const customer = appData.baki.find(c => c.id === currentBakiCustomerId);
+            if (!customer) return;
             const bal = getLedgerBal(customer);
             const fromD = document.getElementById('pdfFilterFromDate').value;
             const toD = document.getElementById('pdfFilterToDate').value;
             const reminderMsg = document.getElementById('bakiReminderMessage').value.trim() || "আপনার বকেয়া হিসাব চেক করে নিন, বাকি টাকা পরিশোধ করুন।";
+            const msg = buildBakiShareMessage(customer, bal, fromD, toD, reminderMsg);
 
-            let dateText = "";
-            if (fromD || toD) {
-                dateText = `\nতারিখ: ${fromD || 'শুরু'} হতে ${toD || 'আজ'}`;
+            if (navigator.share) {
+                generateFilteredBakiPDF();
+                return;
             }
-
-            let msg = `আসসালামু আলাইকুম ${customer.name},\nমঈজুদ্দীন শাহ মেডিসিন এন্ড টেলিকম${dateText}\nবর্তমান মোট বকেয়া: ৳${Math.abs(bal).toLocaleString()} ${bal >= 0 ? '(পাবো)' : '(জমা)'}\n\n${reminderMsg}\nযোগাযোগ: 01816533969`;
 
             let phone = (customer.mobile || '').replace(/[^0-9]/g, '');
             if (phone.startsWith('01')) phone = '88' + phone;
-
             if (phone.length >= 11) {
                 window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
-            } else if (navigator.share) {
-                navigator.share({ title: 'বাকি খাতা রিমাইন্ডার', text: msg });
             } else {
                 navigator.clipboard.writeText(msg);
                 showToast("মেসেজ কপি করা হয়েছে!");
@@ -1409,9 +1585,8 @@
         function deleteBakiCustomer(id) {
             if (confirm('কাস্টমারটি মুছতে চান?')) {
                 appData.baki = appData.baki.filter(x => x.id !== id);
-                saveLocalSnapshot();
+                instantSaveAndQueueSync();
                 updateUI();
-                pushToCloudNow();
             }
         }
 
@@ -1486,23 +1661,21 @@
             if (['sim', 'cash', 'bank'].includes(t)) obj.amount = a;
             else {
                 obj.transactions = [];
-                if (a > 0) obj.transactions.push({ id: Date.now() + 1, date: today, details: 'Opening', type: 'dr', amount: a });
+                if (a > 0) obj.transactions.push({ id: 1, date: today, details: 'Opening Balance', type: 'dr', amount: a });
             }
             appData[t].push(obj);
             document.getElementById('settingKhatName').value = '';
             document.getElementById('settingInitialBalance').value = '';
-            saveLocalSnapshot();
+            instantSaveAndQueueSync();
             updateUI();
-            pushToCloudNow();
             showToast("খাত যুক্ত হয়েছে!");
         }
 
         function deleteKhatItem(type, id) {
             if (confirm('Delete?')) {
                 appData[type] = appData[type].filter(x => x.id !== id);
-                saveLocalSnapshot();
+                instantSaveAndQueueSync();
                 updateUI();
-                pushToCloudNow();
             }
         }
 
@@ -1524,6 +1697,10 @@
             document.getElementById('ledgerDetails').value = '';
             document.getElementById('ledgerAmount').value = '';
             document.getElementById('genLedgerSaveBtn').innerText = 'Save';
+
+            document.getElementById('genPdfDrawer').classList.add('hidden');
+            document.getElementById('genPdfFilterFromDate').value = '';
+            document.getElementById('genPdfFilterToDate').value = '';
 
             renderLedger(i);
             document.getElementById('ledgerModal').classList.remove('hidden');
@@ -1562,10 +1739,9 @@
             document.getElementById('ledgerAmount').value = '';
             document.getElementById('ledgerDetails').value = '';
             document.getElementById('genLedgerSaveBtn').innerText = 'Save';
-            saveLocalSnapshot();
+            instantSaveAndQueueSync();
             renderLedger(item);
             updateUI();
-            pushToCloudNow();
         }
 
         function editGenLedgerTransaction(tId) {
@@ -1586,50 +1762,100 @@
                 let item = appData[currentLedgerView.type].find(x => x.id === itemId);
                 if (!item) return;
                 item.transactions = item.transactions.filter(x => x.id !== tId);
-                saveLocalSnapshot();
+                instantSaveAndQueueSync();
                 renderLedger(item);
                 updateUI();
-                pushToCloudNow();
             }
         }
 
-        function renderLedger(i) {
+        function renderLedger(i, fromDate = '', toDate = '') {
             let tb = document.getElementById('ledgerTableBody'), b = 0;
             tb.innerHTML = '';
-            i.transactions.forEach(t => {
+
+            let chronological = getSortedTransactions(i.transactions);
+
+            let computedRows = chronological.map(t => {
                 let amt = Number(t.amount) || 0;
                 b += t.type === 'dr' ? amt : -amt;
-                tb.innerHTML += `<tr><td class="px-4 py-3">${t.date}</td><td>${t.details}</td><td class="text-right text-emerald-400">${t.type === 'dr' ? '+' + amt : '-'}</td><td class="text-right text-pink-400">${t.type === 'cr' ? '-' + amt : '-'}</td><td class="text-right font-bold text-white pdf-black">৳${b}</td><td class="text-center no-print"><button onclick="editGenLedgerTransaction(${t.id})" class="text-blue-400 mr-2"><i class="fas fa-pen"></i></button><button onclick="deleteGenLedgerTransaction(${i.id}, ${t.id})" class="text-red-500"><i class="fas fa-trash"></i></button></td></tr>`;
+                return { ...t, amount: amt, runningBal: b };
             });
+
+            let filteredRows = computedRows.filter(t => {
+                if (fromDate && t.date < fromDate) return false;
+                if (toDate && t.date > toDate) return false;
+                return true;
+            });
+
+            filteredRows.forEach(t => {
+                tb.innerHTML += `<tr><td class="px-4 py-3">${t.date}</td><td>${t.details}</td><td class="text-right text-emerald-400">${t.type === 'dr' ? '+' + t.amount : '-'}</td><td class="text-right text-pink-400">${t.type === 'cr' ? '-' + t.amount : '-'}</td><td class="text-right font-bold text-white pdf-black">৳${t.runningBal}</td><td class="text-center no-print"><button onclick="editGenLedgerTransaction(${t.id})" class="text-blue-400 mr-2"><i class="fas fa-pen"></i></button><button onclick="deleteGenLedgerTransaction(${i.id}, ${t.id})" class="text-red-500"><i class="fas fa-trash"></i></button></td></tr>`;
+            });
+
+            if (filteredRows.length === 0) {
+                tb.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-slate-500">নির্বাচিত তারিখে কোনো লেনদেন পাওয়া যায়নি</td></tr>`;
+            }
+
+            let finalBal = filteredRows.length > 0 ? filteredRows[filteredRows.length - 1].runningBal : b;
             document.getElementById('ledgerCurrentBalance').innerText = b;
-            document.getElementById('pdfGenTotalBal').innerText = `৳ ${b.toLocaleString()}`;
+            document.getElementById('pdfGenTotalBal').innerText = `৳ ${finalBal.toLocaleString()}`;
         }
 
-        function downloadGenLedgerPDF() {
+        function openGenPdfDrawer() { document.getElementById('genPdfDrawer').classList.toggle('hidden'); }
+        function closeGenPdfDrawer() { document.getElementById('genPdfDrawer').classList.add('hidden'); }
+        function filterGenLedgerForPdf() {
+            let item = appData[currentLedgerView.type].find(c => c.id === currentLedgerView.id);
+            if (!item) return;
+            renderLedger(item, document.getElementById('genPdfFilterFromDate').value, document.getElementById('genPdfFilterToDate').value);
+        }
+        function resetGenPdfFilter() {
+            document.getElementById('genPdfFilterFromDate').value = '';
+            document.getElementById('genPdfFilterToDate').value = '';
+            let item = appData[currentLedgerView.type].find(c => c.id === currentLedgerView.id);
+            if (item) renderLedger(item);
+        }
+
+        function buildGenShareMessage(item, bal, fromD, toD, reminderMsg) {
+            let dateLine = (fromD || toD) ? `তারিখ: ${fromD || 'শুরু'} হতে ${toD || 'আজ'}\n` : '';
+            return `আসসালামু আলাইকুম,\nমঈজুদ্দীন শাহ মেডিসিন এন্ড টেলিকম\nখাত: ${item.name}\n${dateLine}বর্তমান ব্যালেন্স: ৳${bal.toLocaleString()}\n\n${reminderMsg}\nযোগাযোগ: 01816533969`;
+        }
+
+        function generateFilteredGenPDF() {
             const element = document.getElementById('printableGenLedger');
             const item = appData[currentLedgerView.type].find(c => c.id === currentLedgerView.id);
-            const fileName = `Ledger_${item.name}_${new Date().toISOString().split('T')[0]}.pdf`;
+            if (!item) return;
+            const fromD = document.getElementById('genPdfFilterFromDate').value;
+            const toD = document.getElementById('genPdfFilterToDate').value;
+            const reminderMsg = document.getElementById('genReminderMessage').value.trim() || "আপনার হিসাব চেক করে নিন, প্রয়োজনীয় ব্যবস্থা নিন।";
 
-            element.classList.add('pdf-mode');
-            showToast("PDF তৈরি হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...");
+            let rangeLabel = "সকল লেনদেনের হিসাব";
+            if (fromD && toD) rangeLabel = `তারিখ: ${fromD} হতে ${toD}`;
+            else if (fromD) rangeLabel = `তারিখ: ${fromD} হতে বর্তমান`;
+            else if (toD) rangeLabel = `তারিখ: শুরু হতে ${toD}`;
+            document.getElementById('pdfGenDateRangeText').innerText = rangeLabel;
 
-            const opt = { margin: 0.5, filename: fileName, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' } };
+            const noteBox = document.getElementById('pdfGenReminderNoteBox');
+            noteBox.innerText = reminderMsg;
+            noteBox.style.display = 'block';
 
-            html2pdf().set(opt).from(element).outputPdf('blob').then((pdfBlob) => {
-                element.classList.remove('pdf-mode');
-                const file = new File([pdfBlob], fileName, { type: 'application/pdf' });
-                if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-                    navigator.share({ files: [file], title: `${item.name} - Ledger`, text: `Here is the ledger account details for ${item.name}.` })
-                        .then(() => showToast('PDF শেয়ার করা হয়েছে!'))
-                        .catch(error => console.error('Share error:', error));
-                } else {
-                    const link = document.createElement('a');
-                    link.href = URL.createObjectURL(pdfBlob);
-                    link.download = fileName;
-                    link.click();
-                    showToast("PDF ডাউনলোড করা হয়েছে!");
-                }
-            });
+            const bal = getLedgerBal(item);
+            const msg = buildGenShareMessage(item, bal, fromD, toD, reminderMsg);
+            const fileName = `Ledger_${item.name.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`;
+            sharePdfWithMessage(element, fileName, `${item.name} - হিসাব বিবরণী`, msg);
+        }
+
+        function sendGenWhatsAppMessage() {
+            const item = appData[currentLedgerView.type].find(c => c.id === currentLedgerView.id);
+            if (!item) return;
+            const bal = getLedgerBal(item);
+            const fromD = document.getElementById('genPdfFilterFromDate').value;
+            const toD = document.getElementById('genPdfFilterToDate').value;
+            const reminderMsg = document.getElementById('genReminderMessage').value.trim() || "আপনার হিসাব চেক করে নিন, প্রয়োজনীয় ব্যবস্থা নিন।";
+            const msg = buildGenShareMessage(item, bal, fromD, toD, reminderMsg);
+
+            if (navigator.share) {
+                generateFilteredGenPDF();
+                return;
+            }
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
         function generateReports() {
@@ -1769,20 +1995,18 @@
 
             appData.bkashProfitReports.push({ id: Date.now(), date: todayDate, amount: adjAmount, targetKhat: targetName });
 
-            saveLocalSnapshot();
+            instantSaveAndQueueSync();
             showToast(`প্রফিট ${targetName} খাত থেকে ৳${adjAmount} কমানো/এডজাস্ট করা হয়েছে!`);
             closeProfitModal();
             generateBkashReport();
             updateUI();
-            pushToCloudNow();
         }
 
         function deleteBkashProfitReport(id) {
             if (confirm('প্রফিট রিপোর্ট মুছতে চান?')) {
                 appData.bkashProfitReports = appData.bkashProfitReports.filter(x => x.id !== id);
-                saveLocalSnapshot();
+                instantSaveAndQueueSync();
                 generateBkashReport();
-                pushToCloudNow();
             }
         }
 
