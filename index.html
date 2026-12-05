@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0b192c">
+    <meta name="theme-color" content="#0f172a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="description" content="মঈজুদ্দীন শাহ মেডিসিন এন্ড টেলিকম - বিকাশ, মেডিসিন ক্যাশ বুক, শর্ট লিস্ট ও ট্যালি খাতা হিসাব অ্যাপ">
@@ -14,7 +14,7 @@
 
     <script>
         (function setupInlinePWA() {
-            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#2563eb"/><circle cx="256" cy="256" r="150" fill="#0b192c"/><text x="256" y="292" font-size="140" font-family="Arial, sans-serif" font-weight="bold" fill="#38bdf8" text-anchor="middle">M</text></svg>`;
+            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#4f46e5"/><circle cx="256" cy="256" r="150" fill="#0f172a"/><text x="256" y="292" font-size="140" font-family="Arial, sans-serif" font-weight="bold" fill="#34d399" text-anchor="middle">M</text></svg>`;
             const iconDataUrl = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgIcon)));
 
             const iconLink = document.createElement('link');
@@ -35,8 +35,8 @@
                 start_url: "./",
                 scope: "./",
                 display: "standalone",
-                background_color: "#0b192c",
-                theme_color: "#0b192c",
+                background_color: "#0f172a",
+                theme_color: "#0f172a",
                 orientation: "portrait",
                 icons: [
                     { src: iconDataUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
@@ -54,25 +54,25 @@
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
-        body { font-family: 'Hind Siliguri', sans-serif; background-color: #0b192c; color: #e2e8f0; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Hind Siliguri', sans-serif; background-color: #0f172a; color: #e2e8f0; -webkit-tap-highlight-color: transparent; }
 
         .menu-pad { transition: all 0.2s ease; }
-        .menu-pad:hover { background-color: #2563eb; color: white; transform: translateX(4px); }
+        .menu-pad:hover { background-color: #4f46e5; color: white; transform: translateX(4px); }
 
         .view-section { display: none; animation: fadeIn 0.2s ease-in-out; }
         .view-section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-        input, select, textarea { background-color: #0f2544; color: #f8fafc; border-color: #1e3a5f; }
-        input:focus, select:focus, textarea:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.45); }
+        input, select, textarea { background-color: #1e293b; color: #f8fafc; border-color: #334155; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 2px rgba(99,102,241,0.5); }
 
-        #toast { visibility: hidden; min-width: 240px; background-color: #0284c7; color: #fff; text-align: center; border-radius: 12px; padding: 12px 18px; position: fixed; z-index: 1000; left: 50%; bottom: 78px; font-size: 15px; font-weight: 600; transform: translateX(-50%); box-shadow: 0 6px 16px rgba(0,0,0,0.45); }
+        #toast { visibility: hidden; min-width: 240px; background-color: #10b981; color: #fff; text-align: center; border-radius: 12px; padding: 12px 18px; position: fixed; z-index: 1000; left: 50%; bottom: 78px; font-size: 15px; font-weight: 600; transform: translateX(-50%); box-shadow: 0 6px 16px rgba(0,0,0,0.45); }
         #toast.show { visibility: visible; animation: fadeinToast 0.25s, fadeoutToast 0.35s 2.2s; }
         @keyframes fadeinToast { from { bottom: 40px; opacity: 0; } to { bottom: 78px; opacity: 1; } }
         @keyframes fadeoutToast { from { bottom: 78px; opacity: 1; } to { bottom: 40px; opacity: 0; } }
 
-        #initialLoader { display: flex; position: fixed; inset: 0; background: #0b192c; z-index: 999999; justify-content: center; align-items: center; flex-direction: column; }
-        .spinner { border: 4px solid rgba(56,189,248,0.15); border-left-color: #3b82f6; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 15px auto; }
+        #initialLoader { display: flex; position: fixed; inset: 0; background: #0f172a; z-index: 999999; justify-content: center; align-items: center; flex-direction: column; }
+        .spinner { border: 4px solid rgba(255,255,255,0.1); border-left-color: #6366f1; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 15px auto; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
         .pdf-mode .no-print { display: none !important; }
@@ -80,15 +80,15 @@
         .pdf-mode .print-footer { display: block !important; }
         .pdf-mode { background-color: #ffffff !important; color: #0f172a !important; }
         .pdf-mode table { color: #0f172a !important; }
-        .pdf-mode thead { background-color: #eff6ff !important; color: #0f172a !important; }
+        .pdf-mode thead { background-color: #f1f5f9 !important; color: #0f172a !important; }
         .pdf-mode .pdf-black { color: #0f172a !important; }
 
         ::-webkit-scrollbar { width: 5px; height: 5px; }
-        ::-webkit-scrollbar-track { background: #0b192c; }
-        ::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
-        .bottom-nav-btn.active-nav { color: #38bdf8; }
+        .bottom-nav-btn.active-nav { color: #818cf8; }
         .bottom-nav-btn.active-nav i { transform: translateY(-2px); }
 
         @media print {
@@ -105,91 +105,85 @@
     <div id="initialLoader">
         <div class="text-center">
             <div class="spinner"></div>
-            <h2 class="text-xl font-bold text-white mb-2">ডাটা লোড হচ্ছে...</h2>
-            <p class="text-sky-300/80 text-sm">অনুগ্রহ করে অপেক্ষা করুন</p>
+            <h2 id="loaderTitle" class="text-xl font-bold text-white mb-2">ডাটা লোড হচ্ছে...</h2>
+            <p id="loaderText" class="text-slate-400 text-sm">অনুগ্রহ করে অপেক্ষা করুন</p>
+            <button id="loaderRetryBtn" onclick="loadInitialData()" class="hidden mt-5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 px-5 rounded-lg text-sm transition">আবার চেষ্টা করুন</button>
         </div>
     </div>
 
-    <!-- Drawer Backdrop for 3-Dot / Options Menu -->
-    <div id="sidebarBackdrop" onclick="closeSidebar()" class="hidden fixed inset-0 bg-black/60 z-40 backdrop-blur-xs"></div>
+    <!-- Sidebar Backdrop for Mobile App Drawer -->
+    <div id="sidebarBackdrop" onclick="toggleSidebar()" class="hidden fixed inset-0 bg-black/60 z-40 md:hidden backdrop-blur-xs"></div>
 
-    <!-- Slide-out Options Menu (Triggered by 3-Dot Button) -->
-    <div id="sidebar" class="bg-[#081322] border-r border-blue-900/60 w-72 flex-shrink-0 flex flex-col transition-transform duration-300 fixed top-0 left-0 z-50 h-full -translate-x-full shadow-2xl">
-        <div class="p-5 bg-[#060e1a] flex justify-between items-center border-b border-blue-900/60">
+    <!-- Sidebar / App Drawer -->
+    <div id="sidebar" class="bg-slate-900 border-r border-slate-800 w-72 flex-shrink-0 flex flex-col transition-transform duration-300 fixed md:relative z-50 h-full -translate-x-full md:translate-x-0 shadow-2xl">
+        <div class="p-5 bg-slate-950 flex justify-between items-center border-b border-slate-800">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold text-lg shadow-lg">M</div>
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-lg">M</div>
                 <div>
                     <h1 class="text-base font-bold text-white leading-tight">মঈজুদ্দীন শাহ</h1>
-                    <p class="text-xs text-sky-400">মেডিসিন এন্ড টেলিকম</p>
+                    <p class="text-xs text-indigo-400">মেডিসিন এন্ড টেলিকম</p>
                 </div>
             </div>
-            <button onclick="closeSidebar()" class="text-slate-400 hover:text-white p-2"><i class="fas fa-times text-xl"></i></button>
+            <button onclick="toggleSidebar()" class="md:hidden text-slate-400 hover:text-white p-2"><i class="fas fa-times text-xl"></i></button>
         </div>
         <div class="flex-1 overflow-y-auto p-4 space-y-2 pb-24">
 
-            <a href="#" onclick="switchFromSidebar('dashboardView'); return false;" class="menu-pad block px-4 py-3 rounded-xl bg-[#0e223d] text-sm font-medium mb-2 border border-blue-900/50 hover:border-blue-400"><i class="fas fa-chart-pie mr-3 text-sky-400"></i>ড্যাশবোর্ড</a>
+            <a href="#" onclick="switchFromSidebar('dashboardView')" class="menu-pad block px-4 py-3 rounded-xl bg-slate-800/50 text-sm font-medium mb-2 border border-slate-700 hover:border-indigo-500"><i class="fas fa-chart-pie mr-3 text-emerald-400"></i>ড্যাশবোর্ড</a>
 
             <div class="mb-2">
-                <button onclick="toggleDropdown('bkashMenu')" class="menu-pad w-full text-left px-4 py-3 rounded-xl bg-[#0e223d] text-sm font-medium flex justify-between items-center border border-blue-900/50 hover:border-blue-400">
-                    <span><i class="fas fa-wallet mr-3 text-blue-400"></i>bKash Business</span>
+                <button onclick="toggleDropdown('bkashMenu')" class="menu-pad w-full text-left px-4 py-3 rounded-xl bg-slate-800/50 text-sm font-medium flex justify-between items-center border border-slate-700 hover:border-indigo-500">
+                    <span><i class="fas fa-wallet mr-3 text-pink-500"></i>bKash Business</span>
                     <i class="fas fa-chevron-down text-xs"></i>
                 </button>
-                <div id="bkashMenu" class="pl-4 pr-2 py-2 space-y-2 bg-[#091729] rounded-b-xl mt-1 border-l-2 border-blue-500 ml-2">
-                    <a href="#" onclick="switchFromSidebar('bkashCapitalView'); return false;" class="menu-pad block px-4 py-2 rounded-lg bg-[#0e223d]/90 text-xs text-slate-200 hover:text-white"><i class="fas fa-coins mr-2 text-sky-300"></i>বিকাশ মূলধন (Ledger)</a>
-                    <a href="#" onclick="switchFromSidebar('bkashSimView'); return false;" class="menu-pad block px-4 py-2 rounded-lg bg-[#0e223d]/90 text-xs text-slate-200 hover:text-white"><i class="fas fa-sim-card mr-2 text-blue-400"></i>সিমের তথ্য</a>
-                    <a href="#" onclick="switchFromSidebar('bkashTransactionView'); return false;" class="menu-pad block px-4 py-2 rounded-lg bg-[#0e223d]/90 text-xs text-slate-200 hover:text-white"><i class="fas fa-exchange-alt mr-2 text-cyan-400"></i>bKash Transaction (Ledger)</a>
-                    <a href="#" onclick="switchFromSidebar('bkashARView'); return false;" class="menu-pad block px-4 py-2 rounded-lg bg-[#0e223d]/90 text-xs text-slate-200 hover:text-white"><i class="fas fa-hand-holding-usd mr-2 text-sky-400"></i>A/R-দেনাদার (Ledger)</a>
-                    <a href="#" onclick="switchFromSidebar('bkashCashView'); return false;" class="menu-pad block px-4 py-2 rounded-lg bg-[#0e223d]/90 text-xs text-slate-200 hover:text-white"><i class="fas fa-money-bill-wave mr-2 text-indigo-300"></i>ক্যাশ (Cash)</a>
-                    <a href="#" onclick="switchFromSidebar('bkashBankView'); return false;" class="menu-pad block px-4 py-2 rounded-lg bg-[#0e223d]/90 text-xs text-slate-200 hover:text-white"><i class="fas fa-university mr-2 text-blue-300"></i>ব্যাংক (Bank)</a>
+                <div id="bkashMenu" class="pl-4 pr-2 py-2 space-y-2 bg-slate-900/50 rounded-b-xl mt-1 border-l-2 border-indigo-500 ml-2">
+                    <a href="#" onclick="switchFromSidebar('bkashCapitalView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-coins mr-2 text-yellow-400"></i>বিকাশ মূলধন (Ledger)</a>
+                    <a href="#" onclick="switchFromSidebar('bkashSimView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-sim-card mr-2 text-indigo-400"></i>সিমের তথ্য</a>
+                    <a href="#" onclick="switchFromSidebar('bkashTransactionView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-exchange-alt mr-2 text-blue-400"></i>bKash Transaction (Ledger)</a>
+                    <a href="#" onclick="switchFromSidebar('bkashARView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-hand-holding-usd mr-2 text-emerald-400"></i>A/R-দেনাদার (Ledger)</a>
+                    <a href="#" onclick="switchFromSidebar('bkashCashView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-money-bill-wave mr-2 text-teal-400"></i>ক্যাশ (Cash)</a>
+                    <a href="#" onclick="switchFromSidebar('bkashBankView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-university mr-2 text-orange-400"></i>ব্যাংক (Bank)</a>
                 </div>
             </div>
 
             <div class="mb-2">
-                <button onclick="toggleDropdown('medicineMenu')" class="menu-pad w-full text-left px-4 py-3 rounded-xl bg-[#0e223d] text-sm font-medium flex justify-between items-center border border-blue-900/50 hover:border-blue-400">
-                    <span><i class="fas fa-pills mr-3 text-sky-400"></i>Medicine Business</span>
+                <button onclick="toggleDropdown('medicineMenu')" class="menu-pad w-full text-left px-4 py-3 rounded-xl bg-slate-800/50 text-sm font-medium flex justify-between items-center border border-slate-700 hover:border-indigo-500">
+                    <span><i class="fas fa-pills mr-3 text-blue-400"></i>Medicine Business</span>
                     <i class="fas fa-chevron-down text-xs"></i>
                 </button>
-                <div id="medicineMenu" class="pl-4 pr-2 py-2 space-y-2 bg-[#091729] rounded-b-xl mt-1 border-l-2 border-blue-500 ml-2">
-                    <a href="#" onclick="switchFromSidebar('medicineCashBookView'); return false;" class="menu-pad block px-4 py-2 rounded-lg bg-[#0e223d]/90 text-xs text-slate-200 hover:text-white"><i class="fas fa-cash-register mr-2 text-sky-300"></i>ক্যাশ বুক (Ledger)</a>
-                    <a href="#" onclick="switchFromSidebar('medicineShortListView'); return false;" class="menu-pad block px-4 py-2 rounded-lg bg-[#0e223d]/90 text-xs text-slate-200 hover:text-white"><i class="fas fa-list-ol mr-2 text-blue-300"></i>শর্ট লিস্ট প্যাড</a>
+                <div id="medicineMenu" class="pl-4 pr-2 py-2 space-y-2 bg-slate-900/50 rounded-b-xl mt-1 border-l-2 border-indigo-500 ml-2">
+                    <a href="#" onclick="switchFromSidebar('medicineCashBookView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-cash-register mr-2 text-teal-400"></i>ক্যাশ বুক (Ledger)</a>
+                    <a href="#" onclick="switchFromSidebar('medicineShortListView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-list-ol mr-2 text-orange-400"></i>শর্ট লিস্ট প্যাড</a>
                 </div>
             </div>
 
-            <a href="#" onclick="switchFromSidebar('bakiKhataView'); return false;" class="menu-pad block px-4 py-3 rounded-xl bg-[#0e223d] text-sm font-medium mb-2 border border-blue-900/50 hover:border-blue-400"><i class="fas fa-book-open mr-3 text-sky-400"></i>Tally Khata (বাকি খাতা)</a>
+            <a href="#" onclick="switchFromSidebar('bakiKhataView')" class="menu-pad block px-4 py-3 rounded-xl bg-slate-800/50 text-sm font-medium mb-2 border border-slate-700 hover:border-indigo-500"><i class="fas fa-book-open mr-3 text-orange-500"></i>Tally Khata (বাকি খাতা)</a>
 
-            <a href="#" onclick="switchFromSidebar('reportView'); return false;" class="menu-pad block px-4 py-3 rounded-xl bg-[#0e223d] text-sm font-medium border border-blue-900/50 hover:border-blue-400"><i class="fas fa-file-invoice mr-3 text-blue-300"></i>রিপোর্ট (Report)</a>
+            <a href="#" onclick="switchFromSidebar('reportView')" class="menu-pad block px-4 py-3 rounded-xl bg-slate-800/50 text-sm font-medium border border-slate-700 hover:border-indigo-500"><i class="fas fa-file-invoice mr-3 text-yellow-400"></i>রিপোর্ট (Report)</a>
 
-            <a href="#" onclick="switchFromSidebar('settingsView'); return false;" class="menu-pad block px-4 py-3 rounded-xl bg-[#0e223d] text-sm font-medium border border-blue-900/50 hover:border-blue-400 mt-4"><i class="fas fa-cog mr-3 text-slate-300"></i>সেটিংস (Settings)</a>
+            <a href="#" onclick="switchFromSidebar('settingsView')" class="menu-pad block px-4 py-3 rounded-xl bg-slate-800/50 text-sm font-medium border border-slate-700 hover:border-indigo-500 mt-4"><i class="fas fa-cog mr-3 text-slate-400"></i>সেটিংস (Settings)</a>
         </div>
     </div>
 
     <!-- Main App Container -->
-    <div class="flex-1 flex flex-col w-full h-full relative bg-[#0b192c]">
+    <div class="flex-1 flex flex-col w-full h-full relative bg-slate-900">
 
-        <!-- App Top Header with Back Button + Sync + 3-Dot Menu -->
-        <div class="bg-[#071120] border-b border-blue-900/60 px-3 md:px-6 py-3 flex items-center justify-between z-20 shadow-md">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <button onclick="goBackApp()" title="পেছনে যান (Back)" class="text-sky-300 hover:text-white p-2 rounded-lg bg-[#0e223d] hover:bg-blue-600 border border-blue-800/60 transition shrink-0">
-                    <i class="fas fa-arrow-left text-base"></i>
+        <!-- App Top Header -->
+        <div class="bg-slate-950 border-b border-slate-800 px-4 md:px-6 py-3 flex items-center justify-between z-20 shadow-md">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleSidebar()" class="md:hidden text-slate-300 hover:text-indigo-400 p-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                    <i class="fas fa-bars text-xl"></i>
                 </button>
-                <div class="min-w-0">
-                    <h2 class="text-sm md:text-xl font-bold text-white leading-tight truncate">মঈজুদ্দীন শাহ <span class="text-sky-400">মেডিসিন এন্ড টেলিকম</span></h2>
-                    <p class="text-[11px] md:text-xs text-slate-400 truncate">01816533969, 01690070909 | পূর্ব গুমানমর্দ্দন, চট্টগ্রাম</p>
+                <div>
+                    <h2 class="text-base md:text-xl font-bold text-white leading-tight">মঈজুদ্দীন শাহ <span class="text-indigo-400">মেডিসিন এন্ড টেলিকম</span></h2>
+                    <p class="text-[11px] md:text-xs text-slate-400">01816533969, 01690070909 | পূর্ব গুমানমর্দ্দন, চট্টগ্রাম</p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 shrink-0">
-                <!-- Instant Sync Status Pill -->
-                <button onclick="forceManualSync()" id="syncStatus" title="ক্লিক করে ক্লাউড সিংক করুন" class="bg-[#0e223d] hover:bg-[#132d52] text-xs px-2.5 py-1.5 rounded-full border border-blue-800/60 shadow-lg text-slate-200 flex items-center gap-1.5 transition-all">
-                    <div class="w-2.5 h-2.5 rounded-full bg-slate-500" id="syncDot"></div>
-                    <span id="syncText" class="font-semibold">Loading...</span>
-                </button>
-
-                <!-- 3-Dot Options Button -->
-                <button onclick="toggleSidebar()" id="threeDotBtn" title="সব অপশন (Menu)" class="text-sky-200 hover:text-white p-2 rounded-lg bg-[#0e223d] hover:bg-blue-600 border border-blue-800/60 transition">
-                    <i class="fas fa-ellipsis-v text-base px-1"></i>
-                </button>
-            </div>
+            <!-- Instant Sync Status Pill -->
+            <button onclick="forceManualSync()" id="syncStatus" title="ক্লিক করে সিংক করুন" class="bg-slate-900 hover:bg-slate-800 text-xs px-3 py-1.5 rounded-full border border-slate-700 shadow-lg text-slate-200 flex items-center gap-2 transition-all shrink-0">
+                <div class="w-2.5 h-2.5 rounded-full bg-slate-500" id="syncDot"></div>
+                <span id="syncText" class="font-semibold">Loading...</span>
+            </button>
         </div>
 
         <!-- Scrollable App Body -->
@@ -197,33 +191,33 @@
 
             <!-- BAKI KHATA VIEW -->
             <div id="bakiKhataView" class="view-section">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 border-b border-blue-900/60 pb-3">
-                    <h2 class="text-2xl font-bold text-white"><i class="fas fa-book-open text-sky-400 mr-2"></i> Tally Khata</h2>
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 border-b border-slate-700 pb-3">
+                    <h2 class="text-2xl font-bold text-white"><i class="fas fa-book-open text-orange-500 mr-2"></i> Tally Khata</h2>
 
                     <div class="flex gap-2 max-w-2xl w-full relative overflow-x-auto">
                         <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
                         <input type="text" id="bakiCustomerSearch" placeholder="নাম বা নাম্বার..."
-                               class="w-full pl-10 pr-2 py-2 border border-blue-800/60 rounded-lg text-sm bg-[#0f2544] text-white focus:border-blue-400 transition-all"
+                               class="w-full pl-10 pr-2 py-2 border border-slate-600 rounded-lg text-sm bg-slate-900 text-white focus:border-indigo-500 transition-all"
                                onkeyup="updateBakiCustomerList()">
                         <input type="number" id="bakiAmountSearch" placeholder="বকেয়া (৳)"
-                               class="w-32 border border-blue-800/60 p-2 rounded-lg text-sm bg-[#0f2544] text-white focus:border-blue-400"
+                               class="w-32 border border-slate-600 p-2 rounded-lg text-sm bg-slate-900 text-white focus:border-indigo-500"
                                oninput="updateBakiCustomerList()">
                         <input type="date" id="bakiDateSearch"
-                               class="w-40 border border-blue-800/60 p-2 rounded-lg text-sm bg-[#0f2544] text-white focus:border-blue-400"
+                               class="w-40 border border-slate-600 p-2 rounded-lg text-sm bg-slate-900 text-white focus:border-indigo-500"
                                onchange="updateBakiCustomerList()">
                     </div>
 
-                    <button onclick="openNewCustomerModal()" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg text-sm transition shrink-0"><i class="fas fa-user-plus mr-1"></i> নতুন কাস্টমার</button>
+                    <button onclick="openNewCustomerModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2 px-4 rounded-lg text-sm transition shrink-0"><i class="fas fa-user-plus mr-1"></i> নতুন কাস্টমার</button>
                 </div>
 
                 <div class="grid grid-cols-2 gap-4 mb-6">
-                    <div class="bg-[#0f2544] rounded-xl p-4 shadow-lg border border-blue-800/50 text-center">
-                        <p class="text-sky-300 text-xs font-bold mb-2">মোট বকেয়া (Receivable)</p>
-                        <h4 class="text-2xl font-bold text-sky-400">৳ <span id="bakiTotalPabo">0</span></h4>
+                    <div class="bg-slate-800 rounded-xl p-4 shadow-lg border border-slate-700 text-center">
+                        <p class="text-slate-400 text-xs font-bold mb-2">মোট বকেয়া (Receivable)</p>
+                        <h4 class="text-2xl font-bold text-emerald-400">৳ <span id="bakiTotalPabo">0</span></h4>
                     </div>
-                    <div class="bg-[#0f2544] rounded-xl p-4 shadow-lg border border-blue-800/50 text-center">
-                        <p class="text-sky-300 text-xs font-bold mb-2" id="diboTextLabel">মোট দিবো (Payable)</p>
-                        <h4 class="text-2xl font-bold text-blue-300"><span id="bakiTotalDibo">0</span></h4>
+                    <div class="bg-slate-800 rounded-xl p-4 shadow-lg border border-slate-700 text-center">
+                        <p class="text-slate-400 text-xs font-bold mb-2" id="diboTextLabel">মোট দিবো (Payable)</p>
+                        <h4 class="text-2xl font-bold text-pink-400"><span id="bakiTotalDibo">0</span></h4>
                     </div>
                 </div>
 
@@ -232,31 +226,31 @@
 
             <!-- REPORT VIEW -->
             <div id="reportView" class="view-section">
-                <h2 class="text-2xl font-bold text-white mb-6 border-b border-blue-900/60 pb-3"><i class="fas fa-file-invoice mr-2 text-sky-400"></i>রিপোর্ট (Report)</h2>
+                <h2 class="text-2xl font-bold text-white mb-6 border-b border-slate-700 pb-3"><i class="fas fa-file-invoice mr-2 text-yellow-400"></i>রিপোর্ট (Report)</h2>
 
-                <div class="bg-[#0f2544] p-6 rounded-2xl shadow-lg border border-blue-800/50 mb-6">
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 mb-6">
                     <div class="flex flex-col md:flex-row justify-between items-center mb-4 gap-4">
-                        <h3 class="text-lg font-bold text-sky-300"><i class="fas fa-book-open mr-2"></i>বাকি খাতার মাসিক রিপোর্ট</h3>
+                        <h3 class="text-lg font-bold text-orange-400"><i class="fas fa-book-open mr-2"></i>বাকি খাতার মাসিক রিপোর্ট</h3>
                         <div class="flex gap-3 w-full md:w-auto">
-                            <input type="number" id="reportBakiMinDue" placeholder="সর্বনিম্ন বকেয়া (৳)" class="border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white w-full md:w-48 focus:border-blue-400" oninput="generateReports()">
-                            <input type="month" id="reportBakiMonth" class="border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white w-full md:w-auto" onchange="generateReports()">
+                            <input type="number" id="reportBakiMinDue" placeholder="সর্বনিম্ন বকেয়া (৳)" class="border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white w-full md:w-48 focus:border-indigo-500" oninput="generateReports()">
+                            <input type="month" id="reportBakiMonth" class="border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white w-full md:w-auto" onchange="generateReports()">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4 mb-4">
-                        <div class="bg-[#091729] rounded-xl p-4 shadow-lg border border-blue-900/60 text-center">
+                        <div class="bg-slate-900 rounded-xl p-4 shadow-lg border border-slate-700 text-center">
                             <p class="text-slate-400 text-xs font-bold mb-2">এই মাসে মোট দিলাম (Dr)</p>
-                            <h4 class="text-xl font-bold text-sky-300">৳ <span id="reportBakiPabo">0</span></h4>
+                            <h4 class="text-xl font-bold text-pink-400">৳ <span id="reportBakiPabo">0</span></h4>
                         </div>
-                        <div class="bg-[#091729] rounded-xl p-4 shadow-lg border border-blue-900/60 text-center">
+                        <div class="bg-slate-900 rounded-xl p-4 shadow-lg border border-slate-700 text-center">
                             <p class="text-slate-400 text-xs font-bold mb-2">এই মাসে মোট পেলাম (Cr)</p>
-                            <h4 class="text-xl font-bold text-blue-400">৳ <span id="reportBakiDibo">0</span></h4>
+                            <h4 class="text-xl font-bold text-emerald-400">৳ <span id="reportBakiDibo">0</span></h4>
                         </div>
                     </div>
 
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm text-slate-300">
-                            <thead class="text-xs text-sky-200 uppercase bg-[#091729] rounded-lg">
+                            <thead class="text-xs text-slate-400 uppercase bg-slate-900 rounded-lg">
                                 <tr>
                                     <th class="px-4 py-3 rounded-tl-lg">কাস্টমারের নাম</th>
                                     <th class="px-4 py-3">মোবাইল নাম্বার</th>
@@ -265,71 +259,71 @@
                                     <th class="px-4 py-3 text-right rounded-tr-lg">মোট বকেয়া</th>
                                 </tr>
                             </thead>
-                            <tbody id="reportBakiTableBody" class="divide-y divide-blue-900/40"></tbody>
+                            <tbody id="reportBakiTableBody" class="divide-y divide-slate-700/50"></tbody>
                         </table>
                     </div>
                 </div>
 
-                <div class="bg-[#0f2544] p-6 rounded-2xl shadow-lg border border-blue-800/50 mb-6 relative overflow-hidden">
-                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-blue-500/15 rounded-full blur-2xl"></div>
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 mb-6 relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl"></div>
                     <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4 relative z-10">
-                        <h3 class="text-lg font-bold text-sky-400"><i class="fas fa-pills mr-2"></i>মেডিসিন বিজনেসের মাসিক রিপোর্ট</h3>
-                        <input type="month" id="reportMedMonth" class="border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white w-full md:w-auto" onchange="generateReports()">
+                        <h3 class="text-lg font-bold text-blue-400"><i class="fas fa-pills mr-2"></i>মেডিসিন বিজনেসের মাসিক রিপোর্ট</h3>
+                        <input type="month" id="reportMedMonth" class="border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white w-full md:w-auto" onchange="generateReports()">
                     </div>
 
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
-                        <div class="bg-[#091729] rounded-xl p-4 shadow-lg border border-blue-900/60 text-center">
+                        <div class="bg-slate-900 rounded-xl p-4 shadow-lg border border-slate-700 text-center">
                             <p class="text-slate-400 text-xs font-bold mb-2">মাসিক বিক্রি (Sale)</p>
-                            <h4 class="text-lg font-bold text-sky-400">৳ <span id="reportMedSale">0</span></h4>
+                            <h4 class="text-lg font-bold text-emerald-400">৳ <span id="reportMedSale">0</span></h4>
                         </div>
-                        <div class="bg-[#091729] rounded-xl p-4 shadow-lg border border-blue-900/60 text-center">
+                        <div class="bg-slate-900 rounded-xl p-4 shadow-lg border border-slate-700 text-center">
                             <p class="text-slate-400 text-xs font-bold mb-2">মাসিক ক্রয় (Purchase)</p>
-                            <h4 class="text-lg font-bold text-blue-300">৳ <span id="reportMedPurchase">0</span></h4>
+                            <h4 class="text-lg font-bold text-pink-400">৳ <span id="reportMedPurchase">0</span></h4>
                         </div>
-                        <div class="bg-[#091729] rounded-xl p-4 shadow-lg border border-blue-900/60 text-center">
+                        <div class="bg-slate-900 rounded-xl p-4 shadow-lg border border-slate-700 text-center">
                             <p class="text-slate-400 text-xs font-bold mb-2">অন্যান্য খরচ (Expense)</p>
-                            <h4 class="text-lg font-bold text-indigo-300">৳ <span id="reportMedExpense">0</span></h4>
+                            <h4 class="text-lg font-bold text-orange-400">৳ <span id="reportMedExpense">0</span></h4>
                         </div>
-                        <div class="bg-[#091729] rounded-xl p-4 shadow-lg border border-blue-900/60 text-center">
+                        <div class="bg-slate-900 rounded-xl p-4 shadow-lg border border-slate-700 text-center">
                             <p class="text-slate-400 text-xs font-bold mb-2">উদ্বৃত্ত (Surplus)</p>
                             <h4 class="text-lg font-bold text-slate-200">৳ <span id="reportMedSurplus">0</span></h4>
                         </div>
                     </div>
 
-                    <div class="mt-6 bg-gradient-to-r from-[#091729] to-blue-900/50 rounded-xl p-5 border border-blue-500/30 relative z-10">
-                        <h4 class="text-sm font-bold text-sky-300 mb-3 border-b border-blue-500/30 pb-2"><i class="fas fa-chart-line mr-2"></i>Net Profit Analysis (10% Margin)</h4>
+                    <div class="mt-6 bg-gradient-to-r from-slate-900 to-indigo-900/50 rounded-xl p-5 border border-indigo-500/30 relative z-10">
+                        <h4 class="text-sm font-bold text-indigo-300 mb-3 border-b border-indigo-500/30 pb-2"><i class="fas fa-chart-line mr-2"></i>Net Profit Analysis (10% Margin)</h4>
                         <div class="flex flex-col md:flex-row justify-between items-center gap-4">
                             <div class="text-center md:text-left">
                                 <p class="text-xs text-slate-400">Gross Profit (Sale x 10%)</p>
-                                <p class="text-lg font-bold text-sky-400">৳ <span id="reportGrossProfit">0</span></p>
+                                <p class="text-lg font-bold text-emerald-400">৳ <span id="reportGrossProfit">0</span></p>
                             </div>
                             <div class="hidden md:block text-slate-600"><i class="fas fa-minus"></i></div>
                             <div class="text-center md:text-left">
                                 <p class="text-xs text-slate-400">Monthly Expense</p>
-                                <p class="text-lg font-bold text-blue-300">৳ <span id="reportExpenseDeduction">0</span></p>
+                                <p class="text-lg font-bold text-orange-400">৳ <span id="reportExpenseDeduction">0</span></p>
                             </div>
                             <div class="hidden md:block text-slate-600"><i class="fas fa-equals"></i></div>
-                            <div class="text-center md:text-right bg-blue-600/20 p-3 rounded-lg border border-blue-500/30">
-                                <p class="text-xs font-bold text-sky-300 uppercase tracking-wider">Net Profit</p>
+                            <div class="text-center md:text-right bg-indigo-600/20 p-3 rounded-lg border border-indigo-500/30">
+                                <p class="text-xs font-bold text-indigo-300 uppercase tracking-wider">Net Profit</p>
                                 <h4 class="text-2xl font-bold text-white">৳ <span id="reportNetProfit">0</span></h4>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-[#0f2544] p-6 rounded-2xl shadow-lg border border-blue-800/50 relative overflow-hidden">
-                    <div class="absolute -left-10 -bottom-10 w-32 h-32 bg-sky-500/15 rounded-full blur-2xl"></div>
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 relative overflow-hidden">
+                    <div class="absolute -left-10 -bottom-10 w-32 h-32 bg-pink-500/10 rounded-full blur-2xl"></div>
                     <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4 relative z-10">
-                        <h3 class="text-lg font-bold text-sky-300"><i class="fas fa-wallet mr-2"></i>বিকাশ বিজনেসের মাসিক রিপোর্ট</h3>
+                        <h3 class="text-lg font-bold text-pink-400"><i class="fas fa-wallet mr-2"></i>বিকাশ বিজনেসের মাসিক রিপোর্ট</h3>
                         <div class="flex gap-2">
-                            <input type="month" id="reportBkashMonth" class="border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white w-full md:w-auto" onchange="generateBkashReport()">
-                            <button onclick="openProfitModal()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded-lg text-sm transition"><i class="fas fa-calculator mr-2"></i>প্রফিট হিসাব ও এডজাস্ট</button>
+                            <input type="month" id="reportBkashMonth" class="border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white w-full md:w-auto" onchange="generateBkashReport()">
+                            <button onclick="openProfitModal()" class="bg-pink-600 hover:bg-pink-500 text-white font-bold py-2 px-4 rounded-lg text-sm transition"><i class="fas fa-calculator mr-2"></i>প্রফিট হিসাব ও এডজাস্ট</button>
                         </div>
                     </div>
 
                     <div class="overflow-x-auto relative z-10">
                         <table class="w-full text-left text-sm text-slate-300">
-                            <thead class="text-xs text-sky-200 uppercase bg-[#091729] rounded-lg">
+                            <thead class="text-xs text-slate-400 uppercase bg-slate-900 rounded-lg">
                                 <tr>
                                     <th class="px-4 py-3 rounded-tl-lg">তারিখ</th>
                                     <th class="px-4 py-3">বিবরণ / এডজাস্ট খাত</th>
@@ -338,7 +332,7 @@
                                     <th class="px-4 py-3 text-right rounded-tr-lg">অ্যাকশন</th>
                                 </tr>
                             </thead>
-                            <tbody id="reportBkashTableBody" class="divide-y divide-blue-900/40"></tbody>
+                            <tbody id="reportBkashTableBody" class="divide-y divide-slate-700/50"></tbody>
                         </table>
                     </div>
                 </div>
@@ -347,9 +341,9 @@
 
             <!-- DASHBOARD VIEW -->
             <div id="dashboardView" class="view-section active">
-                <h2 class="text-2xl font-bold text-white mb-6 flex items-center"><i class="fas fa-chart-pie mr-3 text-sky-400"></i> ড্যাশবোর্ড ওভারভিউ</h2>
+                <h2 class="text-2xl font-bold text-white mb-6 flex items-center"><i class="fas fa-chart-pie mr-3 text-indigo-500"></i> ড্যাশবোর্ড ওভারভিউ</h2>
 
-                <div onclick="navigateWithHistory('medicineShortListView')" class="cursor-pointer bg-gradient-to-r from-blue-600 to-sky-600 rounded-2xl p-6 shadow-xl mb-6 flex justify-between items-center transform hover:scale-[1.02] transition-transform">
+                <div onclick="switchView('medicineShortListView')" class="cursor-pointer bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-6 shadow-xl mb-6 flex justify-between items-center transform hover:scale-[1.02] transition-transform">
                     <div>
                         <p class="text-blue-100 text-sm font-semibold mb-1 uppercase">শর্ট লিস্ট প্যাড (Short List)</p>
                         <h3 class="text-3xl font-bold text-white">আজকের ঔষধ: <span id="dashShortListCount">0</span> টি</h3>
@@ -357,91 +351,91 @@
                     <div class="p-4 bg-black/20 rounded-2xl text-white"><i class="fas fa-list-ol text-3xl"></i></div>
                 </div>
 
-                <div onclick="navigateWithHistory('bakiKhataView')" class="cursor-pointer bg-gradient-to-r from-sky-600 to-blue-700 rounded-2xl p-6 shadow-xl mb-6 flex justify-between items-center transform hover:scale-[1.02] transition-transform">
+                <div onclick="switchView('bakiKhataView')" class="cursor-pointer bg-gradient-to-r from-orange-500 to-amber-500 rounded-2xl p-6 shadow-xl mb-6 flex justify-between items-center transform hover:scale-[1.02] transition-transform">
                     <div>
-                        <p class="text-sky-100 text-sm font-semibold mb-1 uppercase">Tally Khata (বাকি খাতা)</p>
+                        <p class="text-orange-100 text-sm font-semibold mb-1 uppercase">Tally Khata (বাকি খাতা)</p>
                         <h3 class="text-3xl font-bold text-white">মোট বকেয়া: ৳ <span id="dashTallyPabo">0</span></h3>
                     </div>
                     <div class="p-4 bg-black/20 rounded-2xl text-white"><i class="fas fa-book text-3xl"></i></div>
                 </div>
 
                 <div class="mb-8">
-                    <h3 class="text-lg font-bold text-sky-400 mb-4 border-b border-blue-900/60 pb-2"><i class="fas fa-wallet mr-2"></i>bKash Business</h3>
+                    <h3 class="text-lg font-bold text-pink-400 mb-4 border-b border-slate-700 pb-2"><i class="fas fa-wallet mr-2"></i>bKash Business</h3>
 
-                    <div onclick="navigateWithHistory('bkashCapitalView')" class="cursor-pointer bg-gradient-to-r from-blue-700 to-indigo-800 rounded-2xl p-6 shadow-xl mb-4 relative overflow-hidden transform hover:scale-[1.02] transition-transform">
+                    <div onclick="switchView('bkashCapitalView')" class="cursor-pointer bg-gradient-to-r from-purple-600 to-indigo-700 rounded-2xl p-6 shadow-xl mb-4 relative overflow-hidden transform hover:scale-[1.02] transition-transform">
                         <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-10 -mt-10 blur-2xl"></div>
                         <div class="flex justify-between items-center relative z-10">
                             <div>
-                                <p class="text-blue-200 text-sm font-semibold mb-1 tracking-wider uppercase">মোট বিকাশ মূলধন (Total Capital)</p>
+                                <p class="text-purple-200 text-sm font-semibold mb-1 tracking-wider uppercase">মোট বিকাশ মূলধন (Total Capital)</p>
                                 <h3 class="text-4xl font-bold text-white">৳ <span id="dashTotalCapital">0</span></h3>
                             </div>
-                            <div class="p-4 bg-black/20 rounded-2xl text-sky-200"><i class="fas fa-coins text-3xl"></i></div>
+                            <div class="p-4 bg-black/20 rounded-2xl text-purple-200"><i class="fas fa-coins text-3xl"></i></div>
                         </div>
                     </div>
 
-                    <div class="bg-gradient-to-r from-blue-600 to-cyan-700 rounded-2xl p-6 shadow-xl mb-6 relative overflow-hidden">
+                    <div class="bg-gradient-to-r from-pink-600 to-rose-600 rounded-2xl p-6 shadow-xl mb-6 relative overflow-hidden">
                         <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-10 -mt-10 blur-2xl"></div>
                         <div class="flex justify-between items-center relative z-10">
                             <div>
-                                <p class="text-cyan-100 text-sm font-semibold mb-1 tracking-wider uppercase">Total Outstanding</p>
+                                <p class="text-pink-200 text-sm font-semibold mb-1 tracking-wider uppercase">Total Outstanding</p>
                                 <h3 class="text-4xl font-bold text-white">৳ <span id="dashTotalOutstanding">0</span></h3>
-                                <p class="text-xs text-cyan-100 mt-1 opacity-85">(সিম + লেনদেন + দেনাদার + ক্যাশ + ব্যাংক + উত্তোলন)</p>
+                                <p class="text-xs text-pink-200 mt-1 opacity-80">(সিম + লেনদেন + দেনাদার + ক্যাশ + ব্যাংক + উত্তোলন)</p>
                             </div>
-                            <div class="p-4 bg-black/20 rounded-2xl text-cyan-200"><i class="fas fa-chart-line text-3xl"></i></div>
+                            <div class="p-4 bg-black/20 rounded-2xl text-pink-200"><i class="fas fa-chart-line text-3xl"></i></div>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-4">
-                        <div onclick="navigateWithHistory('bkashSimView')" class="cursor-pointer bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl p-4 shadow-lg text-center transform hover:scale-[1.05] transition-transform">
-                            <p class="text-blue-100 text-xs font-bold mb-2">সিম ব্যালেন্স</p>
+                        <div onclick="switchView('bkashSimView')" class="cursor-pointer bg-gradient-to-br from-indigo-500 to-blue-600 rounded-xl p-4 shadow-lg text-center transform hover:scale-[1.05] transition-transform">
+                            <p class="text-indigo-100 text-xs font-bold mb-2">সিম ব্যালেন্স</p>
                             <h4 class="text-lg font-bold text-white">৳ <span id="dashSim">0</span></h4>
                         </div>
-                        <div onclick="navigateWithHistory('bkashTransactionView')" class="cursor-pointer bg-gradient-to-br from-sky-500 to-blue-600 rounded-xl p-4 shadow-lg text-center transform hover:scale-[1.05] transition-transform">
-                            <p class="text-sky-100 text-xs font-bold mb-2">বিকাশ লেনদেন</p>
+                        <div onclick="switchView('bkashTransactionView')" class="cursor-pointer bg-gradient-to-br from-cyan-500 to-blue-500 rounded-xl p-4 shadow-lg text-center transform hover:scale-[1.05] transition-transform">
+                            <p class="text-cyan-100 text-xs font-bold mb-2">বিকাশ লেনদেন</p>
                             <h4 class="text-lg font-bold text-white">৳ <span id="dashTransaction">0</span></h4>
                         </div>
-                        <div onclick="navigateWithHistory('bkashARView')" class="cursor-pointer bg-gradient-to-br from-cyan-600 to-blue-700 rounded-xl p-4 shadow-lg text-center transform hover:scale-[1.05] transition-transform">
-                            <p class="text-cyan-100 text-xs font-bold mb-2">মোট দেনাদার</p>
+                        <div onclick="switchView('bkashARView')" class="cursor-pointer bg-gradient-to-br from-emerald-500 to-teal-500 rounded-xl p-4 shadow-lg text-center transform hover:scale-[1.05] transition-transform">
+                            <p class="text-emerald-100 text-xs font-bold mb-2">মোট দেনাদার</p>
                             <h4 class="text-lg font-bold text-white">৳ <span id="dashDenadar">0</span></h4>
                         </div>
-                        <div onclick="navigateWithHistory('bkashCashView')" class="cursor-pointer bg-gradient-to-br from-indigo-600 to-blue-700 rounded-xl p-4 shadow-lg text-center transform hover:scale-[1.05] transition-transform">
-                            <p class="text-indigo-100 text-xs font-bold mb-2">ক্যাশ (Cash)</p>
+                        <div onclick="switchView('bkashCashView')" class="cursor-pointer bg-gradient-to-br from-violet-500 to-purple-500 rounded-xl p-4 shadow-lg text-center transform hover:scale-[1.05] transition-transform">
+                            <p class="text-violet-100 text-xs font-bold mb-2">ক্যাশ (Cash)</p>
                             <h4 class="text-lg font-bold text-white">৳ <span id="dashCash">0</span></h4>
                         </div>
-                        <div onclick="navigateWithHistory('bkashBankView')" class="cursor-pointer bg-gradient-to-br from-blue-700 to-sky-800 rounded-xl p-4 shadow-lg text-center transform hover:scale-[1.05] transition-transform col-span-2 md:col-span-1">
-                            <p class="text-blue-100 text-xs font-bold mb-2">ব্যাংক (Bank)</p>
+                        <div onclick="switchView('bkashBankView')" class="cursor-pointer bg-gradient-to-br from-fuchsia-500 to-pink-500 rounded-xl p-4 shadow-lg text-center transform hover:scale-[1.05] transition-transform col-span-2 md:col-span-1">
+                            <p class="text-fuchsia-100 text-xs font-bold mb-2">ব্যাংক (Bank)</p>
                             <h4 class="text-lg font-bold text-white">৳ <span id="dashBank">0</span></h4>
                         </div>
                     </div>
 
-                    <div id="dashProfitCard" class="bg-gradient-to-br from-blue-600 to-sky-800 rounded-2xl p-6 shadow-2xl border border-sky-400/30 relative overflow-hidden">
+                    <div id="dashProfitCard" class="bg-gradient-to-br from-emerald-600 to-teal-800 rounded-2xl p-6 shadow-2xl border border-emerald-500/30 relative overflow-hidden">
                         <div class="absolute -bottom-10 -right-10 text-white/10"><i class="fas fa-chart-line text-9xl"></i></div>
                         <div class="flex justify-between items-center relative z-10">
                             <div>
-                                <p class="text-sky-100 text-sm font-semibold mb-1 uppercase tracking-wider">bKash Profit / Loss</p>
+                                <p class="text-emerald-100 text-sm font-semibold mb-1 uppercase tracking-wider">bKash Profit / Loss</p>
                                 <h3 class="text-4xl font-bold text-white">৳ <span id="dashProfit">0</span></h3>
-                                <p class="text-xs text-sky-200 mt-2 opacity-80">সূত্র: Total Outstanding - Total Capital</p>
+                                <p class="text-xs text-emerald-200 mt-2 opacity-75">সূত্র: Total Outstanding - Total Capital</p>
                             </div>
-                            <div class="p-4 bg-black/20 rounded-2xl backdrop-blur-sm border border-white/10"><i class="fas fa-arrow-trend-up text-3xl text-sky-300"></i></div>
+                            <div class="p-4 bg-black/20 rounded-2xl backdrop-blur-sm border border-white/10"><i class="fas fa-arrow-trend-up text-3xl text-emerald-300"></i></div>
                         </div>
                     </div>
                 </div>
 
                 <div>
-                    <h3 class="text-lg font-bold text-sky-400 mb-4 border-b border-blue-900/60 pb-2"><i class="fas fa-pills mr-2"></i>Medicine Business (Today)</h3>
+                    <h3 class="text-lg font-bold text-blue-400 mb-4 border-b border-slate-700 pb-2"><i class="fas fa-pills mr-2"></i>Medicine Business (Today)</h3>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div onclick="navigateWithHistory('medicineCashBookView')" class="cursor-pointer bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl p-6 shadow-lg text-center transform hover:scale-[1.02] transition-transform">
-                            <p class="text-blue-100 text-sm font-bold mb-2 uppercase">Total MC Balance</p>
+                        <div onclick="switchView('medicineCashBookView')" class="cursor-pointer bg-gradient-to-br from-sky-500 to-blue-600 rounded-xl p-6 shadow-lg text-center transform hover:scale-[1.02] transition-transform">
+                            <p class="text-sky-100 text-sm font-bold mb-2 uppercase">Total MC Balance</p>
                             <h4 class="text-2xl font-bold text-white">৳ <span id="dashMedTotalBalance">0</span></h4>
                         </div>
-                        <div onclick="navigateWithHistory('bakiKhataView')" class="cursor-pointer bg-gradient-to-br from-sky-600 to-blue-700 rounded-xl p-6 shadow-lg text-center transform hover:scale-[1.02] transition-transform">
-                            <p class="text-sky-100 text-sm font-bold mb-2 uppercase">Today MC Baki</p>
+                        <div onclick="switchView('bakiKhataView')" class="cursor-pointer bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl p-6 shadow-lg text-center transform hover:scale-[1.02] transition-transform">
+                            <p class="text-amber-100 text-sm font-bold mb-2 uppercase">Today MC Baki</p>
                             <h4 class="text-2xl font-bold text-white">৳ <span id="dashMedTodayBaki">0</span></h4>
                         </div>
-                        <div onclick="navigateWithHistory('medicineCashBookView')" class="cursor-pointer bg-gradient-to-br from-cyan-600 to-sky-700 rounded-xl p-6 shadow-lg text-center transform hover:scale-[1.02] transition-transform">
-                            <p class="text-cyan-100 text-sm font-bold mb-2 uppercase">Today MC Profit</p>
+                        <div onclick="switchView('medicineCashBookView')" class="cursor-pointer bg-gradient-to-br from-emerald-400 to-teal-500 rounded-xl p-6 shadow-lg text-center transform hover:scale-[1.02] transition-transform">
+                            <p class="text-emerald-100 text-sm font-bold mb-2 uppercase">Today MC Profit</p>
                             <h4 class="text-2xl font-bold text-white">৳ <span id="dashMedTodayProfit">0</span></h4>
-                            <p class="text-xs text-cyan-100 mt-1 opacity-85">(Sale x 10%) - Expense</p>
+                            <p class="text-xs text-emerald-100 mt-1 opacity-80">(Sale x 10%) - Expense</p>
                         </div>
                     </div>
                 </div>
@@ -449,31 +443,31 @@
 
             <!-- MEDICINE CASH BOOK VIEW -->
             <div id="medicineCashBookView" class="view-section">
-                <h2 class="text-2xl font-bold text-white mb-6 border-b border-blue-900/60 pb-3"><i class="fas fa-cash-register mr-2 text-sky-400"></i> মেডিসিন ক্যাশ বুক (Ledger)</h2>
+                <h2 class="text-2xl font-bold text-white mb-6 border-b border-slate-700 pb-3"><i class="fas fa-cash-register mr-2 text-teal-400"></i> মেডিসিন ক্যাশ বুক (Ledger)</h2>
 
-                <div class="bg-[#0f2544] p-6 rounded-2xl shadow-lg border border-blue-800/50 mb-6">
-                    <h3 class="text-lg font-bold text-sky-300 mb-4 border-b border-blue-900/60 pb-2"><i class="fas fa-plus-circle mr-2"></i>নতুন এন্ট্রি / পোস্টিং</h3>
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 mb-6">
+                    <h3 class="text-lg font-bold text-indigo-400 mb-4 border-b border-slate-700 pb-2"><i class="fas fa-plus-circle mr-2"></i>নতুন এন্ট্রি / পোস্টিং</h3>
                     <div class="grid grid-cols-1 md:grid-cols-5 gap-3 mb-4">
-                        <input type="date" id="mcDate" class="border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white">
-                        <input type="text" id="mcNote" placeholder="বিবরণ / নোট লিখুন..." class="border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white md:col-span-2">
-                        <select id="mcType" class="border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white focus:border-blue-400">
+                        <input type="date" id="mcDate" class="border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white">
+                        <input type="text" id="mcNote" placeholder="বিবরণ / নোট লিখুন..." class="border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white md:col-span-2">
+                        <select id="mcType" class="border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white focus:border-indigo-500">
                             <option value="MC SALE">MC SALE (বিক্রি/জমা)</option>
                             <option value="MC PURCHASE">MC PURCHASE (ক্রয়/খরচ)</option>
                             <option value="EXPENSE">EXPENSE (অন্যান্য খরচ)</option>
                         </select>
-                        <input type="number" id="mcAmount" placeholder="পরিমাণ (৳)" class="border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white">
+                        <input type="number" id="mcAmount" placeholder="পরিমাণ (৳)" class="border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white">
                     </div>
                     <button onclick="addMcTransaction()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition">পোস্টিং দিন</button>
                 </div>
 
-                <div class="bg-[#0f2544] p-6 rounded-2xl shadow-lg border border-blue-800/50">
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700">
                     <div class="flex justify-between items-center mb-4">
-                        <h4 class="font-bold text-sky-200 text-lg">ক্যাশ বুক লেজার</h4>
-                        <input type="month" id="mcFilterMonth" onchange="renderMcLedger()" class="border border-blue-800/60 p-2 rounded bg-[#091729] text-white text-sm">
+                        <h4 class="font-bold text-slate-300 text-lg">ক্যাশ বুক লেজার</h4>
+                        <input type="month" id="mcFilterMonth" onchange="renderMcLedger()" class="border border-slate-600 p-2 rounded bg-slate-900 text-white text-sm">
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm text-slate-300">
-                            <thead class="text-xs text-sky-200 uppercase bg-[#091729] rounded-lg">
+                            <thead class="text-xs text-slate-400 uppercase bg-slate-900 rounded-lg">
                                 <tr>
                                     <th class="px-4 py-3 rounded-tl-lg">তারিখ</th>
                                     <th class="px-4 py-3">বিবরণ / নোট</th>
@@ -483,7 +477,7 @@
                                     <th class="px-4 py-3 text-center rounded-tr-lg">Action</th>
                                 </tr>
                             </thead>
-                            <tbody id="mcTableBody" class="divide-y divide-blue-900/40"></tbody>
+                            <tbody id="mcTableBody" class="divide-y divide-slate-700/50"></tbody>
                         </table>
                     </div>
                 </div>
@@ -491,40 +485,40 @@
 
             <!-- MEDICINE SHORT LIST VIEW -->
             <div id="medicineShortListView" class="view-section">
-                <h2 class="text-2xl font-bold text-white mb-6 border-b border-blue-900/60 pb-3 flex justify-between items-end">
-                    <span><i class="fas fa-list-ol mr-2 text-sky-400"></i> শর্ট লিস্ট প্যাড</span>
+                <h2 class="text-2xl font-bold text-white mb-6 border-b border-slate-700 pb-3 flex justify-between items-end">
+                    <span><i class="fas fa-list-ol mr-2 text-orange-400"></i> শর্ট লিস্ট প্যাড</span>
                 </h2>
 
                 <div class="max-w-2xl mx-auto">
-                    <div class="bg-[#0f2544] p-4 rounded-t-2xl border border-b-0 border-blue-800/50 no-print flex flex-col md:flex-row gap-3 justify-between items-center">
+                    <div class="bg-slate-800 p-4 rounded-t-2xl border border-b-0 border-slate-700 no-print flex flex-col md:flex-row gap-3 justify-between items-center">
                         <div class="flex gap-2 w-full md:w-auto">
-                            <input type="date" id="shortListDate" onchange="renderShortList()" class="border border-blue-800/60 p-2 rounded-lg text-sm bg-[#091729] text-white">
+                            <input type="date" id="shortListDate" onchange="renderShortList()" class="border border-slate-600 p-2 rounded-lg text-sm bg-slate-900 text-white">
                         </div>
                         <div class="flex gap-2 w-full md:w-auto">
-                            <button onclick="shareShortList()" class="flex-1 md:flex-none bg-sky-600 hover:bg-sky-500 text-white px-4 py-2 rounded-lg text-sm font-bold transition"><i class="fas fa-share-square mr-2"></i>Send Copy</button>
-                            <button onclick="window.print()" class="flex-1 md:flex-none bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-bold transition"><i class="fas fa-print mr-2"></i>Print</button>
+                            <button onclick="shareShortList()" class="flex-1 md:flex-none bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-bold transition"><i class="fas fa-share-square mr-2"></i>Send Copy</button>
+                            <button onclick="window.print()" class="flex-1 md:flex-none bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm font-bold transition"><i class="fas fa-print mr-2"></i>Print</button>
                         </div>
                     </div>
 
-                    <div class="bg-[#0f2544] p-4 border border-blue-800/50 border-t-0 border-b-0 no-print flex flex-col md:flex-row gap-3">
-                        <input type="text" id="medName" placeholder="ঔষধের বিবরণ" class="flex-1 border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white focus:border-blue-400">
+                    <div class="bg-slate-800 p-4 border border-slate-700 border-t-0 border-b-0 no-print flex flex-col md:flex-row gap-3">
+                        <input type="text" id="medName" placeholder="ঔষধের বিবরণ" class="flex-1 border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white focus:border-indigo-500">
                         <div class="flex gap-3">
-                            <input type="number" id="medQty" placeholder="পরিমাণ" class="flex-1 md:w-24 border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white focus:border-blue-400">
-                            <input type="number" id="medPrice" placeholder="মূল্য (৳)" class="flex-1 md:w-32 border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white focus:border-blue-400">
+                            <input type="number" id="medQty" placeholder="পরিমাণ" class="flex-1 md:w-24 border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white focus:border-indigo-500">
+                            <input type="number" id="medPrice" placeholder="মূল্য (৳)" class="flex-1 md:w-32 border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white focus:border-indigo-500">
                         </div>
-                        <button onclick="addShortList()" class="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2.5 rounded-lg font-bold transition w-full md:w-auto"><i class="fas fa-plus mr-2"></i>লিস্টে যোগ করুন</button>
+                        <button onclick="addShortList()" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 rounded-lg font-bold transition w-full md:w-auto"><i class="fas fa-plus mr-2"></i>লিস্টে যোগ করুন</button>
                     </div>
 
-                    <div class="bg-white p-6 md:p-10 rounded-b-2xl shadow-2xl border-t-4 border-blue-600" id="printPad">
+                    <div class="bg-white p-6 md:p-10 rounded-b-2xl shadow-2xl border-t-4 border-indigo-600" id="printPad">
                         <div class="text-center mb-6 border-b-2 border-slate-300 pb-4 text-slate-800">
-                            <h2 class="text-2xl font-bold text-blue-700">মঈজুদ্দীন শাহ মেডিসিন</h2>
+                            <h2 class="text-2xl font-bold text-indigo-700">মঈজুদ্দীন শাহ মেডিসিন</h2>
                             <p class="text-sm font-medium mt-1">পূর্ব গুমানমর্দ্দন, চৌমুহনী বাজার, চট্টগ্রাম</p>
                             <p class="text-sm font-bold mt-1"><i class="fas fa-phone-alt mr-1"></i> 01816533969, 01690070909</p>
                         </div>
 
                         <div class="flex justify-between items-center mb-4 text-slate-800">
-                            <h3 class="text-lg font-bold underline decoration-blue-300 decoration-2 underline-offset-4">শর্ট লিস্ট ভাউচার</h3>
-                            <p class="text-sm font-bold bg-blue-50 px-3 py-1 rounded text-blue-900">তারিখ: <span id="displayShortListDate"></span></p>
+                            <h3 class="text-lg font-bold underline decoration-indigo-300 decoration-2 underline-offset-4">শর্ট লিস্ট ভাউচার</h3>
+                            <p class="text-sm font-bold bg-slate-100 px-3 py-1 rounded">তারিখ: <span id="displayShortListDate"></span></p>
                         </div>
 
                         <div class="text-slate-800 font-semibold mb-2 flex justify-between px-2 text-sm border-b border-slate-800 pb-1">
@@ -539,20 +533,20 @@
 
             <!-- SIM Info View -->
             <div id="bkashSimView" class="view-section">
-                <h2 class="text-2xl font-bold text-white mb-6 border-b border-blue-900/60 pb-3"><i class="fas fa-sim-card text-sky-400 mr-2"></i> সিমের তথ্য</h2>
+                <h2 class="text-2xl font-bold text-white mb-6 border-b border-slate-700 pb-3"><i class="fas fa-sim-card text-indigo-400 mr-2"></i> সিমের তথ্য</h2>
                 <div id="simList" class="space-y-4"></div>
             </div>
 
             <!-- Settings -->
             <div id="settingsView" class="view-section">
-                <h2 class="text-2xl font-bold text-white mb-6 border-b border-blue-900/60 pb-3"><i class="fas fa-cog mr-2 text-sky-400"></i>সেটিংস ম্যানেজার</h2>
+                <h2 class="text-2xl font-bold text-white mb-6 border-b border-slate-700 pb-3"><i class="fas fa-cog mr-2 text-slate-400"></i>সেটিংস ম্যানেজার</h2>
 
-                <div class="bg-[#0f2544] p-6 rounded-2xl shadow-lg border border-blue-800/50 mb-6">
-                    <h3 class="text-lg font-bold text-sky-300 mb-4">নতুন খাত (Category) যুক্ত করুন</h3>
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 mb-6">
+                    <h3 class="text-lg font-bold text-indigo-400 mb-4">নতুন খাত (Category) যুক্ত করুন</h3>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">কোন অপশনে যুক্ত করবেন?</label>
-                            <select id="settingCategoryType" class="w-full border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white focus:border-blue-400">
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">কোন অপশনে যুক্ত করবেন?</label>
+                            <select id="settingCategoryType" class="w-full border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white focus:border-indigo-500">
                                 <option value="capital">বিকাশ মূলধন (Ledger)</option>
                                 <option value="sim">সিমের তথ্য (Simple Update)</option>
                                 <option value="transaction">বিকাশ লেনদেন (Ledger)</option>
@@ -562,38 +556,38 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">খাতের নাম</label>
-                            <input type="text" id="settingKhatName" placeholder="যেমন: ব্যাংক লোন, কাস্টমার নাম..." class="w-full border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white">
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">খাতের নাম</label>
+                            <input type="text" id="settingKhatName" placeholder="যেমন: ব্যাংক লোন, কাস্টমার নাম..." class="w-full border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">প্রাথমিক ব্যালেন্স (৳)</label>
-                            <input type="number" id="settingInitialBalance" placeholder="0" class="w-full border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white">
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">প্রাথমিক ব্যালেন্স (৳)</label>
+                            <input type="number" id="settingInitialBalance" placeholder="0" class="w-full border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white">
                         </div>
                     </div>
-                    <button onclick="addDynamicKhat()" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-500 transition"><i class="fas fa-plus mr-2"></i>খাত যুক্ত করুন</button>
+                    <button onclick="addDynamicKhat()" class="w-full bg-indigo-600 text-white font-bold py-3 rounded-lg hover:bg-indigo-500 transition"><i class="fas fa-plus mr-2"></i>খাত যুক্ত করুন</button>
                 </div>
             </div>
 
             <!-- LEDGER VIEWS -->
             <div id="bkashCapitalView" class="view-section">
-                <h2 class="text-2xl font-bold text-white mb-6 border-b border-blue-900/60 pb-3 flex justify-between items-end">
-                    <span><i class="fas fa-coins text-sky-400 mr-2"></i> বিকাশ মূলধন</span>
+                <h2 class="text-2xl font-bold text-white mb-6 border-b border-slate-700 pb-3 flex justify-between items-end">
+                    <span><i class="fas fa-coins text-yellow-400 mr-2"></i> বিকাশ মূলধন</span>
                     <span class="text-sm font-normal text-slate-400">Total: ৳<span id="headerTotalCapital" class="text-white font-bold">0</span></span>
                 </h2>
                 <div id="capitalList" class="space-y-4"></div>
             </div>
 
             <div id="bkashARView" class="view-section">
-                <h2 class="text-2xl font-bold text-white mb-6 border-b border-blue-900/60 pb-3 flex justify-between items-end">
-                    <span><i class="fas fa-hand-holding-usd text-sky-400 mr-2"></i> A/R-দেনাদার</span>
+                <h2 class="text-2xl font-bold text-white mb-6 border-b border-slate-700 pb-3 flex justify-between items-end">
+                    <span><i class="fas fa-hand-holding-usd text-emerald-400 mr-2"></i> A/R-দেনাদার</span>
                     <span class="text-sm font-normal text-slate-400">Total: ৳<span id="headerTotalDenadar" class="text-white font-bold">0</span></span>
                 </h2>
                 <div id="denadarList" class="space-y-4"></div>
             </div>
 
             <div id="bkashTransactionView" class="view-section">
-                <h2 class="text-2xl font-bold text-white mb-6 border-b border-blue-900/60 pb-3 flex justify-between items-end">
-                    <span><i class="fas fa-exchange-alt text-sky-400 mr-2"></i> bKash Transaction</span>
+                <h2 class="text-2xl font-bold text-white mb-6 border-b border-slate-700 pb-3 flex justify-between items-end">
+                    <span><i class="fas fa-exchange-alt text-blue-400 mr-2"></i> bKash Transaction</span>
                     <span class="text-sm font-normal text-slate-400">Total: ৳<span id="headerTotalTransaction" class="text-white font-bold">0</span></span>
                 </h2>
                 <div id="transactionList" class="space-y-4"></div>
@@ -601,67 +595,67 @@
 
             <!-- SIMPLE VIEWS -->
             <div id="bkashCashView" class="view-section">
-                <h2 class="text-2xl font-bold text-white mb-6 border-b border-blue-900/60 pb-3 flex justify-between items-end">
-                    <span><i class="fas fa-money-bill-wave text-sky-400 mr-2"></i> ক্যাশ</span>
+                <h2 class="text-2xl font-bold text-white mb-6 border-b border-slate-700 pb-3 flex justify-between items-end">
+                    <span><i class="fas fa-money-bill-wave text-teal-400 mr-2"></i> ক্যাশ</span>
                     <span class="text-sm font-normal text-slate-400">Total: ৳<span id="headerTotalCashView" class="text-white font-bold">0</span></span>
                 </h2>
                 <div id="cashList" class="space-y-4"></div>
             </div>
 
             <div id="bkashBankView" class="view-section">
-                <h2 class="text-2xl font-bold text-white mb-6 border-b border-blue-900/60 pb-3 flex justify-between items-end">
-                    <span><i class="fas fa-university text-sky-400 mr-2"></i> ব্যাংক</span>
+                <h2 class="text-2xl font-bold text-white mb-6 border-b border-slate-700 pb-3 flex justify-between items-end">
+                    <span><i class="fas fa-university text-orange-400 mr-2"></i> ব্যাংক</span>
                     <span class="text-sm font-normal text-slate-400">Total: ৳<span id="headerTotalBankView" class="text-white font-bold">0</span></span>
                 </h2>
                 <div id="bankList" class="space-y-4"></div>
             </div>
 
             <!-- GENERAL LEDGER MODAL (bKash Transaction, Capital, A/R) -->
-            <div id="ledgerModal" class="hidden fixed inset-0 bg-[#071120]/95 z-[100] flex flex-col p-4 md:p-10 backdrop-blur-sm overflow-y-auto">
-                <div class="max-w-4xl w-full mx-auto bg-[#0f2544] rounded-2xl shadow-2xl border border-blue-800/60 flex flex-col">
-                    <div class="p-6 border-b border-blue-900/60 flex justify-between items-start bg-[#0b1b33] rounded-t-2xl no-print">
+            <div id="ledgerModal" class="hidden fixed inset-0 bg-slate-900/95 z-[100] flex flex-col p-4 md:p-10 backdrop-blur-sm overflow-y-auto">
+                <div class="max-w-4xl w-full mx-auto bg-slate-800 rounded-2xl shadow-2xl border border-slate-700 flex flex-col">
+                    <div class="p-6 border-b border-slate-700 flex justify-between items-start bg-slate-800/80 rounded-t-2xl no-print">
                         <div>
-                            <p class="text-xs text-sky-400 font-bold uppercase tracking-wider mb-1" id="ledgerCategoryName">লেজার</p>
+                            <p class="text-xs text-blue-400 font-bold uppercase tracking-wider mb-1" id="ledgerCategoryName">লেজার</p>
                             <h2 class="text-3xl font-bold text-white" id="ledgerTitle">খাতের নাম</h2>
-                            <p class="text-sm text-slate-400 mt-2">বর্তমান ব্যালেন্স: <span class="text-xl font-bold text-sky-400 ml-1">৳ <span id="ledgerCurrentBalance">0</span></span></p>
+                            <p class="text-sm text-slate-400 mt-2">বর্তমান ব্যালেন্স: <span class="text-xl font-bold text-emerald-400 ml-1">৳ <span id="ledgerCurrentBalance">0</span></span></p>
                         </div>
-                        <div class="flex items-center gap-2.5">
-                            <button onclick="openGenPdfDrawer()" class="bg-blue-600 hover:bg-blue-500 text-white rounded-lg px-4 py-2 font-bold transition flex items-center"><i class="fas fa-file-pdf mr-2"></i>Send PDF</button>
-                            <button onclick="closeLedger()" class="bg-[#16335e] hover:bg-blue-600 text-white rounded-full w-10 h-10 flex items-center justify-center transition" title="বন্ধ করুন / Back"><i class="fas fa-times"></i></button>
+                        <div class="flex items-center gap-3">
+                            <button onclick="openGenPdfDrawer()" class="bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg px-4 py-2 font-bold transition flex items-center"><i class="fas fa-file-pdf mr-2"></i>Send PDF</button>
+                            <button onclick="closeLedger()" class="bg-slate-700 hover:bg-slate-600 text-white rounded-full w-10 h-10 flex items-center justify-center transition"><i class="fas fa-times"></i></button>
                         </div>
                     </div>
 
                     <!-- DATE-WISE SEND PDF & MESSAGE DRAWER -->
-                    <div id="genPdfDrawer" class="hidden bg-[#091729] border-b border-blue-500/40 p-5 no-print">
+                    <div id="genPdfDrawer" class="hidden bg-slate-900 border-b border-indigo-500/40 p-5 no-print">
                         <div class="flex justify-between items-center mb-3">
-                            <h4 class="font-bold text-sky-400 text-sm"><i class="fas fa-calendar-check mr-2"></i>তারিখ অনুযায়ী PDF ও রিমাইন্ডার মেসেজ পাঠান</h4>
+                            <h4 class="font-bold text-indigo-400 text-sm"><i class="fas fa-calendar-check mr-2"></i>তারিখ অনুযায়ী PDF ও রিমাইন্ডার মেসেজ পাঠান</h4>
                             <button onclick="closeGenPdfDrawer()" class="text-slate-400 hover:text-white text-sm"><i class="fas fa-times"></i></button>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
                             <div>
                                 <label class="block text-xs text-slate-400 mb-1">শুরুর তারিখ (From Date)</label>
-                                <input type="date" id="genPdfFilterFromDate" onchange="filterGenLedgerForPdf()" class="w-full border border-blue-800/60 p-2 rounded-lg text-sm bg-[#0f2544] text-white">
+                                <input type="date" id="genPdfFilterFromDate" onchange="filterGenLedgerForPdf()" class="w-full border border-slate-600 p-2 rounded-lg text-sm bg-slate-800 text-white">
                             </div>
                             <div>
                                 <label class="block text-xs text-slate-400 mb-1">শেষ তারিখ (To Date)</label>
-                                <input type="date" id="genPdfFilterToDate" onchange="filterGenLedgerForPdf()" class="w-full border border-blue-800/60 p-2 rounded-lg text-sm bg-[#0f2544] text-white">
+                                <input type="date" id="genPdfFilterToDate" onchange="filterGenLedgerForPdf()" class="w-full border border-slate-600 p-2 rounded-lg text-sm bg-slate-800 text-white">
                             </div>
                         </div>
                         <div class="mb-3">
                             <label class="block text-xs text-slate-400 mb-1">কাস্টমারকে পাঠানোর মেসেজ (বাংলায় লিখুন)</label>
-                            <textarea id="genReminderMessage" rows="2" class="w-full border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#0f2544] text-white">আপনার হিসাব চেক করে নিন, প্রয়োজনীয় ব্যবস্থা নিন।</textarea>
+                            <textarea id="genReminderMessage" rows="2" class="w-full border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-800 text-white">আপনার হিসাব চেক করে নিন, প্রয়োজনীয় ব্যবস্থা নিন।</textarea>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <button onclick="generateFilteredGenPDF()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition"><i class="fas fa-file-pdf mr-2"></i>Download / Share PDF</button>
-                            <button onclick="sendGenWhatsAppMessage()" class="flex-1 bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition"><i class="fab fa-whatsapp mr-2"></i>Send WhatsApp Message</button>
-                            <button onclick="resetGenPdfFilter()" class="bg-[#16335e] hover:bg-blue-700 text-slate-200 font-semibold py-2.5 px-3 rounded-lg text-xs transition">সব দেখুন</button>
+                            <button onclick="generateFilteredGenPDF()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition"><i class="fas fa-file-pdf mr-2"></i>Download / Share PDF</button>
+                            <button onclick="sendGenWhatsAppMessage()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition"><i class="fab fa-whatsapp mr-2"></i>Send WhatsApp Message</button>
+                            <button onclick="resetGenPdfFilter()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold py-2.5 px-3 rounded-lg text-xs transition">সব দেখুন</button>
                         </div>
                     </div>
 
-                    <div id="printableGenLedger" class="bg-[#0f2544] rounded-b-2xl">
-                        <div class="hidden print-header bg-white p-6 border-b-2 border-blue-600 text-slate-800">
+                    <div id="printableGenLedger" class="bg-slate-800 rounded-b-2xl">
+                        <div class="hidden print-header bg-white p-6 border-b-2 border-indigo-600 text-slate-800">
                             <div class="text-center mb-4">
-                                <h2 class="text-2xl font-bold text-blue-700">মঈজুদ্দীন শাহ মেডিসিন এন্ড টেলিকম</h2>
+                                <h2 class="text-2xl font-bold text-indigo-700">মঈজুদ্দীন শাহ মেডিসিন এন্ড টেলিকম</h2>
                                 <p class="text-sm font-medium mt-1">পূর্ব গুমানমর্দ্দন, চৌমুহনী বাজার, চট্টগ্রাম</p>
                                 <p class="text-sm font-bold mt-1"><i class="fas fa-phone-alt mr-1"></i> 01816533969, 01690070909</p>
                             </div>
@@ -672,29 +666,29 @@
                                 </div>
                                 <div class="text-right">
                                     <p class="font-bold">তারিখ: <span class="font-normal" id="pdfGenLedgerDate"></span></p>
-                                    <p class="font-bold text-blue-700" id="pdfGenDateRangeText"></p>
+                                    <p class="font-bold text-indigo-700" id="pdfGenDateRangeText"></p>
                                 </div>
                             </div>
-                            <div id="pdfGenReminderNoteBox" class="mt-3 p-2.5 bg-blue-50 border border-blue-300 rounded text-xs font-semibold text-slate-800 text-center"></div>
+                            <div id="pdfGenReminderNoteBox" class="mt-3 p-2.5 bg-amber-50 border border-amber-300 rounded text-xs font-semibold text-slate-800 text-center"></div>
                         </div>
 
-                        <div class="p-6 bg-[#0b1b33] border-b border-blue-900/60 no-print">
+                        <div class="p-6 bg-slate-850 border-b border-slate-700 no-print">
                             <div class="flex flex-wrap md:flex-nowrap gap-3">
                                 <input type="hidden" id="genLedgerEditId">
-                                <input type="date" id="ledgerDate" class="border border-blue-800/60 p-2.5 rounded-lg text-sm text-white w-full md:w-auto">
-                                <input type="text" id="ledgerDetails" placeholder="বিবরণ..." class="flex-1 border border-blue-800/60 p-2.5 rounded-lg text-sm text-white">
-                                <select id="ledgerType" class="border border-blue-800/60 p-2.5 rounded-lg text-sm text-white w-full md:w-32">
+                                <input type="date" id="ledgerDate" class="border border-slate-600 p-2.5 rounded-lg text-sm text-white w-full md:w-auto">
+                                <input type="text" id="ledgerDetails" placeholder="বিবরণ..." class="flex-1 border border-slate-600 p-2.5 rounded-lg text-sm text-white">
+                                <select id="ledgerType" class="border border-slate-600 p-2.5 rounded-lg text-sm text-white w-full md:w-32">
                                     <option value="dr">যোগ (+)</option>
                                     <option value="cr">বিয়োগ (-)</option>
                                 </select>
-                                <input type="number" id="ledgerAmount" placeholder="পরিমাণ" class="w-full md:w-32 border border-blue-800/60 p-2.5 rounded-lg text-sm text-white">
-                                <button onclick="addLedgerTransaction()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 px-6 rounded-lg transition" id="genLedgerSaveBtn">Save</button>
+                                <input type="number" id="ledgerAmount" placeholder="পরিমাণ" class="w-full md:w-32 border border-slate-600 p-2.5 rounded-lg text-sm text-white">
+                                <button onclick="addLedgerTransaction()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 px-6 rounded-lg transition" id="genLedgerSaveBtn">Save</button>
                             </div>
                         </div>
 
                         <div class="p-6 overflow-x-auto pdf-table-wrapper">
                             <table class="w-full text-left text-sm text-slate-300 pdf-table">
-                                <thead class="text-xs text-sky-200 uppercase bg-[#091729] rounded-lg pdf-thead">
+                                <thead class="text-xs text-slate-400 uppercase bg-slate-900 rounded-lg pdf-thead">
                                     <tr>
                                         <th class="px-4 py-3 rounded-tl-lg">তারিখ</th>
                                         <th class="px-4 py-3">বিবরণ</th>
@@ -704,9 +698,9 @@
                                         <th class="px-4 py-3 text-center rounded-tr-lg no-print">Action</th>
                                     </tr>
                                 </thead>
-                                <tbody id="ledgerTableBody" class="divide-y divide-blue-900/40 pdf-tbody"></tbody>
+                                <tbody id="ledgerTableBody" class="divide-y divide-slate-700/50 pdf-tbody"></tbody>
                             </table>
-                            <div class="hidden print-footer text-right p-4 text-slate-800 font-bold text-lg mt-4 bg-blue-50 rounded-b-lg">
+                            <div class="hidden print-footer text-right p-4 text-slate-800 font-bold text-lg mt-4 bg-slate-100 rounded-b-lg">
                                 বর্তমান ব্যালেন্স: <span id="pdfGenTotalBal"></span>
                             </div>
                         </div>
@@ -715,53 +709,53 @@
             </div>
 
             <!-- BAKI KHATA LEDGER MODAL -->
-            <div id="bakiLedgerModal" class="hidden fixed inset-0 bg-[#071120]/95 z-[100] flex flex-col p-4 md:p-10 backdrop-blur-sm overflow-y-auto">
-                <div class="max-w-4xl w-full mx-auto bg-[#0f2544] rounded-2xl shadow-2xl border border-blue-800/60 flex flex-col">
-                    <div class="p-6 border-b border-blue-900/60 flex justify-between items-start bg-[#0b1b33] rounded-t-2xl no-print">
+            <div id="bakiLedgerModal" class="hidden fixed inset-0 bg-slate-900/95 z-[100] flex flex-col p-4 md:p-10 backdrop-blur-sm overflow-y-auto">
+                <div class="max-w-4xl w-full mx-auto bg-slate-800 rounded-2xl shadow-2xl border border-slate-700 flex flex-col">
+                    <div class="p-6 border-b border-slate-700 flex justify-between items-start bg-slate-800/80 rounded-t-2xl no-print">
                         <div>
-                            <p class="text-xs text-sky-400 font-bold uppercase tracking-wider mb-1">বাকি খাতা লেজার</p>
+                            <p class="text-xs text-orange-400 font-bold uppercase tracking-wider mb-1">বাকি খাতা লেজার</p>
                             <h2 class="text-3xl font-bold text-white" id="bakiLedgerTitle">কাস্টমারের নাম</h2>
                             <p class="text-sm text-slate-400 mt-1"><i class="fas fa-phone mr-1"></i><span id="bakiLedgerPhone"></span> | <i class="fas fa-map-marker-alt mr-1"></i><span id="bakiLedgerAddress"></span></p>
                             <p class="text-sm text-slate-400 mt-3">বর্তমান ব্যালেন্স: <span class="text-xl font-bold ml-1" id="bakiLedgerCurrentBalance">৳ 0</span></p>
                         </div>
 
-                        <div class="flex items-center gap-2.5">
-                            <button onclick="openBakiPdfDrawer()" class="bg-blue-600 hover:bg-blue-500 text-white rounded-lg px-4 py-2 font-bold transition flex items-center"><i class="fas fa-file-pdf mr-2"></i>Send PDF</button>
-                            <button onclick="closeBakiLedger()" class="bg-[#16335e] hover:bg-blue-600 text-white rounded-full w-10 h-10 flex items-center justify-center transition" title="বন্ধ করুন / Back"><i class="fas fa-times"></i></button>
+                        <div class="flex items-center gap-3">
+                            <button onclick="openBakiPdfDrawer()" class="bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg px-4 py-2 font-bold transition flex items-center"><i class="fas fa-file-pdf mr-2"></i>Send PDF</button>
+                            <button onclick="closeBakiLedger()" class="bg-slate-700 hover:bg-slate-600 text-white rounded-full w-10 h-10 flex items-center justify-center transition"><i class="fas fa-times"></i></button>
                         </div>
                     </div>
 
                     <!-- DATE-WISE SEND PDF & MESSAGE DRAWER -->
-                    <div id="bakiPdfDrawer" class="hidden bg-[#091729] border-b border-blue-500/40 p-5 no-print">
+                    <div id="bakiPdfDrawer" class="hidden bg-slate-900 border-b border-indigo-500/40 p-5 no-print">
                         <div class="flex justify-between items-center mb-3">
-                            <h4 class="font-bold text-sky-400 text-sm"><i class="fas fa-calendar-check mr-2"></i>তারিখ অনুযায়ী PDF ও রিমাইন্ডার মেসেজ পাঠান</h4>
+                            <h4 class="font-bold text-indigo-400 text-sm"><i class="fas fa-calendar-check mr-2"></i>তারিখ অনুযায়ী PDF ও রিমাইন্ডার মেসেজ পাঠান</h4>
                             <button onclick="closeBakiPdfDrawer()" class="text-slate-400 hover:text-white text-sm"><i class="fas fa-times"></i></button>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
                             <div>
                                 <label class="block text-xs text-slate-400 mb-1">শুরুর তারিখ (From Date)</label>
-                                <input type="date" id="pdfFilterFromDate" onchange="filterBakiLedgerForPdf()" class="w-full border border-blue-800/60 p-2 rounded-lg text-sm bg-[#0f2544] text-white">
+                                <input type="date" id="pdfFilterFromDate" onchange="filterBakiLedgerForPdf()" class="w-full border border-slate-600 p-2 rounded-lg text-sm bg-slate-800 text-white">
                             </div>
                             <div>
                                 <label class="block text-xs text-slate-400 mb-1">শেষ তারিখ (To Date)</label>
-                                <input type="date" id="pdfFilterToDate" onchange="filterBakiLedgerForPdf()" class="w-full border border-blue-800/60 p-2 rounded-lg text-sm bg-[#0f2544] text-white">
+                                <input type="date" id="pdfFilterToDate" onchange="filterBakiLedgerForPdf()" class="w-full border border-slate-600 p-2 rounded-lg text-sm bg-slate-800 text-white">
                             </div>
                         </div>
                         <div class="mb-3">
                             <label class="block text-xs text-slate-400 mb-1">কাস্টমারকে পাঠানোর মেসেজ (বাংলায় লিখুন)</label>
-                            <textarea id="bakiReminderMessage" rows="2" class="w-full border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#0f2544] text-white">আপনার বকেয়া হিসাব চেক করে নিন, বাকি টাকা পরিশোধ করুন।</textarea>
+                            <textarea id="bakiReminderMessage" rows="2" class="w-full border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-800 text-white">আপনার বকেয়া হিসাব চেক করে নিন, বাকি টাকা পরিশোধ করুন।</textarea>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <button onclick="generateFilteredBakiPDF()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition"><i class="fas fa-file-pdf mr-2"></i>Download / Share PDF</button>
-                            <button onclick="sendBakiWhatsAppMessage()" class="flex-1 bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition"><i class="fab fa-whatsapp mr-2"></i>Send WhatsApp Message</button>
-                            <button onclick="resetBakiPdfFilter()" class="bg-[#16335e] hover:bg-blue-700 text-slate-200 font-semibold py-2.5 px-3 rounded-lg text-xs transition">সব দেখুন</button>
+                            <button onclick="generateFilteredBakiPDF()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition"><i class="fas fa-file-pdf mr-2"></i>Download / Share PDF</button>
+                            <button onclick="sendBakiWhatsAppMessage()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition"><i class="fab fa-whatsapp mr-2"></i>Send WhatsApp Message</button>
+                            <button onclick="resetBakiPdfFilter()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold py-2.5 px-3 rounded-lg text-xs transition">সব দেখুন</button>
                         </div>
                     </div>
 
-                    <div id="printableBakiLedger" class="bg-[#0f2544] rounded-b-2xl">
-                        <div class="hidden print-header bg-white p-6 border-b-2 border-blue-600 text-slate-800">
+                    <div id="printableBakiLedger" class="bg-slate-800 rounded-b-2xl">
+                        <div class="hidden print-header bg-white p-6 border-b-2 border-indigo-600 text-slate-800">
                             <div class="text-center mb-4">
-                                <h2 class="text-2xl font-bold text-blue-700">মঈজুদ্দীন শাহ মেডিসিন এন্ড টেলিকম</h2>
+                                <h2 class="text-2xl font-bold text-indigo-700">মঈজুদ্দীন শাহ মেডিসিন এন্ড টেলিকম</h2>
                                 <p class="text-sm font-medium mt-1">পূর্ব গুমানমর্দ্দন, চৌমুহনী বাজার, চট্টগ্রাম</p>
                                 <p class="text-sm font-bold mt-1"><i class="fas fa-phone-alt mr-1"></i> 01816533969, 01690070909</p>
                             </div>
@@ -772,17 +766,17 @@
                                 </div>
                                 <div class="text-right">
                                     <p class="font-bold">ঠিকানা: <span id="pdfCustomerAddress" class="font-normal"></span></p>
-                                    <p class="font-bold text-blue-700" id="pdfDateRangeText"></p>
+                                    <p class="font-bold text-indigo-700" id="pdfDateRangeText"></p>
                                 </div>
                             </div>
-                            <div id="pdfReminderNoteBox" class="mt-3 p-2.5 bg-blue-50 border border-blue-300 rounded text-xs font-semibold text-slate-800 text-center"></div>
+                            <div id="pdfReminderNoteBox" class="mt-3 p-2.5 bg-amber-50 border border-amber-300 rounded text-xs font-semibold text-slate-800 text-center"></div>
                         </div>
 
-                        <div class="p-6 bg-[#0b1b33] border-b border-blue-900/60 no-print">
+                        <div class="p-6 bg-slate-850 border-b border-slate-700 no-print">
                             <div class="flex justify-between items-center mb-3">
-                                <h4 class="font-bold text-sky-200" id="bakiFormTitle"><i class="fas fa-plus-circle mr-2 text-sky-400"></i>নতুন লেনদেন</h4>
+                                <h4 class="font-bold text-slate-300" id="bakiFormTitle"><i class="fas fa-plus-circle mr-2 text-indigo-400"></i>নতুন লেনদেন</h4>
                                 <div class="flex items-center gap-2">
-                                    <input type="checkbox" id="bakiSmsCheckbox" class="w-4 h-4 text-blue-600 bg-[#0f2544] border-blue-700 rounded">
+                                    <input type="checkbox" id="bakiSmsCheckbox" class="w-4 h-4 text-indigo-600 bg-slate-700 border-slate-500 rounded">
                                     <label for="bakiSmsCheckbox" class="text-sm text-slate-400 cursor-pointer">SMS পাঠান (চার্জ প্রযোজ্য)</label>
                                 </div>
                             </div>
@@ -790,19 +784,19 @@
                             <input type="hidden" id="bakiEditId" value="">
 
                             <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
-                                <input type="date" id="bakiDate" class="border border-blue-800/60 p-2.5 rounded-lg text-sm text-white w-full">
-                                <input type="text" id="bakiDetails" placeholder="বিবরণ (যেমন: ঔষধ ক্রয়)" class="border border-blue-800/60 p-2.5 rounded-lg text-sm text-white w-full md:col-span-2">
-                                <input type="number" id="bakiAmount" placeholder="টাকার পরিমাণ (৳)" class="border border-blue-800/60 p-2.5 rounded-lg text-sm text-white w-full">
+                                <input type="date" id="bakiDate" class="border border-slate-600 p-2.5 rounded-lg text-sm text-white w-full">
+                                <input type="text" id="bakiDetails" placeholder="বিবরণ (যেমন: ঔষধ ক্রয়)" class="border border-slate-600 p-2.5 rounded-lg text-sm text-white w-full md:col-span-2">
+                                <input type="number" id="bakiAmount" placeholder="টাকার পরিমাণ (৳)" class="border border-slate-600 p-2.5 rounded-lg text-sm text-white w-full">
                             </div>
                             <div class="flex gap-3">
-                                <button onclick="saveBakiTransaction('dr')" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition"><i class="fas fa-arrow-up mr-2"></i>দিলাম (Dr/পাবো)</button>
-                                <button onclick="saveBakiTransaction('cr')" class="flex-1 bg-sky-600 hover:bg-sky-500 text-white font-bold py-3 rounded-lg transition"><i class="fas fa-arrow-down mr-2"></i>পেলাম (Cr/দিবো)</button>
+                                <button onclick="saveBakiTransaction('dr')" class="flex-1 bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 rounded-lg transition"><i class="fas fa-arrow-up mr-2"></i>দিলাম (Dr/পাবো)</button>
+                                <button onclick="saveBakiTransaction('cr')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg transition"><i class="fas fa-arrow-down mr-2"></i>পেলাম (Cr/দিবো)</button>
                             </div>
                         </div>
 
                         <div class="p-6 overflow-x-auto pdf-table-wrapper">
                             <table class="w-full text-left text-sm text-slate-300 pdf-table">
-                                <thead class="text-xs text-sky-200 uppercase bg-[#091729] rounded-lg pdf-thead">
+                                <thead class="text-xs text-slate-400 uppercase bg-slate-900 rounded-lg pdf-thead">
                                     <tr>
                                         <th class="px-4 py-3 rounded-tl-lg">তারিখ</th>
                                         <th class="px-4 py-3">বিবরণ</th>
@@ -812,9 +806,9 @@
                                         <th class="px-4 py-3 text-center rounded-tr-lg no-print">অ্যাকশন</th>
                                     </tr>
                                 </thead>
-                                <tbody id="bakiLedgerTableBody" class="divide-y divide-blue-900/40 pdf-tbody"></tbody>
+                                <tbody id="bakiLedgerTableBody" class="divide-y divide-slate-700/50 pdf-tbody"></tbody>
                             </table>
-                            <div class="hidden print-footer text-right p-4 text-slate-800 font-bold text-lg mt-4 bg-blue-50 rounded-b-lg">
+                            <div class="hidden print-footer text-right p-4 text-slate-800 font-bold text-lg mt-4 bg-slate-100 rounded-b-lg">
                                 মোট বকেয়া: <span id="pdfTotalDue"></span>
                             </div>
                         </div>
@@ -823,80 +817,88 @@
             </div>
 
             <!-- NEW CUSTOMER MODAL -->
-            <div id="newCustomerModal" class="hidden fixed inset-0 bg-[#071120]/95 z-[110] flex items-center justify-center p-4 backdrop-blur-sm">
-                <div class="bg-[#0f2544] p-6 rounded-2xl shadow-2xl border border-blue-800/60 w-full max-w-md">
-                    <div class="flex justify-between items-center mb-4 border-b border-blue-900/60 pb-3">
-                        <h3 class="text-xl font-bold text-white"><i class="fas fa-user-plus mr-2 text-sky-400"></i>নতুন কাস্টমার</h3>
+            <div id="newCustomerModal" class="hidden fixed inset-0 bg-slate-900/95 z-[110] flex items-center justify-center p-4 backdrop-blur-sm">
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-2xl border border-slate-700 w-full max-w-md">
+                    <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-3">
+                        <h3 class="text-xl font-bold text-white"><i class="fas fa-user-plus mr-2 text-indigo-400"></i>নতুন কাস্টমার</h3>
                         <button onclick="closeNewCustomerModal()" class="text-slate-400 hover:text-white"><i class="fas fa-times text-lg"></i></button>
                     </div>
                     <div class="space-y-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">কাস্টমারের নাম</label>
-                            <input type="text" id="newCustomerName" class="w-full border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white">
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">কাস্টমারের নাম</label>
+                            <input type="text" id="newCustomerName" class="w-full border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">মোবাইল নাম্বার</label>
-                            <input type="text" id="newCustomerMobile" class="w-full border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white">
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">মোবাইল নাম্বার</label>
+                            <input type="text" id="newCustomerMobile" class="w-full border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">ঠিকানা / বাড়ির নাম</label>
-                            <input type="text" id="newCustomerAddress" class="w-full border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white">
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">ঠিকানা / বাড়ির নাম</label>
+                            <input type="text" id="newCustomerAddress" class="w-full border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">পূর্বের বকেয়া / ব্যালেন্স (৳)</label>
-                            <input type="number" id="newCustomerBalance" placeholder="না থাকলে খালি রাখুন" class="w-full border border-blue-800/60 p-2.5 rounded-lg text-sm bg-[#091729] text-white">
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">পূর্বের বকেয়া / ব্যালেন্স (৳)</label>
+                            <input type="number" id="newCustomerBalance" placeholder="না থাকলে খালি রাখুন" class="w-full border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white">
                         </div>
-                        <button onclick="addNewBakiCustomer()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg mt-2 transition">কাস্টমার সেভ করুন</button>
+                        <button onclick="addNewBakiCustomer()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-lg mt-2 transition">কাস্টমার সেভ করুন</button>
                     </div>
                 </div>
             </div>
 
             <!-- PROFIT ADJUST MODAL -->
-            <div id="profitModal" class="hidden fixed inset-0 bg-[#071120]/95 z-[120] flex items-center justify-center p-4 backdrop-blur-sm">
-                <div class="bg-[#0f2544] p-6 rounded-2xl shadow-2xl border border-blue-800/60 w-full max-w-md">
-                    <div class="flex justify-between items-center mb-4 border-b border-blue-900/60 pb-3">
-                        <h3 class="text-xl font-bold text-white"><i class="fas fa-calculator mr-2 text-sky-400"></i>প্রফিট এডজাস্টমেন্ট</h3>
+            <div id="profitModal" class="hidden fixed inset-0 bg-slate-900/95 z-[120] flex items-center justify-center p-4 backdrop-blur-sm">
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-2xl border border-slate-700 w-full max-w-md">
+                    <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-3">
+                        <h3 class="text-xl font-bold text-white"><i class="fas fa-calculator mr-2 text-indigo-400"></i>প্রফিট এডজাস্টমেন্ট</h3>
                         <button onclick="closeProfitModal()" class="text-slate-400 hover:text-white"><i class="fas fa-times text-lg"></i></button>
                     </div>
                     <div class="text-center mb-6">
                         <p class="text-slate-400 text-sm mb-1">বর্তমানে হিসাবযোগ্য প্রফিট</p>
-                        <h2 class="text-4xl font-bold text-sky-400">৳ <span id="displayProfitAmount">0</span></h2>
+                        <h2 class="text-4xl font-bold text-emerald-400">৳ <span id="displayProfitAmount">0</span></h2>
                     </div>
                     <div class="space-y-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-2">কোন খাতে প্রফিট এডজাস্ট করবেন?</label>
-                            <select id="profitAdjustSelect" class="w-full border border-blue-800/60 p-3 rounded-lg text-sm bg-[#091729] text-white focus:border-blue-400">
+                            <label class="block text-xs font-semibold text-slate-400 mb-2">কোন খাতে প্রফিট এডজাস্ট করবেন?</label>
+                            <select id="profitAdjustSelect" class="w-full border border-slate-600 p-3 rounded-lg text-sm bg-slate-900 text-white focus:border-indigo-500">
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-2">টাকার পরিমাণ (৳)</label>
-                            <input type="number" id="profitAdjustAmount" class="w-full border border-blue-800/60 p-3 rounded-lg text-sm bg-[#091729] text-white focus:border-blue-400" placeholder="0">
+                            <label class="block text-xs font-semibold text-slate-400 mb-2">টাকার পরিমাণ (৳)</label>
+                            <input type="number" id="profitAdjustAmount" class="w-full border border-slate-600 p-3 rounded-lg text-sm bg-slate-900 text-white focus:border-indigo-500" placeholder="0">
                         </div>
-                        <button onclick="saveProfitAdjustment()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg mt-2 transition">এডজাস্ট করুন</button>
+                        <button onclick="saveProfitAdjustment()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-lg mt-2 transition">এডজাস্ট করুন</button>
                     </div>
                 </div>
             </div>
 
         </div>
 
-        <!-- 3-Button Bottom Navigator -->
-        <div class="fixed bottom-0 left-0 right-0 bg-[#071120]/95 backdrop-blur-md border-t border-blue-900/60 grid grid-cols-3 items-center py-2 px-2 z-30 no-print shadow-2xl">
-            <button onclick="navigateWithHistory('dashboardView')" data-nav="dashboardView" class="bottom-nav-btn active-nav flex flex-col items-center justify-center text-slate-400 hover:text-sky-400 py-1 px-2 text-xs font-semibold transition">
+        <!-- Mobile Bottom App Bar -->
+        <div class="md:hidden fixed bottom-0 left-0 right-0 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 flex justify-around items-center py-2 px-1 z-30 no-print shadow-2xl">
+            <button onclick="switchView('dashboardView')" data-nav="dashboardView" class="bottom-nav-btn active-nav flex flex-col items-center justify-center text-slate-400 hover:text-indigo-400 py-1 px-2 text-[11px] font-medium transition">
                 <i class="fas fa-home text-lg mb-0.5 transition-transform"></i>
                 <span>হোম</span>
             </button>
-            <button onclick="navigateWithHistory('bakiKhataView')" data-nav="bakiKhataView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-sky-400 py-1 px-2 text-xs font-semibold transition">
-                <i class="fas fa-book-open text-lg mb-0.5 transition-transform"></i>
-                <span>ট্যালি খাতা</span>
+            <button onclick="switchView('bkashTransactionView')" data-nav="bkashTransactionView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-indigo-400 py-1 px-2 text-[11px] font-medium transition">
+                <i class="fas fa-wallet text-lg mb-0.5 transition-transform"></i>
+                <span>বিকাশ</span>
             </button>
-            <button onclick="navigateWithHistory('reportView')" data-nav="reportView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-sky-400 py-1 px-2 text-xs font-semibold transition">
+            <button onclick="switchView('medicineCashBookView')" data-nav="medicineCashBookView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-indigo-400 py-1 px-2 text-[11px] font-medium transition">
+                <i class="fas fa-pills text-lg mb-0.5 transition-transform"></i>
+                <span>মেডিসিন</span>
+            </button>
+            <button onclick="switchView('bakiKhataView')" data-nav="bakiKhataView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-indigo-400 py-1 px-2 text-[11px] font-medium transition">
+                <i class="fas fa-book-open text-lg mb-0.5 transition-transform"></i>
+                <span>ট্যালি</span>
+            </button>
+            <button onclick="switchView('reportView')" data-nav="reportView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-indigo-400 py-1 px-2 text-[11px] font-medium transition">
                 <i class="fas fa-file-invoice text-lg mb-0.5 transition-transform"></i>
                 <span>রিপোর্ট</span>
             </button>
         </div>
 
-        <div class="hidden md:block bg-[#071120] border-t border-blue-900/60 py-3 px-6 text-center text-xs text-slate-500 z-10 w-full shadow-inner no-print">
-            <p>&copy; 2026 মঈজুদ্দীন শাহ মেডিসিন এন্ড টেলিকম (W8)</p>
+        <div class="hidden md:block bg-slate-950 border-t border-slate-800 py-3 px-6 text-center text-xs text-slate-500 z-10 w-full shadow-inner no-print">
+            <p>&copy; 2026 মঈজুদ্দীন শাহ মেডিসিন এন্ড টেলিকম</p>
         </div>
     </div>
 
@@ -905,13 +907,34 @@
     <script>
         const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycby6CjmkL66MD5VWwPoAbDpAsOqqM8yS6zk5bP8XMvQKyYKK-_DGSjKsuGKFc_4VDSdNCA/exec';
 
-        let lastSavedDataString = null;
-        let isSyncing = false;
-        let pendingSync = false;
-        let hasUnsavedChanges = false;
-        let syncDebounceTimer = null;
-        let today = new Date().toISOString().split('T')[0];
-        let viewHistory = ['dashboardView'];
+        let lastSheetDataString = null;
+        let isSaving = false;
+        let isLoadingSheet = false;
+        let saveQueued = false;
+        let sheetReady = false;
+        function localToday() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' }); }
+        let today = localToday();
+        let appKey = '';
+        try { appKey = sessionStorage.getItem('mmcAppKey') || ''; } catch (e) {}
+        function clearAppKey() {
+            appKey = '';
+            try { sessionStorage.removeItem('mmcAppKey'); } catch (e) {}
+        }
+        function getAppKey(allowPrompt = false) {
+            if (!appKey && allowPrompt) {
+                appKey = prompt('Google Sheet access key দিন:') || '';
+                if (appKey) {
+                    try { sessionStorage.setItem('mmcAppKey', appKey); } catch (e) {}
+                }
+            }
+            return appKey;
+        }
+        function handleUnauthorized(json) {
+            if (json && json.status === 'unauthorized') {
+                clearAppKey();
+                throw new Error('Unauthorized');
+            }
+        }
 
         let appData = {
             lastUpdated: 0,
@@ -930,264 +953,326 @@
             bkashProfitReports: []
         };
 
-        function sanitizeAppData(raw) {
-            if (!raw || typeof raw !== 'object') return;
-            appData.lastUpdated = Number(raw.lastUpdated) || 0;
-            if (Array.isArray(raw.admins)) appData.admins = raw.admins;
-            if (Array.isArray(raw.capital)) appData.capital = raw.capital.map(i => ({ ...i, transactions: Array.isArray(i.transactions) ? i.transactions : [] }));
-            if (Array.isArray(raw.transaction)) appData.transaction = raw.transaction.map(i => ({ ...i, transactions: Array.isArray(i.transactions) ? i.transactions : [] }));
-            if (Array.isArray(raw.denadar)) appData.denadar = raw.denadar.map(i => ({ ...i, transactions: Array.isArray(i.transactions) ? i.transactions : [] }));
-            if (Array.isArray(raw.expense)) appData.expense = raw.expense.map(i => ({ ...i, transactions: Array.isArray(i.transactions) ? i.transactions : [] }));
-            if (Array.isArray(raw.sim)) appData.sim = raw.sim.map(i => ({ ...i, amount: Number(i.amount) || 0, isEditing: false }));
-            if (Array.isArray(raw.cash)) appData.cash = raw.cash.map(i => ({ ...i, amount: Number(i.amount) || 0, isEditing: false }));
-            if (Array.isArray(raw.bank)) appData.bank = raw.bank.map(i => ({ ...i, amount: Number(i.amount) || 0, isEditing: false }));
-            if (Array.isArray(raw.baki)) appData.baki = raw.baki.map(c => ({ ...c, transactions: Array.isArray(c.transactions) ? c.transactions : [] }));
-            if (Array.isArray(raw.mcTransactions)) appData.mcTransactions = raw.mcTransactions;
-            if (Array.isArray(raw.shortList)) appData.shortList = raw.shortList;
-            if (Array.isArray(raw.bkashExpense)) appData.bkashExpense = raw.bkashExpense;
-            if (Array.isArray(raw.bkashProfitReports)) appData.bkashProfitReports = raw.bkashProfitReports;
+        function unwrapSheetResponse(json) {
+            if (json && json.data && typeof json.data === 'object') return json.data;
+            return json;
         }
 
-        function refreshActiveOpenViews() {
+        function hasValidSheetData(raw) {
+            const src = unwrapSheetResponse(raw);
+            return !!src && typeof src === 'object' && ['capital', 'transaction', 'denadar', 'sim', 'cash', 'bank', 'baki', 'mcTransactions', 'shortList'].some(k => Array.isArray(src[k]));
+        }
+
+        function normalizeSheetData(raw) {
+            const src = unwrapSheetResponse(raw) || {};
+            const ledger = arr => Array.isArray(arr) ? arr.map(i => ({ ...i, transactions: Array.isArray(i.transactions) ? i.transactions : [] })) : [];
+            const simple = arr => Array.isArray(arr) ? arr.map(i => ({ ...i, amount: Number(i.amount) || 0, isEditing: false })) : [];
+            return {
+                lastUpdated: Number(src.lastUpdated) || 0,
+                admins: Array.isArray(src.admins) ? src.admins : [],
+                capital: ledger(src.capital),
+                transaction: ledger(src.transaction),
+                denadar: ledger(src.denadar),
+                expense: ledger(src.expense),
+                sim: simple(src.sim),
+                cash: simple(src.cash),
+                bank: simple(src.bank),
+                baki: Array.isArray(src.baki) ? src.baki.map(c => ({ ...c, mobile: c.mobile || '', address: c.address || '', transactions: Array.isArray(c.transactions) ? c.transactions : [] })) : [],
+                mcTransactions: Array.isArray(src.mcTransactions) ? src.mcTransactions : [],
+                shortList: Array.isArray(src.shortList) ? src.shortList : [],
+                bkashExpense: Array.isArray(src.bkashExpense) ? src.bkashExpense : [],
+                bkashProfitReports: Array.isArray(src.bkashProfitReports) ? src.bkashProfitReports : []
+            };
+        }
+
+        function cloneData(v) { return JSON.parse(JSON.stringify(v ?? null)); }
+        function sameData(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+
+        function mergeArrayById(baseArr, localArr, remoteArr) {
+            const base = Array.isArray(baseArr) ? baseArr : [];
+            const local = Array.isArray(localArr) ? localArr : [];
+            const remote = Array.isArray(remoteArr) ? remoteArr : [];
+            const baseMap = new Map(base.map(i => [String(i.id), i]));
+            const localMap = new Map(local.map(i => [String(i.id), i]));
+            const result = remote.map(i => cloneData(i));
+            const resultMap = new Map(result.map(i => [String(i.id), i]));
+
+            local.forEach(item => {
+                const id = String(item.id);
+                const baseItem = baseMap.get(id);
+                const remoteItem = resultMap.get(id);
+                if (!baseItem) {
+                    if (remoteItem) {
+                        const merged = mergeObjectById({}, item, remoteItem);
+                        result[result.indexOf(remoteItem)] = merged;
+                        resultMap.set(id, merged);
+                    } else {
+                        const copy = cloneData(item);
+                        result.push(copy);
+                        resultMap.set(id, copy);
+                    }
+                } else if (!sameData(item, baseItem)) {
+                    if (remoteItem) {
+                        const merged = mergeObjectById(baseItem, item, remoteItem);
+                        result[result.indexOf(remoteItem)] = merged;
+                        resultMap.set(id, merged);
+                    } else {
+                        const copy = cloneData(item);
+                        result.push(copy);
+                        resultMap.set(id, copy);
+                    }
+                }
+            });
+
+            base.forEach(item => {
+                const id = String(item.id);
+                if (!localMap.has(id) && resultMap.has(id)) {
+                    const idx = result.indexOf(resultMap.get(id));
+                    if (idx >= 0) result.splice(idx, 1);
+                    resultMap.delete(id);
+                }
+            });
+
+            return result;
+        }
+
+        function mergeObjectById(baseObj, localObj, remoteObj) {
+            const base = baseObj || {};
+            const local = localObj || {};
+            const remote = remoteObj || {};
+            const result = cloneData(remote);
+            const keys = new Set([...Object.keys(base), ...Object.keys(local), ...Object.keys(remote)]);
+            keys.forEach(key => {
+                if (key === 'transactions' && (Array.isArray(base[key]) || Array.isArray(local[key]) || Array.isArray(remote[key]))) {
+                    result[key] = mergeArrayById(base[key] || [], local[key] || [], remote[key] || []);
+                } else if (!sameData(local[key], base[key])) {
+                    if (Object.prototype.hasOwnProperty.call(local, key)) result[key] = cloneData(local[key]);
+                    else delete result[key];
+                } else if (Object.prototype.hasOwnProperty.call(remote, key)) {
+                    result[key] = cloneData(remote[key]);
+                }
+            });
+            return result;
+        }
+
+        function mergeSheetData(base, local, remote) {
+            if (!base) return cloneData(local);
+            const result = cloneData(remote);
+            const keys = new Set([...Object.keys(base || {}), ...Object.keys(local || {}), ...Object.keys(remote || {})]);
+            keys.forEach(key => {
+                if (Array.isArray(base[key]) || Array.isArray(local[key]) || Array.isArray(remote[key])) {
+                    const sample = local[key] || remote[key] || base[key] || [];
+                    const hasIds = sample.every(i => i && typeof i === 'object' && 'id' in i);
+                    if (hasIds) result[key] = mergeArrayById(base[key] || [], local[key] || [], remote[key] || []);
+                    else if (!sameData(local[key], base[key])) result[key] = cloneData(local[key]);
+                } else if (!sameData(local[key], base[key])) {
+                    result[key] = cloneData(local[key]);
+                }
+            });
+            result.lastUpdated = Math.max(Number(local.lastUpdated) || 0, Number(remote.lastUpdated) || 0, Date.now());
+            return result;
+        }
+
+        function renderAll() {
             updateUI();
             renderMcLedger();
             renderShortList();
             generateBkashReport();
-            if (document.getElementById('reportView')?.classList.contains('active')) {
-                generateReports();
-            }
-            if (currentBakiCustomerId && !document.getElementById('bakiLedgerModal')?.classList.contains('hidden')) {
+            const reportView = document.getElementById('reportView');
+            if (reportView && reportView.classList.contains('active')) generateReports();
+            const bakiModal = document.getElementById('bakiLedgerModal');
+            if (bakiModal && !bakiModal.classList.contains('hidden') && currentBakiCustomerId) {
                 const c = appData.baki.find(x => x.id === currentBakiCustomerId);
-                if (c) renderBakiTable(c, document.getElementById('pdfFilterFromDate').value, document.getElementById('pdfFilterToDate').value);
+                if (c) renderBakiTable(c);
             }
-            if (currentLedgerView.type && currentLedgerView.id && !document.getElementById('ledgerModal')?.classList.contains('hidden')) {
-                const item = appData[currentLedgerView.type]?.find(x => x.id === currentLedgerView.id);
-                if (item) renderLedger(item, document.getElementById('genPdfFilterFromDate').value, document.getElementById('genPdfFilterToDate').value);
+            const ledgerModal = document.getElementById('ledgerModal');
+            if (ledgerModal && !ledgerModal.classList.contains('hidden') && currentLedgerView.type) {
+                const item = (appData[currentLedgerView.type] || []).find(x => x.id === currentLedgerView.id);
+                if (item) renderLedger(item);
             }
         }
 
-        function instantSaveAndQueueSync() {
-            try {
-                appData.lastUpdated = Date.now();
-                const str = JSON.stringify(appData);
-                localStorage.setItem('cachedAppData', str);
-                localStorage.setItem('hasUnsavedFlag', '1');
-                hasUnsavedChanges = true;
-                updateSyncUI('syncing');
+        function isUserEditing() {
+            const el = document.activeElement;
+            if (el && ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName)) return true;
+            return ['sim', 'cash', 'bank'].some(k => (appData[k] || []).some(i => i.isEditing));
+        }
 
-                if (syncDebounceTimer) clearTimeout(syncDebounceTimer);
-                syncDebounceTimer = setTimeout(() => {
-                    pushToCloudNow();
-                }, 150);
+        function applySheetData(raw) {
+            appData = normalizeSheetData(raw);
+            lastSheetDataString = JSON.stringify(appData);
+            sheetReady = true;
+            renderAll();
+        }
+
+        async function fetchSheetData(allowPrompt = false) {
+            const key = getAppKey(allowPrompt);
+            if (!key) throw new Error('Unauthorized');
+            const url = WEB_APP_URL + (WEB_APP_URL.includes('?') ? '&' : '?') + 't=' + Date.now() + '&key=' + encodeURIComponent(key);
+            const res = await fetch(url, { method: 'GET', cache: 'no-store', redirect: 'follow' });
+            const text = await res.text();
+            try {
+                const parsed = JSON.parse(text);
+                handleUnauthorized(parsed);
+                return parsed;
             } catch (e) {
-                console.error("Instant Save Error:", e);
+                if (e && e.message === 'Unauthorized') throw e;
+                throw new Error('Invalid Google Sheet response');
             }
         }
 
-        async function forceManualSync() {
-            if (hasUnsavedChanges) {
-                await pushToCloudNow();
+        async function refreshFromSheet(force = false) {
+            if (!sheetReady || isLoadingSheet || isSaving) return;
+            if (!force) {
+                if (saveQueued || isUserEditing()) return;
+                if (lastSheetDataString && JSON.stringify(appData) !== lastSheetDataString) return;
             }
-            await pullFromCloudNow(true);
-        }
-
-        async function pullFromCloudNow(showMsg = false) {
+            isLoadingSheet = true;
             try {
-                if (!isSyncing) updateSyncUI('syncing');
-                const url = WEB_APP_URL + (WEB_APP_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
-                const res = await fetch(url, { cache: 'no-store' });
-                const json = await res.json();
-
-                const hasValidCloudData = json && typeof json === 'object' && Object.keys(json).length > 0 &&
-                    (Array.isArray(json.capital) || Array.isArray(json.baki) || Array.isArray(json.mcTransactions));
-
-                if (hasValidCloudData) {
-                    const cloudTs = Number(json.lastUpdated) || 0;
-                    const localTs = Number(appData.lastUpdated) || 0;
-                    const cloudStr = JSON.stringify(json);
-                    const currentStr = JSON.stringify(appData);
-
-                    if (!hasUnsavedChanges && (cloudTs > localTs || (showMsg && cloudStr !== currentStr))) {
-                        sanitizeAppData(json);
-                        const updatedStr = JSON.stringify(appData);
-                        localStorage.setItem('cachedAppData', updatedStr);
-                        lastSavedDataString = updatedStr;
-                        refreshActiveOpenViews();
-                        if (showMsg) showToast("ক্লাউড থেকে নতুন ডাটা আপডেট হয়েছে!");
-                    } else if (showMsg) {
-                        showToast("ডাটা আপ-টু-ডেট আছে!");
-                    }
-                    if (!isSyncing && !hasUnsavedChanges) updateSyncUI('connected');
-                } else {
-                    if (!isSyncing) updateSyncUI('error');
+                const remote = await fetchSheetData();
+                if (!hasValidSheetData(remote)) throw new Error('Google Sheet data not found');
+                const normalized = normalizeSheetData(remote);
+                const str = JSON.stringify(normalized);
+                if (str !== lastSheetDataString) {
+                    appData = normalized;
+                    lastSheetDataString = str;
+                    renderAll();
                 }
+                updateSyncUI('connected');
             } catch (err) {
-                console.error("Cloud Pull Error:", err);
-                if (!isSyncing) updateSyncUI('error');
+                console.error('Sheet refresh error:', err);
+                updateSyncUI('error');
+            } finally {
+                isLoadingSheet = false;
             }
         }
 
-        async function pushToCloudNow() {
-            if (isSyncing) {
-                pendingSync = true;
-                return;
-            }
-            const currentDataString = JSON.stringify(appData);
-            if (lastSavedDataString === currentDataString && !hasUnsavedChanges) {
-                updateSyncUI('connected');
-                return;
-            }
+        function queueSheetSave() {
+            if (!sheetReady) return;
+            saveQueued = true;
+            updateSyncUI('syncing');
+            saveToSheet();
+        }
 
-            isSyncing = true;
-            pendingSync = false;
+        async function saveToSheet() {
+            if (!sheetReady) return;
+            if (isSaving) {
+                saveQueued = true;
+                return;
+            }
+            isSaving = true;
+            saveQueued = false;
             updateSyncUI('syncing');
             try {
+                const remote = await fetchSheetData();
+                if (hasValidSheetData(remote)) {
+                    const normalizedRemote = normalizeSheetData(remote);
+                    const remoteString = JSON.stringify(normalizedRemote);
+                    if (lastSheetDataString && remoteString !== lastSheetDataString) {
+                        appData = mergeSheetData(JSON.parse(lastSheetDataString), appData, normalizedRemote);
+                    }
+                }
+                appData.lastUpdated = Date.now();
+                const payloadString = JSON.stringify(appData);
                 const res = await fetch(WEB_APP_URL, {
                     method: 'POST',
                     redirect: 'follow',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ data: appData })
+                    body: JSON.stringify({ data: appData, key: getAppKey(false) })
                 });
                 const textRes = await res.text();
                 let json = {};
                 try { json = JSON.parse(textRes); } catch (e) {}
-
-                if (json && json.status === 'success') {
-                    lastSavedDataString = currentDataString;
-                    if (!pendingSync) {
-                        hasUnsavedChanges = false;
-                        localStorage.removeItem('hasUnsavedFlag');
-                    }
-                    localStorage.setItem('cachedAppData', currentDataString);
-                    updateSyncUI('connected');
-                } else {
-                    hasUnsavedChanges = true;
-                    updateSyncUI('error');
+                if (json && json.status === 'unauthorized') {
+                    clearAppKey();
+                    throw new Error('Unauthorized');
                 }
+                if (!(json && (json.status === 'success' || json.success === true))) {
+                    throw new Error('Google Sheet save failed');
+                }
+                lastSheetDataString = payloadString;
+                updateSyncUI('connected');
+                await refreshFromSheet(true);
             } catch (err) {
-                console.log("Sync Error:", err);
-                hasUnsavedChanges = true;
+                console.error('Sheet save error:', err);
+                saveQueued = true;
                 updateSyncUI('error');
+                setTimeout(() => { if (saveQueued) saveToSheet(); }, 5000);
             } finally {
-                isSyncing = false;
-                if (pendingSync || hasUnsavedChanges) {
-                    setTimeout(() => pushToCloudNow(), 800);
-                }
+                isSaving = false;
+                if (saveQueued) setTimeout(() => saveToSheet(), 300);
             }
         }
 
-        window.addEventListener('beforeunload', () => {
-            try {
-                localStorage.setItem('cachedAppData', JSON.stringify(appData));
-                if (hasUnsavedChanges && navigator.sendBeacon) {
-                    navigator.sendBeacon(WEB_APP_URL, JSON.stringify({ data: appData }));
-                }
-            } catch (e) {}
-        });
-
-        document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'hidden') {
-                try {
-                    localStorage.setItem('cachedAppData', JSON.stringify(appData));
-                    if (hasUnsavedChanges && navigator.sendBeacon) {
-                        navigator.sendBeacon(WEB_APP_URL, JSON.stringify({ data: appData }));
-                    }
-                } catch (e) {}
-            } else if (document.visibilityState === 'visible') {
-                if (hasUnsavedChanges) {
-                    pushToCloudNow().then(() => pullFromCloudNow(false));
-                } else {
-                    pullFromCloudNow(false);
-                }
+        function forceManualSync() {
+            if (!sheetReady || !getAppKey(false)) {
+                loadInitialData();
+                return;
             }
-        });
-
-        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-            const swCode = `
-                self.addEventListener('install', (e) => self.skipWaiting());
-                self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-                self.addEventListener('fetch', (e) => {
-                    if (e.request.method !== 'GET') return;
-                    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-                });
-            `;
-            const swBlob = new Blob([swCode], { type: 'application/javascript' });
-            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+            if (lastSheetDataString && JSON.stringify(appData) !== lastSheetDataString) queueSheetSave();
+            else refreshFromSheet(true);
+            showToast("ডাটা সিংক হচ্ছে...");
         }
 
         async function loadInitialData() {
-            let cached = localStorage.getItem('cachedAppData');
-            let unsavedFlag = localStorage.getItem('hasUnsavedFlag') === '1';
-            let localTimestamp = 0;
-
-            if (cached) {
-                try {
-                    let parsedCache = JSON.parse(cached);
-                    if (parsedCache && typeof parsedCache === 'object') {
-                        sanitizeAppData(parsedCache);
-                        localTimestamp = Number(appData.lastUpdated) || 0;
-                        lastSavedDataString = JSON.stringify(appData);
-                        if (unsavedFlag) hasUnsavedChanges = true;
-                    }
-                } catch (e) {}
-            }
-
             document.getElementById('shortListDate').value = today;
             document.getElementById('mcDate').value = today;
             document.getElementById('reportBakiMonth').value = today.slice(0, 7);
             document.getElementById('reportMedMonth').value = today.slice(0, 7);
             document.getElementById('reportBkashMonth').value = today.slice(0, 7);
             document.getElementById('mcFilterMonth').value = today.slice(0, 7);
-
-            document.getElementById('initialLoader').style.display = 'none';
-            refreshActiveOpenViews();
+            document.getElementById('loaderRetryBtn').classList.add('hidden');
+            updateSyncUI('syncing');
 
             try {
-                updateSyncUI('syncing');
-                let res = await fetch(WEB_APP_URL + (WEB_APP_URL.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
-                let json = await res.json();
-
-                let cloudTimestamp = (json && typeof json === 'object') ? (Number(json.lastUpdated) || 0) : 0;
-                let hasValidCloudData = json && typeof json === 'object' && Object.keys(json).length > 0 && (json.capital || json.baki || json.mcTransactions);
-
-                if (hasValidCloudData && !hasUnsavedChanges && cloudTimestamp >= localTimestamp) {
-                    sanitizeAppData(json);
-                    localStorage.setItem('cachedAppData', JSON.stringify(appData));
-                    lastSavedDataString = JSON.stringify(appData);
-                    refreshActiveOpenViews();
-                    updateSyncUI('connected');
-                } else if (hasUnsavedChanges || localTimestamp > cloudTimestamp) {
-                    hasUnsavedChanges = true;
-                    await pushToCloudNow();
+                const json = await fetchSheetData(true);
+                if (hasValidSheetData(json)) {
+                    applySheetData(json);
                 } else {
-                    updateSyncUI('connected');
+                    const src = unwrapSheetResponse(json);
+                    if (src && typeof src === 'object' && Object.keys(src).length === 0) {
+                        sheetReady = true;
+                        lastSheetDataString = null;
+                        await saveToSheet();
+                        if (!lastSheetDataString) throw new Error('Google Sheet save failed');
+                        renderAll();
+                    } else {
+                        throw new Error('Google Sheet data not found');
+                    }
                 }
+                document.getElementById('initialLoader').style.display = 'none';
+                updateSyncUI('connected');
             } catch (err) {
-                console.error("Background Loading Error: ", err);
+                console.error('Initial sheet load error:', err);
                 updateSyncUI('error');
+                document.getElementById('initialLoader').style.display = 'flex';
+                document.getElementById('loaderTitle').innerText = 'ডাটা লোড হয়নি';
+                document.getElementById('loaderText').innerText = err.message === 'Unauthorized' ? 'Access key সঠিক না। আবার চেষ্টা করে সঠিক key দিন।' : 'Google Sheet থেকে ডাটা আনা যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।';
+                document.getElementById('loaderRetryBtn').classList.remove('hidden');
             }
         }
 
         setInterval(() => {
-            if (hasUnsavedChanges || (lastSavedDataString !== null && lastSavedDataString !== JSON.stringify(appData))) {
-                pushToCloudNow();
-            } else if (!isSyncing && document.visibilityState === 'visible') {
-                pullFromCloudNow(false);
-            }
-        }, 5000);
+            if (document.visibilityState === 'visible') refreshFromSheet(false);
+        }, 3000);
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') refreshFromSheet(false);
+        });
+        window.addEventListener('focus', () => refreshFromSheet(false));
 
         function updateSyncUI(status) {
             let dot = document.getElementById('syncDot');
             let text = document.getElementById('syncText');
             if (status === 'syncing') {
-                dot.className = "w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse";
-                text.innerText = "Syncing...";
+                dot.className = "w-2.5 h-2.5 rounded-full bg-yellow-400 animate-pulse";
+                text.innerText = "Saving...";
             } else if (status === 'connected') {
-                dot.className = "w-2.5 h-2.5 rounded-full bg-cyan-400";
-                text.innerText = "Saved";
+                dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+                text.innerText = "Sheet Saved";
             } else {
-                dot.className = "w-2.5 h-2.5 rounded-full bg-blue-400";
-                text.innerText = "Device Saved";
+                dot.className = "w-2.5 h-2.5 rounded-full bg-amber-500";
+                text.innerText = "Sync Error";
             }
         }
 
@@ -1202,90 +1287,35 @@
             if (!Array.isArray(appData[cat])) return 0;
             return appData[cat].reduce((s, i) => s + (['sim', 'cash', 'bank'].includes(cat) ? (Number(i.amount) || 0) : getLedgerBal(i)), 0);
         }
-
-        function openSidebar() {
-            const sb = document.getElementById('sidebar');
-            const bd = document.getElementById('sidebarBackdrop');
-            sb.classList.remove('-translate-x-full');
-            bd.classList.remove('hidden');
-        }
-
-        function closeSidebar() {
-            const sb = document.getElementById('sidebar');
-            const bd = document.getElementById('sidebarBackdrop');
-            sb.classList.add('-translate-x-full');
-            bd.classList.add('hidden');
-        }
-
         function toggleSidebar() {
             const sb = document.getElementById('sidebar');
-            if (sb.classList.contains('-translate-x-full')) openSidebar();
-            else closeSidebar();
+            const bd = document.getElementById('sidebarBackdrop');
+            sb.classList.toggle('-translate-x-full');
+            if (sb.classList.contains('-translate-x-full')) {
+                bd.classList.add('hidden');
+            } else {
+                bd.classList.remove('hidden');
+            }
         }
-
         function toggleDropdown(id) { document.getElementById(id).classList.toggle('hidden'); }
 
         function switchView(vid) {
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-            const target = document.getElementById(vid);
-            if (target) target.classList.add('active');
+            document.getElementById(vid).classList.add('active');
+            const navMap = { bkashCapitalView: 'bkashTransactionView', bkashSimView: 'bkashTransactionView', bkashARView: 'bkashTransactionView', bkashCashView: 'bkashTransactionView', bkashBankView: 'bkashTransactionView', medicineShortListView: 'medicineCashBookView' };
+            const activeNav = navMap[vid] || vid;
             document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
-                if (btn.getAttribute('data-nav') === vid) btn.classList.add('active-nav');
+                if (btn.getAttribute('data-nav') === activeNav) btn.classList.add('active-nav');
                 else btn.classList.remove('active-nav');
             });
             if (vid === 'reportView') generateReports();
             updateUI();
         }
-
-        function navigateWithHistory(vid) {
-            if (viewHistory[viewHistory.length - 1] !== vid) {
-                viewHistory.push(vid);
-            }
-            switchView(vid);
-        }
-
         function switchFromSidebar(vid) {
-            navigateWithHistory(vid);
-            closeSidebar();
-        }
-
-        function goBackApp() {
-            const sb = document.getElementById('sidebar');
-            if (sb && !sb.classList.contains('-translate-x-full')) {
-                closeSidebar();
-                return;
-            }
-
-            const profMod = document.getElementById('profitModal');
-            if (profMod && !profMod.classList.contains('hidden')) {
-                closeProfitModal();
-                return;
-            }
-
-            const custMod = document.getElementById('newCustomerModal');
-            if (custMod && !custMod.classList.contains('hidden')) {
-                closeNewCustomerModal();
-                return;
-            }
-
-            const bakiMod = document.getElementById('bakiLedgerModal');
-            if (bakiMod && !bakiMod.classList.contains('hidden')) {
-                closeBakiLedger();
-                return;
-            }
-
-            const ledgerMod = document.getElementById('ledgerModal');
-            if (ledgerMod && !ledgerMod.classList.contains('hidden')) {
-                closeLedger();
-                return;
-            }
-
-            if (viewHistory.length > 1) {
-                viewHistory.pop();
-                const prevView = viewHistory[viewHistory.length - 1] || 'dashboardView';
-                switchView(prevView);
-            } else {
-                switchView('dashboardView');
+            switchView(vid);
+            if (window.innerWidth < 768) {
+                document.getElementById('sidebar').classList.add('-translate-x-full');
+                document.getElementById('sidebarBackdrop').classList.add('hidden');
             }
         }
 
@@ -1307,7 +1337,7 @@
             if (!s) return;
             s.amount = Number(val) || 0;
             s.isEditing = false;
-            instantSaveAndQueueSync();
+            queueSheetSave();
             updateUI();
             showToast("আপডেট হয়েছে!");
         }
@@ -1321,7 +1351,7 @@
             appData.mcTransactions.push({ id: Date.now(), date: d, type: t, amount: a, note: n });
             document.getElementById('mcAmount').value = '';
             document.getElementById('mcNote').value = '';
-            instantSaveAndQueueSync();
+            queueSheetSave();
             renderMcLedger();
             updateUI();
             showToast("সেভ হয়েছে!");
@@ -1329,7 +1359,7 @@
         function deleteMcTransaction(id) {
             if (confirm("ডিলিট করবেন?")) {
                 appData.mcTransactions = appData.mcTransactions.filter(t => t.id !== id);
-                instantSaveAndQueueSync();
+                queueSheetSave();
                 renderMcLedger();
                 updateUI();
             }
@@ -1346,9 +1376,9 @@
                 let isDr = t.type === 'MC SALE';
                 b += isDr ? amt : -amt;
                 if (f && !t.date.startsWith(f)) return;
-                tb.innerHTML += `<tr><td class="px-4 py-3">${t.date}</td><td><span class="font-bold block">${t.type}</span><span class="text-xs text-slate-400">${t.note || ''}</span></td>
-                <td class="text-right text-sky-400">${isDr ? '+' + amt : '-'}</td><td class="text-right text-blue-300">${!isDr ? '-' + amt : '-'}</td>
-                <td class="text-right font-bold text-white">৳${b}</td><td class="text-center"><button onclick="deleteMcTransaction(${t.id})" class="text-slate-400 hover:text-red-400"><i class="fas fa-trash"></i></button></td></tr>`;
+                tb.innerHTML += `<tr><td class="px-4 py-3">${t.date}</td><td><span class="font-bold block">${t.type}</span><span class="text-xs text-slate-500">${t.note || ''}</span></td>
+                <td class="text-right text-emerald-400">${isDr ? '+' + amt : '-'}</td><td class="text-right text-pink-400">${!isDr ? '-' + amt : '-'}</td>
+                <td class="text-right font-bold text-white">৳${b}</td><td class="text-center"><button onclick="deleteMcTransaction(${t.id})" class="text-slate-500 hover:text-red-500"><i class="fas fa-trash"></i></button></td></tr>`;
             });
         }
 
@@ -1362,13 +1392,13 @@
             document.getElementById('medName').value = '';
             document.getElementById('medQty').value = '';
             document.getElementById('medPrice').value = '';
-            instantSaveAndQueueSync();
+            queueSheetSave();
             renderShortList();
             updateUI();
         }
         function removeShortListItem(id) {
             appData.shortList = appData.shortList.filter(x => x.id !== id);
-            instantSaveAndQueueSync();
+            queueSheetSave();
             renderShortList();
             updateUI();
         }
@@ -1434,7 +1464,7 @@
             document.getElementById('newCustomerAddress').value = '';
             document.getElementById('newCustomerBalance').value = '';
             closeNewCustomerModal();
-            instantSaveAndQueueSync();
+            queueSheetSave();
             updateUI();
             showToast("কাস্টমার সেভড!");
         }
@@ -1453,7 +1483,7 @@
             document.getElementById('bakiDate').value = today;
             document.getElementById('bakiAmount').value = '';
             document.getElementById('bakiDetails').value = '';
-            document.getElementById('bakiFormTitle').innerHTML = '<i class="fas fa-plus-circle mr-2 text-sky-400"></i>নতুন লেনদেন';
+            document.getElementById('bakiFormTitle').innerHTML = '<i class="fas fa-plus-circle mr-2 text-indigo-400"></i>নতুন লেনদেন';
 
             document.getElementById('bakiPdfDrawer').classList.add('hidden');
             document.getElementById('pdfFilterFromDate').value = '';
@@ -1500,8 +1530,8 @@
             document.getElementById('bakiEditId').value = '';
             document.getElementById('bakiDetails').value = '';
             document.getElementById('bakiAmount').value = '';
-            document.getElementById('bakiFormTitle').innerHTML = '<i class="fas fa-plus-circle mr-2 text-sky-400"></i>নতুন লেনদেন';
-            instantSaveAndQueueSync();
+            document.getElementById('bakiFormTitle').innerHTML = '<i class="fas fa-plus-circle mr-2 text-indigo-400"></i>নতুন লেনদেন';
+            queueSheetSave();
             renderBakiTable(c);
             updateUI();
         }
@@ -1514,14 +1544,14 @@
             document.getElementById('bakiDate').value = tr.date;
             document.getElementById('bakiDetails').value = tr.details;
             document.getElementById('bakiAmount').value = tr.amount;
-            document.getElementById('bakiFormTitle').innerHTML = '<i class="fas fa-edit mr-2 text-sky-300"></i>লেনদেন এডিট করুন';
+            document.getElementById('bakiFormTitle').innerHTML = '<i class="fas fa-edit mr-2 text-yellow-400"></i>লেনদেন এডিট করুন';
         }
         function deleteBakiTransaction(id) {
             if (confirm("ডিলিট?")) {
                 let cust = appData.baki.find(x => x.id === currentBakiCustomerId);
                 if (!cust) return;
                 cust.transactions = cust.transactions.filter(x => x.id !== id);
-                instantSaveAndQueueSync();
+                queueSheetSave();
                 renderBakiTable(cust);
                 updateUI();
                 showToast("মুছে ফেলা হয়েছে!");
@@ -1611,19 +1641,19 @@
 
             filteredRows.forEach(t => {
                 tb.innerHTML += `<tr><td class="px-4 py-3">${t.date}</td><td class="px-4 py-3">${t.details}</td>
-                <td class="px-4 py-3 text-right text-sky-300">${t.type === 'dr' ? '+' + t.amount : '-'}</td><td class="px-4 py-3 text-right text-blue-400">${t.type === 'cr' ? '-' + t.amount : '-'}</td>
+                <td class="px-4 py-3 text-right text-pink-400">${t.type === 'dr' ? '+' + t.amount : '-'}</td><td class="px-4 py-3 text-right text-emerald-400">${t.type === 'cr' ? '-' + t.amount : '-'}</td>
                 <td class="px-4 py-3 text-right font-bold text-white pdf-black">৳${t.runningBal}</td><td class="px-4 py-3 text-center no-print">
-                <button onclick="editBakiTransaction(${t.id})" class="text-sky-400 mr-2"><i class="fas fa-pen"></i></button><button onclick="deleteBakiTransaction(${t.id})" class="text-red-400"><i class="fas fa-trash"></i></button></td></tr>`;
+                <button onclick="editBakiTransaction(${t.id})" class="text-blue-400 mr-2"><i class="fas fa-pen"></i></button><button onclick="deleteBakiTransaction(${t.id})" class="text-red-500"><i class="fas fa-trash"></i></button></td></tr>`;
             });
 
             if (filteredRows.length === 0) {
-                tb.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-slate-400">নির্বাচিত তারিখে কোনো লেনদেন পাওয়া যায়নি</td></tr>`;
+                tb.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-slate-500">নির্বাচিত তারিখে কোনো লেনদেন পাওয়া যায়নি</td></tr>`;
             }
 
             let finalBal = filteredRows.length > 0 ? filteredRows[filteredRows.length - 1].runningBal : b;
             let el = document.getElementById('bakiLedgerCurrentBalance');
             el.innerText = '৳' + Math.abs(b);
-            el.className = b >= 0 ? "text-xl font-bold ml-1 text-sky-400" : "text-xl font-bold ml-1 text-blue-300";
+            el.className = b >= 0 ? "text-xl font-bold ml-1 text-pink-400" : "text-xl font-bold ml-1 text-emerald-400";
             el.innerText += b >= 0 ? ' (পাবো)' : ' (দিবো)';
 
             document.getElementById('pdfTotalDue').innerText = `৳ ${Math.abs(finalBal).toLocaleString()} ${finalBal >= 0 ? '(বকেয়া)' : '(জমা)'}`;
@@ -1666,7 +1696,7 @@
 
             const bal = getLedgerBal(customer);
             const msg = buildBakiShareMessage(customer, bal, fromD, toD, reminderMsg);
-            const fileName = `Ledger_${customer.name.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`;
+            const fileName = `Ledger_${customer.name.replace(/\s+/g, '_')}_${localToday()}.pdf`;
             sharePdfWithMessage(element, fileName, `${customer.name} - বাকি খাতা হিসাব`, msg);
         }
         function sendBakiWhatsAppMessage() {
@@ -1696,7 +1726,7 @@
         function deleteBakiCustomer(id) {
             if (confirm('কাস্টমারটি মুছতে চান?')) {
                 appData.baki = appData.baki.filter(x => x.id !== id);
-                instantSaveAndQueueSync();
+                queueSheetSave();
                 updateUI();
             }
         }
@@ -1738,15 +1768,15 @@
                 if (amtFilter > 0 && bal < amtFilter) showCustomer = false;
 
                 if (showCustomer) {
-                    let colorClass = bal >= 0 ? 'text-sky-400' : 'text-blue-300';
+                    let colorClass = bal >= 0 ? 'text-pink-400' : 'text-emerald-400';
                     let statusText = bal >= 0 ? '(পাবো)' : '(দিবো)';
                     if (bal === 0) { colorClass = 'text-slate-400'; statusText = ''; }
 
-                    let dateDueHtml = dateFilter ? `<div class="text-xs text-sky-300 mt-1 font-bold"><i class="fas fa-calendar-day mr-1"></i>ঐ দিনের বকেয়া: ৳${dateSpecificDue}</div>` : '';
+                    let dateDueHtml = dateFilter ? `<div class="text-xs text-orange-400 mt-1 font-bold"><i class="fas fa-calendar-day mr-1"></i>ঐ দিনের বকেয়া: ৳${dateSpecificDue}</div>` : '';
 
-                    bakiListEl.innerHTML += `<div class="bg-[#0f2544] p-5 rounded-2xl shadow-lg border border-blue-800/50 flex justify-between items-center cursor-pointer hover:border-blue-400 transition" onclick="openBakiLedger(${c.id})">
-                        <div><div class="font-bold text-white text-lg">${c.name} <span class="text-xs text-slate-400 font-normal ml-2">${c.mobile || ''}</span></div><div class="text-xs text-slate-400 mt-1"><i class="fas fa-map-marker-alt mr-1"></i>${c.address || ''}</div>${dateDueHtml}</div>
-                        <div class="flex gap-4 items-center"><div class="text-xl font-bold ${colorClass}">৳${Math.abs(bal).toLocaleString()} <span class="text-xs font-normal">${statusText}</span></div><button onclick="event.stopPropagation(); deleteBakiCustomer(${c.id});" class="text-slate-400 hover:text-red-400 p-2"><i class="fas fa-trash"></i></button></div></div>`;
+                    bakiListEl.innerHTML += `<div class="bg-slate-800 p-5 rounded-2xl shadow-lg border border-slate-700 flex justify-between items-center cursor-pointer hover:border-indigo-500 transition" onclick="openBakiLedger(${c.id})">
+                        <div><div class="font-bold text-white text-lg">${c.name} <span class="text-xs text-slate-500 font-normal ml-2">${c.mobile || ''}</span></div><div class="text-xs text-slate-400 mt-1"><i class="fas fa-map-marker-alt mr-1"></i>${c.address || ''}</div>${dateDueHtml}</div>
+                        <div class="flex gap-4 items-center"><div class="text-xl font-bold ${colorClass}">৳${Math.abs(bal).toLocaleString()} <span class="text-xs font-normal">${statusText}</span></div><button onclick="event.stopPropagation(); deleteBakiCustomer(${c.id});" class="text-slate-500 hover:text-red-500 p-2"><i class="fas fa-trash"></i></button></div></div>`;
                 }
             });
 
@@ -1759,7 +1789,7 @@
             }
 
             if (bakiListEl.innerHTML === '') {
-                bakiListEl.innerHTML = `<div class="text-center py-10 text-slate-400 border border-dashed border-blue-800/60 rounded-2xl">কোনো কাস্টমার পাওয়া যায়নি</div>`;
+                bakiListEl.innerHTML = `<div class="text-center py-10 text-slate-500 border border-dashed border-slate-700 rounded-2xl">কোনো কাস্টমার পাওয়া যায়নি</div>`;
             }
         }
 
@@ -1777,7 +1807,7 @@
             appData[t].push(obj);
             document.getElementById('settingKhatName').value = '';
             document.getElementById('settingInitialBalance').value = '';
-            instantSaveAndQueueSync();
+            queueSheetSave();
             updateUI();
             showToast("খাত যুক্ত হয়েছে!");
         }
@@ -1785,7 +1815,7 @@
         function deleteKhatItem(type, id) {
             if (confirm('Delete?')) {
                 appData[type] = appData[type].filter(x => x.id !== id);
-                instantSaveAndQueueSync();
+                queueSheetSave();
                 updateUI();
             }
         }
@@ -1850,7 +1880,7 @@
             document.getElementById('ledgerAmount').value = '';
             document.getElementById('ledgerDetails').value = '';
             document.getElementById('genLedgerSaveBtn').innerText = 'Save';
-            instantSaveAndQueueSync();
+            queueSheetSave();
             renderLedger(item);
             updateUI();
         }
@@ -1873,7 +1903,7 @@
                 let item = appData[currentLedgerView.type].find(x => x.id === itemId);
                 if (!item) return;
                 item.transactions = item.transactions.filter(x => x.id !== tId);
-                instantSaveAndQueueSync();
+                queueSheetSave();
                 renderLedger(item);
                 updateUI();
             }
@@ -1898,11 +1928,11 @@
             });
 
             filteredRows.forEach(t => {
-                tb.innerHTML += `<tr><td class="px-4 py-3">${t.date}</td><td>${t.details}</td><td class="text-right text-sky-400">${t.type === 'dr' ? '+' + t.amount : '-'}</td><td class="text-right text-blue-300">${t.type === 'cr' ? '-' + t.amount : '-'}</td><td class="text-right font-bold text-white pdf-black">৳${t.runningBal}</td><td class="text-center no-print"><button onclick="editGenLedgerTransaction(${t.id})" class="text-sky-400 mr-2"><i class="fas fa-pen"></i></button><button onclick="deleteGenLedgerTransaction(${i.id}, ${t.id})" class="text-red-400"><i class="fas fa-trash"></i></button></td></tr>`;
+                tb.innerHTML += `<tr><td class="px-4 py-3">${t.date}</td><td>${t.details}</td><td class="text-right text-emerald-400">${t.type === 'dr' ? '+' + t.amount : '-'}</td><td class="text-right text-pink-400">${t.type === 'cr' ? '-' + t.amount : '-'}</td><td class="text-right font-bold text-white pdf-black">৳${t.runningBal}</td><td class="text-center no-print"><button onclick="editGenLedgerTransaction(${t.id})" class="text-blue-400 mr-2"><i class="fas fa-pen"></i></button><button onclick="deleteGenLedgerTransaction(${i.id}, ${t.id})" class="text-red-500"><i class="fas fa-trash"></i></button></td></tr>`;
             });
 
             if (filteredRows.length === 0) {
-                tb.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-slate-400">নির্বাচিত তারিখে কোনো লেনদেন পাওয়া যায়নি</td></tr>`;
+                tb.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-slate-500">নির্বাচিত তারিখে কোনো লেনদেন পাওয়া যায়নি</td></tr>`;
             }
 
             let finalBal = filteredRows.length > 0 ? filteredRows[filteredRows.length - 1].runningBal : b;
@@ -1949,7 +1979,7 @@
 
             const bal = getLedgerBal(item);
             const msg = buildGenShareMessage(item, bal, fromD, toD, reminderMsg);
-            const fileName = `Ledger_${item.name.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`;
+            const fileName = `Ledger_${item.name.replace(/\s+/g, '_')}_${localToday()}.pdf`;
             sharePdfWithMessage(element, fileName, `${item.name} - হিসাব বিবরণী`, msg);
         }
 
@@ -1991,11 +2021,11 @@
                     p += cp;
                     d += cd;
                     bTb.innerHTML += `<tr><td class="px-4 py-3 font-bold">${c.name}</td><td>${c.mobile}</td>
-                    <td class="text-right text-sky-300 font-bold">${cp > 0 ? cp : '-'}</td><td class="text-right text-blue-400 font-bold">${cd > 0 ? cd : '-'}</td>
-                    <td class="text-right font-bold ${currentTotalBalance >= 0 ? 'text-sky-400' : 'text-blue-300'}">৳${Math.abs(currentTotalBalance)}</td></tr>`;
+                    <td class="text-right text-pink-400 font-bold">${cp > 0 ? cp : '-'}</td><td class="text-right text-emerald-400 font-bold">${cd > 0 ? cd : '-'}</td>
+                    <td class="text-right font-bold ${currentTotalBalance >= 0 ? 'text-pink-400' : 'text-emerald-400'}">৳${Math.abs(currentTotalBalance)}</td></tr>`;
                 }
             });
-            if (bTb.innerHTML === '') bTb.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-slate-400">ডাটা পাওয়া যায়নি</td></tr>`;
+            if (bTb.innerHTML === '') bTb.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-slate-500">ডাটা পাওয়া যায়নি</td></tr>`;
             document.getElementById('reportBakiPabo').innerText = p;
             document.getElementById('reportBakiDibo').innerText = d;
 
@@ -2021,10 +2051,10 @@
             let netProfitEl = document.getElementById('reportNetProfit');
             if (netProfit >= 0) {
                 netProfitEl.className = "text-2xl font-bold text-white";
-                netProfitEl.parentElement.className = "text-center md:text-right bg-blue-600/25 p-3 rounded-lg border border-sky-400/30";
+                netProfitEl.parentElement.className = "text-center md:text-right bg-emerald-600/20 p-3 rounded-lg border border-emerald-500/30";
             } else {
-                netProfitEl.className = "text-2xl font-bold text-sky-300";
-                netProfitEl.parentElement.className = "text-center md:text-right bg-indigo-900/30 p-3 rounded-lg border border-blue-500/30";
+                netProfitEl.className = "text-2xl font-bold text-pink-400";
+                netProfitEl.parentElement.className = "text-center md:text-right bg-pink-600/20 p-3 rounded-lg border border-pink-500/30";
             }
         }
 
@@ -2088,7 +2118,7 @@
 
             let [type, idStr] = val.split('|');
             let id = Number(idStr);
-            let todayDate = new Date().toISOString().split('T')[0];
+            let todayDate = localToday();
             let targetName = "";
 
             if (type === 'bkashExpense') {
@@ -2106,7 +2136,7 @@
 
             appData.bkashProfitReports.push({ id: Date.now(), date: todayDate, amount: adjAmount, targetKhat: targetName });
 
-            instantSaveAndQueueSync();
+            queueSheetSave();
             showToast(`প্রফিট ${targetName} খাত থেকে ৳${adjAmount} কমানো/এডজাস্ট করা হয়েছে!`);
             closeProfitModal();
             generateBkashReport();
@@ -2116,7 +2146,7 @@
         function deleteBkashProfitReport(id) {
             if (confirm('প্রফিট রিপোর্ট মুছতে চান?')) {
                 appData.bkashProfitReports = appData.bkashProfitReports.filter(x => x.id !== id);
-                instantSaveAndQueueSync();
+                queueSheetSave();
                 generateBkashReport();
             }
         }
@@ -2128,13 +2158,13 @@
             tbody.innerHTML = '';
             (appData.bkashProfitReports || []).filter(r => r.date.startsWith(month)).forEach(r => {
                 let targetLabel = r.targetKhat ? `(খাত: ${r.targetKhat})` : '';
-                tbody.innerHTML += `<tr><td class="px-4 py-3">${r.date}</td><td class="px-4 py-3 text-sky-300">প্রফিট এডজাস্টমেন্ট <br/><span class="text-xs text-slate-400">${targetLabel}</span></td><td class="px-4 py-3 text-right text-blue-300 font-bold">- ${r.amount}</td><td class="px-4 py-3 text-right text-sky-400 font-bold">+ ${r.amount}</td><td class="px-4 py-3 text-center text-slate-400"><button onclick="deleteBkashProfitReport(${r.id})" class="text-red-400"><i class="fas fa-trash"></i></button></td></tr>`;
+                tbody.innerHTML += `<tr><td class="px-4 py-3">${r.date}</td><td class="px-4 py-3 text-indigo-300">প্রফিট এডজাস্টমেন্ট <br/><span class="text-xs text-slate-400">${targetLabel}</span></td><td class="px-4 py-3 text-right text-pink-400 font-bold">- ${r.amount}</td><td class="px-4 py-3 text-right text-emerald-400 font-bold">+ ${r.amount}</td><td class="px-4 py-3 text-center text-slate-500"><button onclick="deleteBkashProfitReport(${r.id})" class="text-red-500"><i class="fas fa-trash"></i></button></td></tr>`;
             });
-            if (tbody.innerHTML === '') tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-slate-400">এই মাসে কোনো প্রফিট হিসাব নেই</td></tr>`;
+            if (tbody.innerHTML === '') tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-slate-500">এই মাসে কোনো প্রফিট হিসাব নেই</td></tr>`;
         }
 
         function updateUI() {
-            let todayDateStr = new Date().toISOString().split('T')[0];
+            let todayDateStr = localToday();
             let slCount = appData.shortList.filter(i => i.date === todayDateStr).length;
             if (document.getElementById('dashShortListCount')) {
                 document.getElementById('dashShortListCount').innerText = slCount;
@@ -2160,8 +2190,8 @@
             pEl.innerText = prof.toLocaleString();
             let pCard = document.getElementById('dashProfitCard');
             pCard.className = prof >= 0
-                ? "bg-gradient-to-br from-blue-600 to-sky-800 rounded-2xl p-6 shadow-2xl border border-sky-400/30 relative overflow-hidden"
-                : "bg-gradient-to-br from-indigo-800 to-blue-950 rounded-2xl p-6 shadow-2xl border border-blue-500/30 relative overflow-hidden";
+                ? "bg-gradient-to-br from-emerald-600 to-teal-800 rounded-2xl p-6 shadow-2xl border border-emerald-500/30 relative overflow-hidden"
+                : "bg-gradient-to-br from-rose-600 to-pink-800 rounded-2xl p-6 shadow-2xl border border-rose-500/30 relative overflow-hidden";
 
             ['capital', 'denadar', 'transaction'].forEach(k => {
                 let el = document.getElementById('headerTotal' + k.charAt(0).toUpperCase() + k.slice(1));
@@ -2170,7 +2200,7 @@
             if (document.getElementById('headerTotalCashView')) document.getElementById('headerTotalCashView').innerText = cash.toLocaleString();
             if (document.getElementById('headerTotalBankView')) document.getElementById('headerTotalBankView').innerText = bnk.toLocaleString();
 
-            let todayDate = new Date().toISOString().split('T')[0];
+            let todayDate = localToday();
             let mcTotalBal = 0, ts = 0, tex = 0, tb = 0;
 
             appData.mcTransactions.forEach(t => {
@@ -2190,22 +2220,22 @@
 
             let tp = (ts * 0.10) - tex;
             document.getElementById('dashMedTodayProfit').innerText = tp.toFixed(2);
-            document.getElementById('dashMedTodayProfit').className = tp >= 0 ? "text-2xl font-bold text-white" : "text-2xl font-bold text-sky-200";
+            document.getElementById('dashMedTodayProfit').className = tp >= 0 ? "text-2xl font-bold text-white" : "text-2xl font-bold text-pink-400";
 
             updateBakiCustomerList();
 
             const rl = (t, id) => {
                 let el = document.getElementById(id);
                 if (!el) return;
-                el.innerHTML = appData[t].map(i => `<div class="bg-[#0f2544] p-5 rounded-xl border border-blue-800/50 flex justify-between items-center cursor-pointer hover:border-blue-400" onclick="openLedger('${t}',${i.id})"><div><div class="font-bold text-white text-lg">${i.name}</div></div><div class="flex gap-4 items-center"><div class="text-xl font-bold text-sky-400">৳${getLedgerBal(i)}</div><button onclick="event.stopPropagation();deleteKhatItem('${t}', ${i.id});" class="text-red-400"><i class="fas fa-trash"></i></button></div></div>`).join('');
+                el.innerHTML = appData[t].map(i => `<div class="bg-slate-800 p-5 rounded-xl border border-slate-700 flex justify-between items-center cursor-pointer hover:border-indigo-500" onclick="openLedger('${t}',${i.id})"><div><div class="font-bold text-white text-lg">${i.name}</div></div><div class="flex gap-4 items-center"><div class="text-xl font-bold text-indigo-400">৳${getLedgerBal(i)}</div><button onclick="event.stopPropagation();deleteKhatItem('${t}', ${i.id});" class="text-red-500"><i class="fas fa-trash"></i></button></div></div>`).join('');
             };
             const rs = (t, id) => {
                 let el = document.getElementById(id);
                 if (!el) return;
-                el.innerHTML = appData[t].map(i => `<div class="bg-[#0f2544] p-5 rounded-xl border border-blue-800/50 flex justify-between items-center">
+                el.innerHTML = appData[t].map(i => `<div class="bg-slate-800 p-5 rounded-xl border border-slate-700 flex justify-between items-center">
                     <div class="font-bold text-white text-lg">${i.name}</div>
                     <div class="flex items-center gap-2">
-                        ${i.isEditing ? `<input type="number" value="${Number(i.amount) || 0}" class="w-24 bg-[#091729] border border-blue-700 rounded p-2 text-white" id="inp_${t}_${i.id}"><button onclick="saveSimpleAmt('${t}', ${i.id}, document.getElementById('inp_${t}_${i.id}').value)" class="bg-blue-600 text-white px-3 py-2 rounded">Save</button>` : `<span class="text-xl text-sky-400 font-bold mr-3">৳${Number(i.amount) || 0}</span><button onclick="toggleSimpleEdit('${t}', ${i.id})" class="text-sky-400 mr-2"><i class="fas fa-edit"></i></button><button onclick="deleteKhatItem('${t}', ${i.id});" class="text-red-400"><i class="fas fa-trash"></i></button>`}
+                        ${i.isEditing ? `<input type="number" value="${Number(i.amount) || 0}" class="w-24 bg-slate-900 border border-slate-600 rounded p-2 text-white" id="inp_${t}_${i.id}"><button onclick="saveSimpleAmt('${t}', ${i.id}, document.getElementById('inp_${t}_${i.id}').value)" class="bg-emerald-500 text-white px-3 py-2 rounded">Save</button>` : `<span class="text-xl text-indigo-400 font-bold mr-3">৳${Number(i.amount) || 0}</span><button onclick="toggleSimpleEdit('${t}', ${i.id})" class="text-blue-400 mr-2"><i class="fas fa-edit"></i></button><button onclick="deleteKhatItem('${t}', ${i.id});" class="text-red-500"><i class="fas fa-trash"></i></button>`}
                     </div></div>`).join('');
             };
 
