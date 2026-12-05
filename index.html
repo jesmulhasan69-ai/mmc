@@ -88,8 +88,17 @@
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
-        .bottom-nav-btn.active-nav { color: #818cf8; }
+        .bottom-nav-btn.active-nav { color: #f472b6; }
         .bottom-nav-btn.active-nav i { transform: translateY(-2px); }
+        .mobile-bottom-bar { padding-bottom: env(safe-area-inset-bottom); }
+        .quick-tile { transition: transform 0.15s ease, border-color 0.15s ease; }
+        .quick-tile:active { transform: scale(0.97); }
+        .more-backdrop { opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+        .more-backdrop.open { opacity: 1; pointer-events: auto; }
+        .more-sheet { transform: translateY(110%); transition: transform 0.25s ease; }
+        .more-sheet.open { transform: translateY(0); }
+        .more-item { transition: transform 0.15s ease, border-color 0.15s ease; }
+        .more-item:active { transform: scale(0.98); }
 
         @media print {
             body * { visibility: hidden; }
@@ -169,13 +178,11 @@
 
         <!-- App Top Header -->
         <div class="bg-slate-950 border-b border-slate-800 px-4 md:px-6 py-3 flex items-center justify-between z-20 shadow-md">
-            <div class="flex items-center gap-3">
-                <button onclick="toggleSidebar()" class="md:hidden text-slate-300 hover:text-indigo-400 p-1.5 rounded-lg bg-slate-900 border border-slate-800">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-                <div>
-                    <h2 class="text-base md:text-xl font-bold text-white leading-tight">মঈজুদ্দীন শাহ <span class="text-indigo-400">মেডিসিন এন্ড টেলিকম</span></h2>
-                    <p class="text-[11px] md:text-xs text-slate-400">01816533969, 01690070909 | পূর্ব গুমানমর্দ্দন, চট্টগ্রাম</p>
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-pink-500 to-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-lg">M</div>
+                <div class="min-w-0">
+                    <h2 class="text-base md:text-xl font-bold text-white leading-tight truncate">মঈজুদ্দীন শাহ <span class="text-indigo-400">মেডিসিন এন্ড টেলিকম</span></h2>
+                    <p class="hidden sm:block text-[11px] md:text-xs text-slate-400">01816533969, 01690070909 | পূর্ব গুমানমর্দ্দন, চট্টগ্রাম</p>
                 </div>
             </div>
 
@@ -341,7 +348,36 @@
 
             <!-- DASHBOARD VIEW -->
             <div id="dashboardView" class="view-section active">
-                <h2 class="text-2xl font-bold text-white mb-6 flex items-center"><i class="fas fa-chart-pie mr-3 text-indigo-500"></i> ড্যাশবোর্ড ওভারভিউ</h2>
+                <h2 class="text-xl md:text-2xl font-bold text-white mb-4 md:mb-6 flex items-center"><i class="fas fa-chart-pie mr-3 text-indigo-500"></i> ড্যাশবোর্ড ওভারভিউ</h2>
+
+                <div class="md:hidden mb-5">
+                    <div class="grid grid-cols-4 gap-3">
+                        <button onclick="switchView('bkashTransactionView')" class="quick-tile bg-slate-800 border border-slate-700 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200">
+                            <span class="w-10 h-10 rounded-full bg-pink-500/15 text-pink-400 flex items-center justify-center text-lg"><i class="fas fa-wallet"></i></span>বিকাশ
+                        </button>
+                        <button onclick="switchView('medicineCashBookView')" class="quick-tile bg-slate-800 border border-slate-700 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200">
+                            <span class="w-10 h-10 rounded-full bg-blue-500/15 text-blue-400 flex items-center justify-center text-lg"><i class="fas fa-pills"></i></span>মেডিসিন
+                        </button>
+                        <button onclick="switchView('bakiKhataView')" class="quick-tile bg-slate-800 border border-slate-700 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200">
+                            <span class="w-10 h-10 rounded-full bg-orange-500/15 text-orange-400 flex items-center justify-center text-lg"><i class="fas fa-book-open"></i></span>ট্যালি
+                        </button>
+                        <button onclick="switchView('reportView')" class="quick-tile bg-slate-800 border border-slate-700 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200">
+                            <span class="w-10 h-10 rounded-full bg-yellow-500/15 text-yellow-400 flex items-center justify-center text-lg"><i class="fas fa-file-invoice"></i></span>রিপোর্ট
+                        </button>
+                        <button onclick="switchView('medicineShortListView')" class="quick-tile bg-slate-800 border border-slate-700 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200">
+                            <span class="w-10 h-10 rounded-full bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-lg"><i class="fas fa-list-ol"></i></span>শর্ট লিস্ট
+                        </button>
+                        <button onclick="switchView('bkashCapitalView')" class="quick-tile bg-slate-800 border border-slate-700 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200">
+                            <span class="w-10 h-10 rounded-full bg-purple-500/15 text-purple-400 flex items-center justify-center text-lg"><i class="fas fa-coins"></i></span>মূলধন
+                        </button>
+                        <button onclick="switchView('bkashARView')" class="quick-tile bg-slate-800 border border-slate-700 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200">
+                            <span class="w-10 h-10 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg"><i class="fas fa-hand-holding-usd"></i></span>দেনাদার
+                        </button>
+                        <button onclick="openMoreMenu()" class="quick-tile bg-slate-800 border border-slate-700 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200">
+                            <span class="w-10 h-10 rounded-full bg-slate-500/15 text-slate-300 flex items-center justify-center text-lg"><i class="fas fa-ellipsis-h"></i></span>আরও
+                        </button>
+                    </div>
+                </div>
 
                 <div onclick="switchView('medicineShortListView')" class="cursor-pointer bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-6 shadow-xl mb-6 flex justify-between items-center transform hover:scale-[1.02] transition-transform">
                     <div>
@@ -873,27 +909,63 @@
 
         </div>
 
+        <!-- Mobile More Menu -->
+        <div id="moreBackdrop" onclick="closeMoreMenu()" class="more-backdrop md:hidden fixed inset-0 bg-black/60 z-40 no-print"></div>
+        <div id="moreSheet" class="more-sheet md:hidden fixed left-0 right-0 bottom-0 z-50 bg-slate-950 border-t border-slate-800 rounded-t-3xl shadow-2xl no-print max-h-[82vh] overflow-y-auto">
+            <div class="p-4 pb-6">
+                <div class="w-12 h-1.5 bg-slate-700 rounded-full mx-auto mb-4"></div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-white">আরও অপশন</h3>
+                    <button onclick="closeMoreMenu()" class="text-slate-400 hover:text-white p-2"><i class="fas fa-times text-lg"></i></button>
+                </div>
+
+                <div class="grid grid-cols-4 gap-3 mb-5">
+                    <button onclick="switchView('reportView')" class="more-item bg-slate-900 border border-slate-800 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200"><span class="w-10 h-10 rounded-full bg-yellow-500/15 text-yellow-400 flex items-center justify-center text-lg"><i class="fas fa-file-invoice"></i></span>রিপোর্ট</button>
+                    <button onclick="switchView('medicineShortListView')" class="more-item bg-slate-900 border border-slate-800 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200"><span class="w-10 h-10 rounded-full bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-lg"><i class="fas fa-list-ol"></i></span>শর্ট লিস্ট</button>
+                    <button onclick="switchView('settingsView')" class="more-item bg-slate-900 border border-slate-800 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200"><span class="w-10 h-10 rounded-full bg-slate-500/15 text-slate-300 flex items-center justify-center text-lg"><i class="fas fa-cog"></i></span>সেটিংস</button>
+                    <button onclick="closeMoreMenu(); forceManualSync();" class="more-item bg-slate-900 border border-slate-800 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200"><span class="w-10 h-10 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg"><i class="fas fa-sync-alt"></i></span>সিংক</button>
+                </div>
+
+                <h4 class="text-sm font-bold text-pink-400 mb-3">bKash Business</h4>
+                <div class="grid grid-cols-3 gap-3 mb-5">
+                    <button onclick="switchView('bkashCapitalView')" class="more-item bg-slate-900 border border-slate-800 rounded-2xl py-3 px-2 text-xs font-semibold text-slate-200"><i class="fas fa-coins block text-lg text-yellow-400 mb-1.5"></i>মূলধন</button>
+                    <button onclick="switchView('bkashSimView')" class="more-item bg-slate-900 border border-slate-800 rounded-2xl py-3 px-2 text-xs font-semibold text-slate-200"><i class="fas fa-sim-card block text-lg text-indigo-400 mb-1.5"></i>সিম</button>
+                    <button onclick="switchView('bkashTransactionView')" class="more-item bg-slate-900 border border-slate-800 rounded-2xl py-3 px-2 text-xs font-semibold text-slate-200"><i class="fas fa-exchange-alt block text-lg text-blue-400 mb-1.5"></i>লেনদেন</button>
+                    <button onclick="switchView('bkashARView')" class="more-item bg-slate-900 border border-slate-800 rounded-2xl py-3 px-2 text-xs font-semibold text-slate-200"><i class="fas fa-hand-holding-usd block text-lg text-emerald-400 mb-1.5"></i>দেনাদার</button>
+                    <button onclick="switchView('bkashCashView')" class="more-item bg-slate-900 border border-slate-800 rounded-2xl py-3 px-2 text-xs font-semibold text-slate-200"><i class="fas fa-money-bill-wave block text-lg text-teal-400 mb-1.5"></i>ক্যাশ</button>
+                    <button onclick="switchView('bkashBankView')" class="more-item bg-slate-900 border border-slate-800 rounded-2xl py-3 px-2 text-xs font-semibold text-slate-200"><i class="fas fa-university block text-lg text-orange-400 mb-1.5"></i>ব্যাংক</button>
+                </div>
+
+                <h4 class="text-sm font-bold text-blue-400 mb-3">Medicine Business</h4>
+                <div class="grid grid-cols-3 gap-3">
+                    <button onclick="switchView('medicineCashBookView')" class="more-item bg-slate-900 border border-slate-800 rounded-2xl py-3 px-2 text-xs font-semibold text-slate-200"><i class="fas fa-cash-register block text-lg text-teal-400 mb-1.5"></i>ক্যাশ বুক</button>
+                    <button onclick="switchView('medicineShortListView')" class="more-item bg-slate-900 border border-slate-800 rounded-2xl py-3 px-2 text-xs font-semibold text-slate-200"><i class="fas fa-list-ol block text-lg text-orange-400 mb-1.5"></i>শর্ট লিস্ট</button>
+                    <button onclick="switchView('bakiKhataView')" class="more-item bg-slate-900 border border-slate-800 rounded-2xl py-3 px-2 text-xs font-semibold text-slate-200"><i class="fas fa-book-open block text-lg text-orange-400 mb-1.5"></i>ট্যালি খাতা</button>
+                </div>
+            </div>
+        </div>
+
         <!-- Mobile Bottom App Bar -->
-        <div class="md:hidden fixed bottom-0 left-0 right-0 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 flex justify-around items-center py-2 px-1 z-30 no-print shadow-2xl">
-            <button onclick="switchView('dashboardView')" data-nav="dashboardView" class="bottom-nav-btn active-nav flex flex-col items-center justify-center text-slate-400 hover:text-indigo-400 py-1 px-2 text-[11px] font-medium transition">
+        <div class="mobile-bottom-bar md:hidden fixed bottom-0 left-0 right-0 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 flex justify-around items-center py-2 px-1 z-30 no-print shadow-2xl">
+            <button onclick="switchView('dashboardView')" data-nav="dashboardView" class="bottom-nav-btn active-nav flex flex-col items-center justify-center text-slate-400 hover:text-pink-400 py-1 px-2 text-[11px] font-medium transition">
                 <i class="fas fa-home text-lg mb-0.5 transition-transform"></i>
                 <span>হোম</span>
             </button>
-            <button onclick="switchView('bkashTransactionView')" data-nav="bkashTransactionView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-indigo-400 py-1 px-2 text-[11px] font-medium transition">
+            <button onclick="switchView('bkashTransactionView')" data-nav="bkashTransactionView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-pink-400 py-1 px-2 text-[11px] font-medium transition">
                 <i class="fas fa-wallet text-lg mb-0.5 transition-transform"></i>
                 <span>বিকাশ</span>
             </button>
-            <button onclick="switchView('medicineCashBookView')" data-nav="medicineCashBookView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-indigo-400 py-1 px-2 text-[11px] font-medium transition">
+            <button onclick="switchView('medicineCashBookView')" data-nav="medicineCashBookView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-pink-400 py-1 px-2 text-[11px] font-medium transition">
                 <i class="fas fa-pills text-lg mb-0.5 transition-transform"></i>
                 <span>মেডিসিন</span>
             </button>
-            <button onclick="switchView('bakiKhataView')" data-nav="bakiKhataView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-indigo-400 py-1 px-2 text-[11px] font-medium transition">
+            <button onclick="switchView('bakiKhataView')" data-nav="bakiKhataView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-pink-400 py-1 px-2 text-[11px] font-medium transition">
                 <i class="fas fa-book-open text-lg mb-0.5 transition-transform"></i>
                 <span>ট্যালি</span>
             </button>
-            <button onclick="switchView('reportView')" data-nav="reportView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-indigo-400 py-1 px-2 text-[11px] font-medium transition">
-                <i class="fas fa-file-invoice text-lg mb-0.5 transition-transform"></i>
-                <span>রিপোর্ট</span>
+            <button onclick="openMoreMenu()" data-nav="more" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-pink-400 py-1 px-2 text-[11px] font-medium transition">
+                <i class="fas fa-ellipsis-h text-lg mb-0.5 transition-transform"></i>
+                <span>আরও</span>
             </button>
         </div>
 
@@ -1298,11 +1370,22 @@
             }
         }
         function toggleDropdown(id) { document.getElementById(id).classList.toggle('hidden'); }
+        function openMoreMenu() {
+            document.getElementById('moreBackdrop').classList.add('open');
+            document.getElementById('moreSheet').classList.add('open');
+        }
+        function closeMoreMenu() {
+            const bd = document.getElementById('moreBackdrop');
+            const sh = document.getElementById('moreSheet');
+            if (bd) bd.classList.remove('open');
+            if (sh) sh.classList.remove('open');
+        }
 
         function switchView(vid) {
+            closeMoreMenu();
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
             document.getElementById(vid).classList.add('active');
-            const navMap = { bkashCapitalView: 'bkashTransactionView', bkashSimView: 'bkashTransactionView', bkashARView: 'bkashTransactionView', bkashCashView: 'bkashTransactionView', bkashBankView: 'bkashTransactionView', medicineShortListView: 'medicineCashBookView' };
+            const navMap = { bkashCapitalView: 'bkashTransactionView', bkashSimView: 'bkashTransactionView', bkashARView: 'bkashTransactionView', bkashCashView: 'bkashTransactionView', bkashBankView: 'bkashTransactionView', medicineShortListView: 'medicineCashBookView', reportView: 'more', settingsView: 'more' };
             const activeNav = navMap[vid] || vid;
             document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
                 if (btn.getAttribute('data-nav') === activeNav) btn.classList.add('active-nav');
