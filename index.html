@@ -485,7 +485,7 @@
                     <h3 class="text-lg font-bold text-indigo-400 mb-4 border-b border-slate-700 pb-2"><i class="fas fa-plus-circle mr-2"></i>নতুন এন্ট্রি / পোস্টিং</h3>
                     <div class="grid grid-cols-1 md:grid-cols-5 gap-3 mb-4">
                         <input type="date" id="mcDate" class="border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white">
-                        <input type="text" id="mcNote" placeholder="বিবরণ / নোট লিখুন..." class="border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white md:col-span-2">
+                        <input type="text" id="mcNote" placeholder="বিবরণ / নোট (ঐচ্ছিক)..." class="border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white md:col-span-2">
                         <select id="mcType" class="border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white focus:border-indigo-500">
                             <option value="MC SALE">MC SALE (বিক্রি/জমা)</option>
                             <option value="MC PURCHASE">MC PURCHASE (ক্রয়/খরচ)</option>
@@ -493,24 +493,48 @@
                         </select>
                         <input type="number" id="mcAmount" placeholder="পরিমাণ (৳)" class="border border-slate-600 p-2.5 rounded-lg text-sm bg-slate-900 text-white">
                     </div>
-                    <button onclick="addMcTransaction()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition">পোস্টিং দিন</button>
+                    <div class="flex gap-3">
+                        <button id="mcSubmitBtn" onclick="addMcTransaction()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition">পোস্টিং দিন</button>
+                        <button id="mcCancelEditBtn" onclick="cancelMcEdit()" class="hidden bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-5 rounded-lg transition">বাতিল</button>
+                    </div>
                 </div>
 
-                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700">
-                    <div class="flex justify-between items-center mb-4">
+                <div id="mcLedgerCard" class="bg-slate-800 p-4 md:p-6 rounded-2xl shadow-lg border border-slate-700">
+                    <div class="flex justify-between items-center mb-4 gap-3">
                         <h4 class="font-bold text-slate-300 text-lg">ক্যাশ বুক লেজার</h4>
                         <input type="month" id="mcFilterMonth" onchange="renderMcLedger()" class="border border-slate-600 p-2 rounded bg-slate-900 text-white text-sm">
                     </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                        <div class="bg-slate-900 border border-slate-700 rounded-xl p-3">
+                            <p class="text-[11px] text-slate-400 font-semibold mb-1">ওপেনিং ব্যালেন্স</p>
+                            <p class="text-base font-bold text-white">৳<span id="mcOpeningBal">0</span></p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 rounded-xl p-3">
+                            <p class="text-[11px] text-slate-400 font-semibold mb-1">মোট জমা (Dr)</p>
+                            <p class="text-base font-bold text-emerald-400">৳<span id="mcTotalDr">0</span></p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 rounded-xl p-3">
+                            <p class="text-[11px] text-slate-400 font-semibold mb-1">মোট খরচ (Cr)</p>
+                            <p class="text-base font-bold text-pink-400">৳<span id="mcTotalCr">0</span></p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 rounded-xl p-3">
+                            <p class="text-[11px] text-slate-400 font-semibold mb-1">ক্লোজিং ব্যালেন্স</p>
+                            <p class="text-base font-bold text-white">৳<span id="mcClosingBal">0</span></p>
+                        </div>
+                    </div>
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left text-sm text-slate-300">
-                            <thead class="text-xs text-slate-400 uppercase bg-slate-900 rounded-lg">
+                        <table class="w-full table-fixed text-left text-[11px] md:text-sm text-slate-300">
+                            <colgroup>
+                                <col class="w-[14%]"><col class="w-[25%]"><col class="w-[15%]"><col class="w-[15%]"><col class="w-[18%]"><col class="w-[13%]">
+                            </colgroup>
+                            <thead class="text-[10px] md:text-xs text-slate-400 uppercase bg-slate-900 rounded-lg">
                                 <tr>
-                                    <th class="px-4 py-3 rounded-tl-lg">তারিখ</th>
-                                    <th class="px-4 py-3">বিবরণ / নোট</th>
-                                    <th class="px-4 py-3 text-right">জমা (Dr)</th>
-                                    <th class="px-4 py-3 text-right">খরচ (Cr)</th>
-                                    <th class="px-4 py-3 text-right">ব্যালেন্স</th>
-                                    <th class="px-4 py-3 text-center rounded-tr-lg">Action</th>
+                                    <th class="px-1 md:px-4 py-3 rounded-tl-lg whitespace-nowrap">তারিখ</th>
+                                    <th class="px-1 md:px-4 py-3">বিবরণ / নোট</th>
+                                    <th class="px-1 md:px-4 py-3 text-right whitespace-nowrap">জমা (Dr)</th>
+                                    <th class="px-1 md:px-4 py-3 text-right whitespace-nowrap">খরচ (Cr)</th>
+                                    <th class="px-1 md:px-4 py-3 text-right whitespace-nowrap">ব্যালেন্স</th>
+                                    <th class="px-1 md:px-4 py-3 text-center rounded-tr-lg whitespace-nowrap">Action</th>
                                 </tr>
                             </thead>
                             <tbody id="mcTableBody" class="divide-y divide-slate-700/50"></tbody>
@@ -1425,23 +1449,75 @@
             showToast("আপডেট হয়েছে!");
         }
 
-        function addMcTransaction() {
-            let d = document.getElementById('mcDate').value,
-                t = document.getElementById('mcType').value,
-                a = Number(document.getElementById('mcAmount').value) || 0,
-                n = document.getElementById('mcNote').value;
-            if (!d || a <= 0) return showToast("তারিখ এবং সঠিক পরিমাণ দিন!");
-            appData.mcTransactions.push({ id: Date.now(), date: d, type: t, amount: a, note: n });
+        let editingMcId = null;
+        let lastMcId = null;
+        function escapeHtml(str) {
+            return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+        function fmtMcAmt(n) { return (Number(n) || 0).toLocaleString('en-IN'); }
+        function fmtMcDate(d) {
+            const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            const parts = String(d || '').split('-');
+            if (parts.length !== 3) return escapeHtml(d || '');
+            return `${parts[2]} ${months[Number(parts[1]) - 1] || parts[1]}`;
+        }
+        function resetMcForm() {
+            editingMcId = null;
+            document.getElementById('mcDate').value = today;
             document.getElementById('mcAmount').value = '';
             document.getElementById('mcNote').value = '';
+            document.getElementById('mcSubmitBtn').innerText = 'পোস্টিং দিন';
+            document.getElementById('mcCancelEditBtn').classList.add('hidden');
+        }
+        function addMcTransaction() {
+            let d = document.getElementById('mcDate').value || today,
+                t = document.getElementById('mcType').value,
+                a = Number(document.getElementById('mcAmount').value) || 0,
+                n = document.getElementById('mcNote').value.trim();
+            if (a <= 0) return showToast("সঠিক পরিমাণ দিন!");
+            let wasEdit = false;
+            if (editingMcId) {
+                let entry = appData.mcTransactions.find(x => x.id === editingMcId);
+                if (!entry) { resetMcForm(); return showToast("এন্ট্রি পাওয়া যায়নি!"); }
+                entry.date = d;
+                entry.type = t;
+                entry.amount = a;
+                entry.note = n;
+                lastMcId = entry.id;
+                wasEdit = true;
+            } else {
+                let entry = { id: Date.now(), date: d, type: t, amount: a, note: n };
+                appData.mcTransactions.push(entry);
+                lastMcId = entry.id;
+            }
+            document.getElementById('mcFilterMonth').value = d.slice(0, 7);
+            resetMcForm();
             queueSheetSave();
             renderMcLedger();
             updateUI();
-            showToast("সেভ হয়েছে!");
+            showToast(wasEdit ? "আপডেট হয়েছে!" : "সেভ হয়েছে!");
+            const savedRow = document.getElementById('mc-row-' + lastMcId);
+            if (savedRow) savedRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
+        function editMcTransaction(id) {
+            let entry = appData.mcTransactions.find(x => x.id === id);
+            if (!entry) return;
+            editingMcId = id;
+            document.getElementById('mcDate').value = entry.date || today;
+            document.getElementById('mcType').value = entry.type || 'MC SALE';
+            document.getElementById('mcAmount').value = entry.amount || '';
+            document.getElementById('mcNote').value = entry.note || '';
+            document.getElementById('mcSubmitBtn').innerText = 'আপডেট করুন';
+            document.getElementById('mcCancelEditBtn').classList.remove('hidden');
+            document.getElementById('mcDate').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            document.getElementById('mcAmount').focus();
+        }
+        function cancelMcEdit() { resetMcForm(); }
         function deleteMcTransaction(id) {
             if (confirm("ডিলিট করবেন?")) {
                 appData.mcTransactions = appData.mcTransactions.filter(t => t.id !== id);
+                if (editingMcId === id) resetMcForm();
+                if (lastMcId === id) lastMcId = null;
                 queueSheetSave();
                 renderMcLedger();
                 updateUI();
@@ -1449,19 +1525,59 @@
         }
         function renderMcLedger() {
             let f = document.getElementById('mcFilterMonth').value,
-                tb = document.getElementById('mcTableBody'),
-                b = 0;
+                tb = document.getElementById('mcTableBody');
             if (!tb) return;
             tb.innerHTML = '';
-            let s = getSortedTransactions(appData.mcTransactions);
-            s.forEach(t => {
+            let sorted = getSortedTransactions(appData.mcTransactions);
+            let balanceAfter = {};
+            let running = 0;
+            sorted.forEach(t => {
+                let amt = Number(t.amount) || 0;
+                running += t.type === 'MC SALE' ? amt : -amt;
+                balanceAfter[t.id] = running;
+            });
+            let latestId = sorted.length ? sorted[sorted.length - 1].id : null;
+            let opening = 0;
+            if (f) {
+                sorted.forEach(t => {
+                    if (t.date < f + '-01') {
+                        let amt = Number(t.amount) || 0;
+                        opening += t.type === 'MC SALE' ? amt : -amt;
+                    }
+                });
+            }
+            let rows = sorted.filter(t => !f || t.date.startsWith(f));
+            let totalDr = 0, totalCr = 0;
+            rows.forEach(t => {
+                let amt = Number(t.amount) || 0;
+                if (t.type === 'MC SALE') totalDr += amt; else totalCr += amt;
+            });
+            let closing = opening + totalDr - totalCr;
+            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = fmtMcAmt(val); };
+            setText('mcOpeningBal', opening);
+            setText('mcTotalDr', totalDr);
+            setText('mcTotalCr', totalCr);
+            setText('mcClosingBal', closing);
+            if (!rows.length) {
+                tb.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">এই মাসে কোনো পোস্টিং নেই</td></tr>';
+                return;
+            }
+            rows.forEach(t => {
                 let amt = Number(t.amount) || 0;
                 let isDr = t.type === 'MC SALE';
-                b += isDr ? amt : -amt;
-                if (f && !t.date.startsWith(f)) return;
-                tb.innerHTML += `<tr><td class="px-4 py-3">${t.date}</td><td><span class="font-bold block">${t.type}</span><span class="text-xs text-slate-500">${t.note || ''}</span></td>
-                <td class="text-right text-emerald-400">${isDr ? '+' + amt : '-'}</td><td class="text-right text-pink-400">${!isDr ? '-' + amt : '-'}</td>
-                <td class="text-right font-bold text-white">৳${b}</td><td class="text-center"><button onclick="deleteMcTransaction(${t.id})" class="text-slate-500 hover:text-red-500"><i class="fas fa-trash"></i></button></td></tr>`;
+                let isLatest = t.id === latestId;
+                let isHighlighted = isLatest || t.id === lastMcId;
+                let noteText = (t.note || '').trim();
+                tb.innerHTML += `<tr id="mc-row-${t.id}" class="${isHighlighted ? 'bg-indigo-500/10' : ''}">
+                    <td class="px-1 md:px-4 py-3 whitespace-nowrap">${fmtMcDate(t.date)}</td>
+                    <td class="px-1 md:px-4 py-3"><span class="font-bold block text-white">${escapeHtml(t.type)}${isLatest ? ' <span class="text-[10px] bg-indigo-600 text-white px-1.5 py-0.5 rounded-full align-middle">সর্বশেষ</span>' : ''}</span><span class="text-xs text-slate-500">${noteText ? escapeHtml(noteText) : '—'}</span></td>
+                    <td class="px-1 md:px-4 py-3 text-right text-emerald-400 whitespace-nowrap">${isDr ? '+' + fmtMcAmt(amt) : '-'}</td>
+                    <td class="px-1 md:px-4 py-3 text-right text-pink-400 whitespace-nowrap">${!isDr ? '-' + fmtMcAmt(amt) : '-'}</td>
+                    <td class="px-1 md:px-4 py-3 text-right font-bold text-white whitespace-nowrap">৳${fmtMcAmt(balanceAfter[t.id])}</td>
+                    <td class="px-1 md:px-4 py-3 text-center whitespace-nowrap">
+                        <button onclick="editMcTransaction(${t.id})" class="text-slate-400 hover:text-indigo-400 px-1" title="Edit"><i class="fas fa-pen"></i></button>
+                        <button onclick="deleteMcTransaction(${t.id})" class="text-slate-500 hover:text-red-500 px-1" title="Delete"><i class="fas fa-trash"></i></button>
+                    </td></tr>`;
             });
         }
 
