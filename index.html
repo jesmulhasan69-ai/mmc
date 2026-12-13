@@ -91,6 +91,7 @@
         .bottom-nav-btn.active-nav { color: #f472b6; }
         .bottom-nav-btn.active-nav i { transform: translateY(-2px); }
         .mobile-bottom-bar { padding-bottom: env(safe-area-inset-bottom); }
+        body { height: 100vh; height: 100dvh; }
         .quick-tile { transition: transform 0.15s ease, border-color 0.15s ease; }
         .quick-tile:active { transform: scale(0.97); }
         .more-backdrop { opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
@@ -108,7 +109,7 @@
         }
     </style>
 </head>
-<body class="h-screen flex overflow-hidden relative select-none md:select-auto">
+<body class="h-dvh flex overflow-hidden relative select-none md:select-auto">
 
     <!-- Initial Loading Screen -->
     <div id="initialLoader">
@@ -149,6 +150,7 @@
                     <a href="#" onclick="switchFromSidebar('bkashSimView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-sim-card mr-2 text-indigo-400"></i>সিমের তথ্য</a>
                     <a href="#" onclick="switchFromSidebar('bkashTransactionView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-exchange-alt mr-2 text-blue-400"></i>bKash Transaction (Ledger)</a>
                     <a href="#" onclick="switchFromSidebar('bkashARView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-hand-holding-usd mr-2 text-emerald-400"></i>A/R-দেনাদার (Ledger)</a>
+                    <a href="#" onclick="switchFromSidebar('outOfInvestmentView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-arrow-up-right-from-square mr-2 text-amber-400"></i>Out of Investment</a>
                     <a href="#" onclick="switchFromSidebar('bkashCashView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-money-bill-wave mr-2 text-teal-400"></i>ক্যাশ (Cash)</a>
                     <a href="#" onclick="switchFromSidebar('bkashBankView')" class="menu-pad block px-4 py-2 rounded-lg bg-slate-800/80 text-xs text-slate-300 hover:text-white"><i class="fas fa-university mr-2 text-orange-400"></i>ব্যাংক (Bank)</a>
                 </div>
@@ -194,7 +196,7 @@
         </div>
 
         <!-- Scrollable App Body -->
-        <div class="flex-1 overflow-y-auto p-4 md:p-6 pb-28 md:pb-20" id="mainContainer">
+        <div class="flex-1 overflow-y-auto p-4 md:p-6 pb-36 md:pb-24" id="mainContainer">
 
             <!-- BAKI KHATA VIEW -->
             <div id="bakiKhataView" class="view-section">
@@ -455,6 +457,18 @@
                             <div class="p-4 bg-black/20 rounded-2xl backdrop-blur-sm border border-white/10"><i class="fas fa-arrow-trend-up text-3xl text-emerald-300"></i></div>
                         </div>
                     </div>
+
+                    <div onclick="switchView('outOfInvestmentView')" class="cursor-pointer bg-gradient-to-r from-amber-500 to-orange-600 rounded-2xl p-6 shadow-xl mt-4 relative overflow-hidden transform hover:scale-[1.02] transition-transform">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-10 -mt-10 blur-2xl"></div>
+                        <div class="flex justify-between items-center relative z-10">
+                            <div>
+                                <p class="text-amber-100 text-sm font-semibold mb-1 tracking-wider uppercase">Out of Investment</p>
+                                <h3 class="text-4xl font-bold text-white">৳ <span id="dashOutOfInvestment">0</span></h3>
+                                <p class="text-xs text-amber-100 mt-2 opacity-80">সূত্র: মোট দেনাদার + বিকাশ লেনদেন</p>
+                            </div>
+                            <div class="p-4 bg-black/20 rounded-2xl text-amber-200"><i class="fas fa-arrow-up-right-from-square text-3xl"></i></div>
+                        </div>
+                    </div>
                 </div>
 
                 <div>
@@ -472,6 +486,49 @@
                             <p class="text-emerald-100 text-sm font-bold mb-2 uppercase">Today MC Profit</p>
                             <h4 class="text-2xl font-bold text-white">৳ <span id="dashMedTodayProfit">0</span></h4>
                             <p class="text-xs text-emerald-100 mt-1 opacity-80">(Sale x 10%) - Expense</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OUT OF INVESTMENT VIEW -->
+            <div id="outOfInvestmentView" class="view-section">
+                <h2 class="text-2xl font-bold text-white mb-6 border-b border-slate-700 pb-3"><i class="fas fa-arrow-up-right-from-square mr-2 text-amber-400"></i> Out of Investment</h2>
+
+                <div class="bg-gradient-to-r from-amber-500 to-orange-600 rounded-2xl p-6 shadow-xl mb-6 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-10 -mt-10 blur-2xl"></div>
+                    <div class="relative z-10">
+                        <p class="text-amber-100 text-sm font-semibold mb-1 tracking-wider uppercase">মোট Out of Investment</p>
+                        <h3 class="text-4xl font-bold text-white">৳ <span id="ooiTotal">0</span></h3>
+                        <p class="text-xs text-amber-100 mt-2 opacity-80">সূত্র: মোট দেনাদার + বিকাশ লেনদেন</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div onclick="switchView('bkashARView')" class="cursor-pointer bg-slate-800 p-5 rounded-xl border border-slate-700 flex justify-between items-center hover:border-emerald-500">
+                        <div class="flex items-center gap-3">
+                            <span class="w-11 h-11 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg"><i class="fas fa-hand-holding-usd"></i></span>
+                            <div>
+                                <div class="font-bold text-white text-lg">মোট দেনাদার</div>
+                                <div class="text-xs text-slate-400">A/R-দেনাদার খাতা দেখুন</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="text-xl font-bold text-emerald-400">৳<span id="ooiDenadar">0</span></div>
+                            <i class="fas fa-chevron-right text-slate-500"></i>
+                        </div>
+                    </div>
+                    <div onclick="switchView('bkashTransactionView')" class="cursor-pointer bg-slate-800 p-5 rounded-xl border border-slate-700 flex justify-between items-center hover:border-blue-500">
+                        <div class="flex items-center gap-3">
+                            <span class="w-11 h-11 rounded-full bg-blue-500/15 text-blue-400 flex items-center justify-center text-lg"><i class="fas fa-exchange-alt"></i></span>
+                            <div>
+                                <div class="font-bold text-white text-lg">বিকাশ লেনদেন</div>
+                                <div class="text-xs text-slate-400">bKash Transaction খাতা দেখুন</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="text-xl font-bold text-blue-400">৳<span id="ooiTransaction">0</span></div>
+                            <i class="fas fa-chevron-right text-slate-500"></i>
                         </div>
                     </div>
                 </div>
@@ -594,6 +651,14 @@
             <!-- SIM Info View -->
             <div id="bkashSimView" class="view-section">
                 <h2 class="text-2xl font-bold text-white mb-6 border-b border-slate-700 pb-3"><i class="fas fa-sim-card text-indigo-400 mr-2"></i> সিমের তথ্য</h2>
+                <div class="sticky top-0 z-10 bg-gradient-to-r from-indigo-500 to-blue-600 rounded-2xl p-5 shadow-xl mb-5 flex justify-between items-center">
+                    <div>
+                        <p class="text-indigo-100 text-sm font-semibold mb-1 uppercase">মোট সিম ব্যালেন্স</p>
+                        <h3 class="text-3xl font-bold text-white">৳ <span id="simTotalTop">0</span></h3>
+                        <p class="text-xs text-indigo-100 mt-1 opacity-80"><span id="simCountTop">0</span> টি সিমের মোট</p>
+                    </div>
+                    <div class="p-3 bg-black/20 rounded-2xl text-indigo-100"><i class="fas fa-sim-card text-2xl"></i></div>
+                </div>
                 <div id="simList" class="space-y-4"></div>
             </div>
 
@@ -1409,7 +1474,7 @@
             closeMoreMenu();
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
             document.getElementById(vid).classList.add('active');
-            const navMap = { bkashCapitalView: 'bkashTransactionView', bkashSimView: 'bkashTransactionView', bkashARView: 'bkashTransactionView', bkashCashView: 'bkashTransactionView', bkashBankView: 'bkashTransactionView', medicineShortListView: 'medicineCashBookView', reportView: 'more', settingsView: 'more' };
+            const navMap = { bkashCapitalView: 'bkashTransactionView', bkashSimView: 'bkashTransactionView', bkashARView: 'bkashTransactionView', bkashCashView: 'bkashTransactionView', bkashBankView: 'bkashTransactionView', outOfInvestmentView: 'bkashTransactionView', medicineShortListView: 'medicineCashBookView', reportView: 'more', settingsView: 'more' };
             const activeNav = navMap[vid] || vid;
             document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
                 if (btn.getAttribute('data-nav') === activeNav) btn.classList.add('active-nav');
@@ -2378,11 +2443,19 @@
             document.getElementById('dashTotalCapital').innerText = cap.toLocaleString();
             document.getElementById('dashTotalOutstanding').innerText = totalOutstanding.toLocaleString();
             document.getElementById('dashSim').innerText = sim.toLocaleString();
+            document.getElementById('simTotalTop').innerText = sim.toLocaleString();
+            document.getElementById('simCountTop').innerText = (appData.sim || []).length;
             document.getElementById('dashTransaction').innerText = trn.toLocaleString();
             document.getElementById('dashDenadar').innerText = den.toLocaleString();
 
             document.getElementById('dashCash').innerText = cash.toLocaleString();
             document.getElementById('dashBank').innerText = bnk.toLocaleString();
+
+            let outInv = den + trn;
+            document.getElementById('dashOutOfInvestment').innerText = outInv.toLocaleString();
+            document.getElementById('ooiTotal').innerText = outInv.toLocaleString();
+            document.getElementById('ooiDenadar').innerText = den.toLocaleString();
+            document.getElementById('ooiTransaction').innerText = trn.toLocaleString();
 
             let prof = totalOutstanding - cap;
             let pEl = document.getElementById('dashProfit');
