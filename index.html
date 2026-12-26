@@ -71,7 +71,7 @@
         @keyframes fadeinToast { from { bottom: 40px; opacity: 0; } to { bottom: 78px; opacity: 1; } }
         @keyframes fadeoutToast { from { bottom: 78px; opacity: 1; } to { bottom: 40px; opacity: 0; } }
 
-        #initialLoader { display: flex; position: fixed; inset: 0; background: #0f172a; z-index: 999999; justify-content: center; align-items: center; flex-direction: column; }
+        #initialLoader { display: flex; position: fixed; inset: 0; background: radial-gradient(600px 400px at 85% -5%, rgba(16,185,129,0.35), transparent 60%), radial-gradient(600px 500px at -10% 105%, rgba(99,102,241,0.45), transparent 60%), linear-gradient(160deg, #0f172a 0%, #111c3a 55%, #06281f 100%); z-index: 999999; justify-content: center; align-items: center; flex-direction: column; }
         .spinner { border: 4px solid rgba(255,255,255,0.1); border-left-color: #6366f1; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 15px auto; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
@@ -113,10 +113,30 @@
 
     <!-- Initial Loading Screen -->
     <div id="initialLoader">
-        <div class="text-center">
-            <div class="spinner"></div>
+        <div class="text-center px-5 w-full max-w-sm">
+            <div id="loaderSpinner" class="spinner"></div>
             <h2 id="loaderTitle" class="text-xl font-bold text-white mb-2">ডাটা লোড হচ্ছে...</h2>
             <p id="loaderText" class="text-slate-400 text-sm">অনুগ্রহ করে অপেক্ষা করুন</p>
+            <form id="keyBox" class="hidden bg-white rounded-3xl p-6 text-left shadow-2xl" onsubmit="return submitAppKey(event)">
+                <div class="w-16 h-16 rounded-3xl mx-auto mb-3 flex items-center justify-center text-white text-3xl font-bold shadow-lg" style="background:linear-gradient(135deg,#4f46e5,#059669)">M</div>
+                <p class="text-center text-slate-900 font-bold text-lg leading-snug">মঈজুদ্দীন শাহ মেডিসিন এন্ড টেলিকম</p>
+                <p class="text-center text-slate-500 text-xs mt-1 mb-5">পূর্ব গুমানমর্দ্দন, চৌমুহনী বাজার, চট্টগ্রাম</p>
+                <label class="block text-xs font-bold text-slate-600 mb-1.5">দোকান</label>
+                <div class="flex items-center gap-3 rounded-xl px-4 py-3 mb-4" style="background:#eef2ff;border:1px solid #c7d2fe">
+                    <i class="fas fa-store text-indigo-600"></i>
+                    <span class="font-bold text-slate-800 text-sm leading-snug">মঈজুদ্দীন শাহ মেডিসিন এন্ড টেলিকম</span>
+                    <i class="fas fa-lock text-slate-400 text-xs ml-auto"></i>
+                </div>
+                <label for="appKeyInput" class="block text-xs font-bold text-slate-600 mb-1.5">Password</label>
+                <div class="relative">
+                    <i class="fas fa-key absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input id="appKeyInput" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Password লিখুন" class="w-full border rounded-xl py-3 pl-11 pr-12 text-base" style="background:#f8fafc;color:#0f172a;border-color:#cbd5e1">
+                    <button type="button" onclick="toggleKeyVisibility()" aria-label="Password দেখুন বা লুকান" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg text-slate-400 hover:text-slate-700"><i id="keyEyeIcon" class="fas fa-eye"></i></button>
+                </div>
+                <p id="keyError" class="hidden mt-3 text-sm font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+                <button type="submit" class="mt-5 w-full active:scale-[0.99] text-white font-bold py-3.5 rounded-xl text-base shadow-lg transition" style="background:linear-gradient(135deg,#4f46e5,#059669)">Log In <i class="fas fa-arrow-right ml-1"></i></button>
+                <p class="text-center text-slate-400 text-xs mt-3">সঠিক password দিলেই হিসাব খুলবে</p>
+            </form>
             <button id="loaderRetryBtn" onclick="loadInitialData()" class="hidden mt-5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 px-5 rounded-lg text-sm transition">আবার চেষ্টা করুন</button>
         </div>
     </div>
@@ -330,6 +350,23 @@
                         </div>
                     </div>
 
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5 relative z-10">
+                        <div class="rounded-2xl p-5 text-white shadow-xl relative overflow-hidden" style="background:linear-gradient(125deg,#831843,#db2777 60%,#7c3aed)">
+                            <p class="text-pink-100 text-xs font-bold mb-1">Total Profit Adjustment</p>
+                            <h4 class="text-3xl font-bold">৳ <span id="reportAdjTotal">0</span></h4>
+                            <p class="text-pink-100/80 text-xs mt-1"><span id="reportAdjMonthLabel">এই মাস</span> • <span id="reportAdjCount">0</span> বার এডজাস্ট</p>
+                        </div>
+                        <div class="bg-slate-900 rounded-2xl p-5 border border-slate-700">
+                            <p class="text-slate-400 text-xs font-bold mb-1">সব মাস মিলিয়ে মোট Adjustment</p>
+                            <h4 class="text-2xl font-bold text-white">৳ <span id="reportAdjAllTotal">0</span></h4>
+                            <p class="text-slate-500 text-xs mt-1">শুরু থেকে আজ পর্যন্ত</p>
+                        </div>
+                        <div class="bg-slate-900 rounded-2xl p-5 border border-slate-700">
+                            <p class="text-slate-400 text-xs font-bold mb-2">মাসভিত্তিক Total (মাসে চাপ দিলে ওই মাস খুলবে)</p>
+                            <div id="reportAdjMonthList" class="space-y-1.5 text-sm max-h-32 overflow-y-auto"></div>
+                        </div>
+                    </div>
+
                     <div class="overflow-x-auto relative z-10">
                         <table class="w-full text-left text-sm text-slate-300">
                             <thead class="text-xs text-slate-400 uppercase bg-slate-900 rounded-lg">
@@ -342,6 +379,14 @@
                                 </tr>
                             </thead>
                             <tbody id="reportBkashTableBody" class="divide-y divide-slate-700/50"></tbody>
+                            <tfoot>
+                                <tr class="bg-pink-600/15 border-t-2 border-pink-500/40 font-bold text-white">
+                                    <td class="px-4 py-3" colspan="2">Total Profit Adjustment (<span id="reportAdjFootMonth">এই মাস</span>)</td>
+                                    <td class="px-4 py-3 text-right text-pink-300">- <span id="reportAdjFootTotal">0</span></td>
+                                    <td class="px-4 py-3 text-right text-emerald-300">+ <span id="reportAdjFootTotal2">0</span></td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
                         </table>
                     </div>
                 </div>
@@ -351,6 +396,48 @@
             <!-- DASHBOARD VIEW -->
             <div id="dashboardView" class="view-section active">
                 <h2 class="text-xl md:text-2xl font-bold text-white mb-4 md:mb-6 flex items-center"><i class="fas fa-chart-pie mr-3 text-indigo-500"></i> ড্যাশবোর্ড ওভারভিউ</h2>
+
+                <!-- ATM-style monthly profit card -->
+                <div class="relative overflow-hidden rounded-3xl p-5 md:p-7 mb-6 shadow-2xl text-white" style="background:linear-gradient(125deg,#1e1b4b 0%,#6d28d9 38%,#db2777 72%,#059669 125%)">
+                    <div class="absolute -top-16 -right-10 w-56 h-56 rounded-full bg-white/10"></div>
+                    <div class="absolute -bottom-24 -left-8 w-64 h-64 rounded-full bg-black/20"></div>
+                    <div class="absolute top-5 right-6 text-white/70 text-2xl rotate-90"><i class="fas fa-wifi"></i></div>
+                    <div class="relative z-10">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <p class="font-bold text-base md:text-lg leading-snug">মঈজুদ্দীন শাহ মেডিসিন এন্ড টেলিকম</p>
+                                <p class="text-white/75 text-xs mt-0.5">মাসিক প্রফিট কার্ড • <span id="atmMonthLabel">এই মাস</span></p>
+                            </div>
+                            <span class="bg-white/20 border border-white/25 rounded-full px-3 py-1 text-xs font-bold whitespace-nowrap">PROFIT</span>
+                        </div>
+                        <div class="flex items-center gap-4 mt-5">
+                            <div class="w-14 h-11 rounded-lg shadow-inner flex flex-col justify-between p-1.5" style="background:linear-gradient(135deg,#fde68a,#f59e0b)">
+                                <div class="border-b border-amber-700/50 h-1/2"></div>
+                                <div class="flex justify-between"><span class="w-px bg-amber-700/50"></span><span class="w-px bg-amber-700/50"></span><span class="w-px bg-amber-700/50"></span></div>
+                            </div>
+                            <p class="tracking-[0.25em] text-white/85 font-semibold text-sm md:text-base">•••• •••• •••• MMC</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 mt-5">
+                            <div onclick="switchView('reportView')" class="cursor-pointer bg-white/15 border border-white/25 rounded-2xl p-4 backdrop-blur-sm">
+                                <p class="text-pink-100 text-xs font-bold mb-1"><i class="fas fa-wallet mr-1"></i>এই মাসের bKash Profit</p>
+                                <h3 class="text-2xl md:text-3xl font-bold">৳ <span id="atmBkashProfit">0</span></h3>
+                                <p id="atmBkashBreakdown" class="text-[11px] text-white/70 mt-1">Adjustment + বাকি Profit</p>
+                            </div>
+                            <div onclick="switchView('reportView')" class="cursor-pointer bg-white/15 border border-white/25 rounded-2xl p-4 backdrop-blur-sm">
+                                <p class="text-emerald-100 text-xs font-bold mb-1"><i class="fas fa-pills mr-1"></i>এই মাসের MC Profit</p>
+                                <h3 class="text-2xl md:text-3xl font-bold">৳ <span id="atmMcProfit">0</span></h3>
+                                <p class="text-[11px] text-white/70 mt-1">(Sale x 10%) - Expense</p>
+                            </div>
+                        </div>
+                        <div class="flex items-end justify-between mt-5 pt-4 border-t border-white/25">
+                            <div>
+                                <p class="text-white/70 text-[11px] font-bold uppercase tracking-wider">এই মাসের মোট Profit</p>
+                                <h3 class="text-3xl md:text-4xl font-bold text-amber-300">৳ <span id="atmTotalProfit">0</span></h3>
+                            </div>
+                            <p class="text-white/75 text-xs text-right">MD JESMUL HASAN<br><span class="text-white/50">MMC হিসাব</span></p>
+                        </div>
+                    </div>
+                </div>
 
                 <div class="md:hidden mb-5">
                     <div class="grid grid-cols-4 gap-3">
@@ -1082,13 +1169,48 @@
             try { sessionStorage.removeItem('mmcAppKey'); } catch (e) {}
         }
         function getAppKey(allowPrompt = false) {
-            if (!appKey && allowPrompt) {
-                appKey = prompt('Google Sheet access key দিন:') || '';
-                if (appKey) {
-                    try { sessionStorage.setItem('mmcAppKey', appKey); } catch (e) {}
-                }
-            }
             return appKey;
+        }
+        function showKeyScreen(message = '') {
+            const loader = document.getElementById('initialLoader');
+            if (!loader) return;
+            loader.style.display = 'flex';
+            document.getElementById('loaderSpinner').classList.add('hidden');
+            document.getElementById('loaderTitle').classList.add('hidden');
+            document.getElementById('loaderText').classList.add('hidden');
+            document.getElementById('loaderRetryBtn').classList.add('hidden');
+            document.getElementById('keyBox').classList.remove('hidden');
+            const err = document.getElementById('keyError');
+            if (message) {
+                err.innerText = message;
+                err.classList.remove('hidden');
+            } else {
+                err.innerText = '';
+                err.classList.add('hidden');
+            }
+            const input = document.getElementById('appKeyInput');
+            input.value = '';
+            setTimeout(() => input.focus(), 50);
+        }
+        function toggleKeyVisibility() {
+            const input = document.getElementById('appKeyInput');
+            const icon = document.getElementById('keyEyeIcon');
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            icon.className = show ? 'fas fa-eye-slash' : 'fas fa-eye';
+            input.focus();
+        }
+        function submitAppKey(event) {
+            event.preventDefault();
+            const value = document.getElementById('appKeyInput').value.trim();
+            if (!value) {
+                showKeyScreen('আগে Password লিখুন।');
+                return false;
+            }
+            appKey = value;
+            try { sessionStorage.setItem('mmcAppKey', appKey); } catch (e) {}
+            loadInitialData();
+            return false;
         }
         function handleUnauthorized(json) {
             if (json && json.status === 'unauthorized') {
@@ -1383,6 +1505,18 @@
             document.getElementById('reportBkashMonth').value = today.slice(0, 7);
             document.getElementById('mcFilterMonth').value = today.slice(0, 7);
             document.getElementById('loaderRetryBtn').classList.add('hidden');
+            if (!appKey) {
+                updateSyncUI('error');
+                showKeyScreen();
+                return;
+            }
+            document.getElementById('initialLoader').style.display = 'flex';
+            document.getElementById('keyBox').classList.add('hidden');
+            document.getElementById('loaderSpinner').classList.remove('hidden');
+            document.getElementById('loaderTitle').classList.remove('hidden');
+            document.getElementById('loaderText').classList.remove('hidden');
+            document.getElementById('loaderTitle').innerText = 'ডাটা লোড হচ্ছে...';
+            document.getElementById('loaderText').innerText = 'অনুগ্রহ করে অপেক্ষা করুন';
             updateSyncUI('syncing');
 
             try {
@@ -1406,10 +1540,18 @@
             } catch (err) {
                 console.error('Initial sheet load error:', err);
                 updateSyncUI('error');
-                document.getElementById('initialLoader').style.display = 'flex';
-                document.getElementById('loaderTitle').innerText = 'ডাটা লোড হয়নি';
-                document.getElementById('loaderText').innerText = err.message === 'Unauthorized' ? 'Access key সঠিক না। আবার চেষ্টা করে সঠিক key দিন।' : 'Google Sheet থেকে ডাটা আনা যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।';
-                document.getElementById('loaderRetryBtn').classList.remove('hidden');
+                if (err.message === 'Unauthorized') {
+                    showKeyScreen('Password সঠিক না। আবার সঠিক password দিন।');
+                } else {
+                    document.getElementById('initialLoader').style.display = 'flex';
+                    document.getElementById('keyBox').classList.add('hidden');
+                    document.getElementById('loaderSpinner').classList.add('hidden');
+                    document.getElementById('loaderTitle').classList.remove('hidden');
+                    document.getElementById('loaderText').classList.remove('hidden');
+                    document.getElementById('loaderTitle').innerText = 'ডাটা লোড হয়নি';
+                    document.getElementById('loaderText').innerText = 'Google Sheet থেকে ডাটা আনা যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।';
+                    document.getElementById('loaderRetryBtn').classList.remove('hidden');
+                }
             }
         }
 
@@ -2322,6 +2464,15 @@
             }
         }
 
+        function formatMonthBn(ym) {
+            if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return 'এই মাস';
+            const [y, m] = ym.split('-').map(Number);
+            try { return new Date(y, m - 1, 1).toLocaleDateString('bn-BD', { month: 'long', year: 'numeric' }); }
+            catch (e) { return ym; }
+        }
+        function fmtMoney(n) {
+            return (Number(n) || 0).toLocaleString(undefined, { maximumFractionDigits: 2 });
+        }
         function getBkashProfit() {
             let cap = getCatTotal('capital'), sim = getCatTotal('sim'), trn = getCatTotal('transaction');
             let den = getCatTotal('denadar'), cash = getCatTotal('cash'), bnk = getCatTotal('bank');
@@ -2420,11 +2571,37 @@
                 tbody = document.getElementById('reportBkashTableBody');
             if (!tbody) return;
             tbody.innerHTML = '';
-            (appData.bkashProfitReports || []).filter(r => r.date.startsWith(month)).forEach(r => {
+            const all = appData.bkashProfitReports || [];
+            const monthRows = all.filter(r => (r.date || '').startsWith(month));
+            monthRows.forEach(r => {
                 let targetLabel = r.targetKhat ? `(খাত: ${r.targetKhat})` : '';
-                tbody.innerHTML += `<tr><td class="px-4 py-3">${r.date}</td><td class="px-4 py-3 text-indigo-300">প্রফিট এডজাস্টমেন্ট <br/><span class="text-xs text-slate-400">${targetLabel}</span></td><td class="px-4 py-3 text-right text-pink-400 font-bold">- ${r.amount}</td><td class="px-4 py-3 text-right text-emerald-400 font-bold">+ ${r.amount}</td><td class="px-4 py-3 text-center text-slate-500"><button onclick="deleteBkashProfitReport(${r.id})" class="text-red-500"><i class="fas fa-trash"></i></button></td></tr>`;
+                tbody.innerHTML += `<tr><td class="px-4 py-3">${r.date}</td><td class="px-4 py-3 text-indigo-300">প্রফিট এডজাস্টমেন্ট <br/><span class="text-xs text-slate-400">${targetLabel}</span></td><td class="px-4 py-3 text-right text-pink-400 font-bold">- ${fmtMoney(r.amount)}</td><td class="px-4 py-3 text-right text-emerald-400 font-bold">+ ${fmtMoney(r.amount)}</td><td class="px-4 py-3 text-center text-slate-500"><button onclick="deleteBkashProfitReport(${r.id})" class="text-red-500"><i class="fas fa-trash"></i></button></td></tr>`;
             });
             if (tbody.innerHTML === '') tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-slate-500">এই মাসে কোনো প্রফিট হিসাব নেই</td></tr>`;
+
+            const monthTotal = monthRows.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+            const allTotal = all.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+            const setText = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
+            setText('reportAdjTotal', fmtMoney(monthTotal));
+            setText('reportAdjCount', monthRows.length);
+            setText('reportAdjMonthLabel', formatMonthBn(month));
+            setText('reportAdjAllTotal', fmtMoney(allTotal));
+            setText('reportAdjFootMonth', formatMonthBn(month));
+            setText('reportAdjFootTotal', fmtMoney(monthTotal));
+            setText('reportAdjFootTotal2', fmtMoney(monthTotal));
+
+            const byMonth = {};
+            all.forEach(r => {
+                const ym = (r.date || '').slice(0, 7);
+                if (/^\d{4}-\d{2}$/.test(ym)) byMonth[ym] = (byMonth[ym] || 0) + (Number(r.amount) || 0);
+            });
+            const listEl = document.getElementById('reportAdjMonthList');
+            if (listEl) {
+                const months = Object.keys(byMonth).sort().reverse();
+                listEl.innerHTML = months.length
+                    ? months.map(ym => `<button onclick="document.getElementById('reportBkashMonth').value='${ym}';generateBkashReport()" class="w-full flex justify-between items-center rounded-lg px-3 py-2 ${ym === month ? 'bg-pink-600/25 text-white font-bold' : 'bg-slate-800 text-slate-300'}"><span>${formatMonthBn(ym)}</span><span>৳ ${fmtMoney(byMonth[ym])}</span></button>`).join('')
+                    : '<p class="text-slate-500 text-xs">এখনো কোনো এডজাস্টমেন্ট নেই</p>';
+            }
         }
 
         function updateUI() {
@@ -2493,6 +2670,26 @@
             let tp = (ts * 0.10) - tex;
             document.getElementById('dashMedTodayProfit').innerText = tp.toFixed(2);
             document.getElementById('dashMedTodayProfit').className = tp >= 0 ? "text-2xl font-bold text-white" : "text-2xl font-bold text-pink-400";
+
+            // ATM card: this month's bKash profit + MC profit
+            const thisMonth = todayDate.slice(0, 7);
+            const adjThisMonth = (appData.bkashProfitReports || [])
+                .filter(r => (r.date || '').startsWith(thisMonth))
+                .reduce((s, r) => s + (Number(r.amount) || 0), 0);
+            const bkashMonthProfit = prof + adjThisMonth;
+            let monthSale = 0, monthExpense = 0;
+            appData.mcTransactions.forEach(t => {
+                if (!(t.date || '').startsWith(thisMonth)) return;
+                if (t.type === 'MC SALE') monthSale += Number(t.amount) || 0;
+                if (t.type === 'EXPENSE') monthExpense += Number(t.amount) || 0;
+            });
+            const mcMonthProfit = (monthSale * 0.10) - monthExpense;
+            const setAtm = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
+            setAtm('atmMonthLabel', formatMonthBn(thisMonth));
+            setAtm('atmBkashProfit', fmtMoney(bkashMonthProfit));
+            setAtm('atmMcProfit', fmtMoney(mcMonthProfit));
+            setAtm('atmTotalProfit', fmtMoney(bkashMonthProfit + mcMonthProfit));
+            setAtm('atmBkashBreakdown', `Adjustment ৳${fmtMoney(adjThisMonth)} + বাকি Profit ৳${fmtMoney(prof)}`);
 
             updateBakiCustomerList();
 
