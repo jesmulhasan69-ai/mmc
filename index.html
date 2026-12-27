@@ -88,8 +88,8 @@
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
-        .bottom-nav-btn.active-nav { color: #f472b6; }
-        .bottom-nav-btn.active-nav i { transform: translateY(-2px); }
+        .bottom-nav-btn { color: #94a3b8; } .bottom-nav-btn.active-nav { color: #ffffff; } .bottom-nav-btn.active-nav span:first-child { transform: translateY(-3px) scale(1.06); }
+        
         .mobile-bottom-bar { padding-bottom: env(safe-area-inset-bottom); }
         body { height: 100vh; height: 100dvh; }
         .quick-tile { transition: transform 0.15s ease, border-color 0.15s ease; }
@@ -100,6 +100,27 @@
         .more-sheet.open { transform: translateY(0); }
         .more-item { transition: transform 0.15s ease, border-color 0.15s ease; }
         .more-item:active { transform: scale(0.98); }
+
+        /* Unique floating footer: each option its own colour + shape */
+        .mobile-bottom-bar { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); border-radius: 30px; border: 1px solid rgba(148,163,184,.25); background: linear-gradient(135deg, rgba(15,23,42,.97), rgba(30,27,75,.97) 55%, rgba(2,6,23,.97)); box-shadow: 0 18px 45px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.12); padding-top: 10px; }
+        .bottom-nav-btn { position: relative; }
+        .bottom-nav-btn > span:first-child { transition: transform .18s ease, box-shadow .18s ease; border: 2px solid rgba(255,255,255,.35); }
+        .bottom-nav-btn:nth-child(1) > span:first-child { border-radius: 16px 16px 16px 5px; }
+        .bottom-nav-btn:nth-child(2) > span:first-child { border-radius: 50%; }
+        .bottom-nav-btn:nth-child(3) > span:first-child { width: 56px; height: 56px; border-radius: 50%; margin-top: -26px; border: 4px solid #020617; font-size: 20px; }
+        .bottom-nav-btn:nth-child(4) > span:first-child { border-radius: 5px 16px 16px 16px; }
+        .bottom-nav-btn:nth-child(5) > span:first-child { border-radius: 16px 5px 16px 16px; }
+        .bottom-nav-btn.active-nav > span:first-child { transform: translateY(-5px) scale(1.1); box-shadow: 0 10px 24px rgba(255,255,255,.28); }
+        .bottom-nav-btn:nth-child(3).active-nav > span:first-child { transform: translateY(-5px) scale(1.08); }
+        .bottom-nav-btn.active-nav::after { content: ''; position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%); width: 22px; height: 4px; border-radius: 99px; background: linear-gradient(90deg,#34d399,#f472b6,#38bdf8,#fbbf24,#a78bfa); }
+        .bottom-nav-btn:active > span:first-child { transform: scale(.92); }
+
+        /* Unique More tiles + Profit/Expense */
+        .more-sheet { background: radial-gradient(600px 300px at 15% 0%, rgba(236,72,153,.18), transparent 60%), radial-gradient(600px 300px at 90% 10%, rgba(56,189,248,.16), transparent 60%), #020617; }
+        .more-item { box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 8px 20px rgba(0,0,0,.35); }
+        #profitView .bg-gradient-to-br, #expenseView .bg-gradient-to-br { position: relative; overflow: hidden; box-shadow: 0 14px 30px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.35); }
+        #profitView .bg-gradient-to-br::after, #expenseView .bg-gradient-to-br::after { content: ''; position: absolute; width: 130px; height: 130px; border-radius: 50%; right: -45px; top: -55px; background: rgba(255,255,255,.16); }
+        #atmProfitLedgerWrap, #atmExpenseLedgerWrap { box-shadow: 0 14px 30px rgba(0,0,0,.35); }
 
         @media print {
             body * { visibility: hidden; }
@@ -394,6 +415,59 @@
             </div>
 
             <!-- DASHBOARD VIEW -->
+
+            <!-- PROFIT OPTION VIEW -->
+            <div id="profitView" class="view-section">
+                <button onclick="switchView('dashboardView')" class="mb-4 bg-slate-800 border border-slate-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm"><i class="fas fa-arrow-left mr-2"></i>পিছনে</button>
+                <h2 class="text-2xl font-bold text-white mb-5 border-b border-slate-700 pb-3"><i class="fas fa-chart-line mr-2 text-emerald-400"></i>Profit</h2>
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="bg-gradient-to-br from-pink-600 to-rose-700 rounded-2xl p-4 text-white"><p class="text-xs font-bold text-pink-100 mb-1">bKash Business Profit</p><h3 class="text-2xl font-bold">৳ <span id="profitViewBkash">0</span></h3><p class="text-[11px] text-white/70 mt-1">এই মাসের Profit Adjustment</p></div>
+                    <div class="bg-gradient-to-br from-emerald-600 to-teal-700 rounded-2xl p-4 text-white"><p class="text-xs font-bold text-emerald-100 mb-1">Medicine Business Profit</p><h3 class="text-2xl font-bold">৳ <span id="profitViewMc">0</span></h3><p class="text-[11px] text-white/70 mt-1">এই মাসের Medicine Sale-এর 10%</p></div>
+                    <div class="col-span-2 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl p-4 text-white flex items-center justify-between"><p class="text-sm font-bold">এই মাসের মোট Profit</p><h3 class="text-3xl font-bold">৳ <span id="profitViewTotal">0</span></h3></div>
+                </div>
+                            <div id="atmProfitLedgerWrap" class="bg-slate-800 border border-white/20 rounded-2xl overflow-hidden">
+                                <p class="px-3 py-2 text-[11px] font-bold text-white/85 border-b border-white/15"><i class="fas fa-book mr-1.5"></i>এই মাসের Profit Ledger (bKash + Medicine)</p>
+                                <div class="overflow-auto" style="max-height:260px">
+                                    <table class="w-full text-[11px]">
+                                        <thead class="sticky top-0 bg-indigo-950/90 text-white/70">
+                                            <tr><th class="text-left px-3 py-2 font-bold">তারিখ</th><th class="text-left px-2 py-2 font-bold">বিবরণ</th><th class="text-right px-2 py-2 font-bold">Dr</th><th class="text-right px-2 py-2 font-bold">Cr</th><th class="text-right px-3 py-2 font-bold">Balance</th></tr>
+                                        </thead>
+                                        <tbody id="atmProfitLedger"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <button onclick="openDashboardPosting('profit')" class="w-full mt-4 bg-emerald-500 hover:bg-emerald-400 text-white font-bold py-3.5 rounded-2xl shadow-lg text-sm"><i class="fas fa-plus-circle mr-1.5"></i>Add Profit</button>
+            </div>
+
+            <!-- EXPENSE OPTION VIEW -->
+            <div id="expenseView" class="view-section">
+                <button onclick="switchView('dashboardView')" class="mb-4 bg-slate-800 border border-slate-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm"><i class="fas fa-arrow-left mr-2"></i>পিছনে</button>
+                <h2 class="text-2xl font-bold text-white mb-5 border-b border-slate-700 pb-3"><i class="fas fa-receipt mr-2 text-orange-400"></i>Expense</h2>
+                <div class="bg-gradient-to-br from-orange-600 to-red-700 rounded-2xl p-4 text-white flex items-center justify-between"><div><p class="text-sm font-bold">এই মাসের মোট খরচ</p><p class="text-[11px] text-white/70">Expense entry-এর মোট</p></div><h3 class="text-3xl font-bold">৳ <span id="expenseViewTotal">0</span></h3></div>
+                            <div class="mt-4">
+                                <p class="text-[11px] font-bold text-white/85 mb-2"><i class="fas fa-calendar-check mr-1.5"></i>প্রতি মাসের খাত (chap dilei posting form khulbe)</p>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="goExpenseKhat('Tanvir Salary')" class="bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl px-3 py-2.5 text-left"><span class="block text-xs font-bold">👤 Tanvir Salary</span><span id="expenseKhat0" class="block text-[11px] text-white/70 mt-0.5">এই মাসে বাকি</span></button>
+                                    <button onclick="goExpenseKhat('Shop Electric Bill')" class="bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl px-3 py-2.5 text-left"><span class="block text-xs font-bold">💡 Shop Electric Bill</span><span id="expenseKhat1" class="block text-[11px] text-white/70 mt-0.5">এই মাসে বাকি</span></button>
+                                    <button onclick="goExpenseKhat('Home Electric Bill')" class="bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl px-3 py-2.5 text-left"><span class="block text-xs font-bold">🏠 Home Electric Bill</span><span id="expenseKhat2" class="block text-[11px] text-white/70 mt-0.5">এই মাসে বাকি</span></button>
+                                    <button onclick="goExpenseKhat('Shop Rent')" class="bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl px-3 py-2.5 text-left"><span class="block text-xs font-bold">🏪 Shop Rent</span><span id="expenseKhat3" class="block text-[11px] text-white/70 mt-0.5">এই মাসে বাকি</span></button>
+                                    <button onclick="goExpenseKhat('Wifi Bill')" class="col-span-2 bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl px-3 py-2.5 text-left"><span class="block text-xs font-bold">📶 Wifi Bill</span><span id="expenseKhat4" class="block text-[11px] text-white/70 mt-0.5">এই মাসে বাকি</span></button>
+                                </div>
+                            </div>
+                            <div id="atmExpenseLedgerWrap" class="bg-slate-800 border border-slate-700 rounded-2xl overflow-hidden mt-4">
+                                <p class="px-3 py-2 text-[11px] font-bold text-white/85 border-b border-white/15"><i class="fas fa-book mr-1.5"></i>এই মাসের Expense Ledger (bKash + Medicine)</p>
+                                <div class="overflow-auto" style="max-height:260px">
+                                    <table class="w-full text-[11px]">
+                                        <thead class="sticky top-0 bg-indigo-950/90 text-white/70">
+                                            <tr><th class="text-left px-3 py-2 font-bold">তারিখ</th><th class="text-left px-2 py-2 font-bold">বিবরণ</th><th class="text-right px-2 py-2 font-bold">Dr</th><th class="text-right px-2 py-2 font-bold">Cr</th><th class="text-right px-3 py-2 font-bold">Balance</th></tr>
+                                        </thead>
+                                        <tbody id="atmExpenseLedger"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <button onclick="openDashboardPosting('expense')" class="w-full mt-3 bg-orange-500 hover:bg-orange-400 text-white font-bold py-3.5 rounded-2xl shadow-lg text-sm"><i class="fas fa-plus-circle mr-1.5"></i>Add Expense</button>
+            </div>
+
             <div id="dashboardView" class="view-section active">
                 <h2 class="text-xl md:text-2xl font-bold text-white mb-4 md:mb-6 flex items-center"><i class="fas fa-chart-pie mr-3 text-indigo-500"></i> ড্যাশবোর্ড ওভারভিউ</h2>
 
@@ -438,56 +512,22 @@
                                 <h3 class="text-2xl md:text-3xl font-bold">৳ <span id="atmMcProfit">0</span></h3>
                                 <p class="text-[11px] text-white/70 mt-1">এই মাসের Medicine Sale-এর 10%</p>
                             </div>
-                            <div onclick="goAtmLedger('profit')" class="cursor-pointer col-span-2 bg-white/15 border border-white/25 rounded-2xl p-4 backdrop-blur-sm flex items-center justify-between gap-3">
+                            <div onclick="switchView('profitView')" class="cursor-pointer col-span-2 bg-white/15 border border-white/25 rounded-2xl p-4 backdrop-blur-sm flex items-center justify-between gap-3">
                                 <div>
                                     <p class="text-amber-100 text-xs font-bold mb-1"><i class="fas fa-coins mr-1"></i>এই মাসের মোট Profit</p>
-                                    <p class="text-[11px] text-white/70">bKash Profit + Medicine Profit • chap dile Profit hisab</p>
+                                    <p class="text-[11px] text-white/70">bKash Profit + Medicine Profit • chap dile Profit option</p>
                                 </div>
                                 <h3 class="text-2xl md:text-3xl font-bold text-amber-300 whitespace-nowrap">৳ <span id="atmTotalProfit">0</span></h3>
                             </div>
-                            <div id="atmProfitLedgerWrap" class="col-span-2 bg-black/25 border border-white/20 rounded-2xl overflow-hidden">
-                                <p class="px-3 py-2 text-[11px] font-bold text-white/85 border-b border-white/15"><i class="fas fa-book mr-1.5"></i>এই মাসের Profit Ledger (bKash + Medicine)</p>
-                                <div class="overflow-auto" style="max-height:260px">
-                                    <table class="w-full text-[11px]">
-                                        <thead class="sticky top-0 bg-indigo-950/90 text-white/70">
-                                            <tr><th class="text-left px-3 py-2 font-bold">তারিখ</th><th class="text-left px-2 py-2 font-bold">বিবরণ</th><th class="text-right px-2 py-2 font-bold">Dr</th><th class="text-right px-2 py-2 font-bold">Cr</th><th class="text-right px-3 py-2 font-bold">Balance</th></tr>
-                                        </thead>
-                                        <tbody id="atmProfitLedger"></tbody>
-                                    </table>
-                                </div>
-                            </div>
-                            <button onclick="openDashboardPosting('profit')" class="col-span-2 bg-emerald-500 hover:bg-emerald-400 text-white font-bold py-3.5 rounded-2xl shadow-lg text-sm"><i class="fas fa-plus-circle mr-1.5"></i>Add Profit</button>
                         </div>
                         <div id="atmExpensePanel" class="hidden mt-4">
-                            <div onclick="goAtmLedger('expense')" class="cursor-pointer bg-white/15 border border-white/25 rounded-2xl p-4 backdrop-blur-sm flex items-center justify-between gap-3">
+                            <div onclick="switchView('expenseView')" class="cursor-pointer bg-white/15 border border-white/25 rounded-2xl p-4 backdrop-blur-sm flex items-center justify-between gap-3">
                                 <div>
                                     <p class="text-orange-100 text-xs font-bold mb-1"><i class="fas fa-receipt mr-1"></i>এই মাসের মোট খরচ</p>
-                                    <p class="text-[11px] text-white/70">Expense entry-এর মোট • chap dile Expense hisab</p>
+                                    <p class="text-[11px] text-white/70">Expense entry-এর মোট • chap dile Expense option</p>
                                 </div>
                                 <h3 class="text-2xl md:text-3xl font-bold text-orange-300 whitespace-nowrap">৳ <span id="atmTotalExpense">0</span></h3>
                             </div>
-                            <div class="mt-3">
-                                <p class="text-[11px] font-bold text-white/85 mb-2"><i class="fas fa-calendar-check mr-1.5"></i>প্রতি মাসের খাত (chap dilei posting form khulbe)</p>
-                                <div class="grid grid-cols-2 gap-2">
-                                    <button onclick="goExpenseKhat('Tanvir Salary')" class="bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl px-3 py-2.5 text-left"><span class="block text-xs font-bold">👤 Tanvir Salary</span><span id="expenseKhat0" class="block text-[11px] text-white/70 mt-0.5">এই মাসে বাকি</span></button>
-                                    <button onclick="goExpenseKhat('Shop Electric Bill')" class="bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl px-3 py-2.5 text-left"><span class="block text-xs font-bold">💡 Shop Electric Bill</span><span id="expenseKhat1" class="block text-[11px] text-white/70 mt-0.5">এই মাসে বাকি</span></button>
-                                    <button onclick="goExpenseKhat('Home Electric Bill')" class="bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl px-3 py-2.5 text-left"><span class="block text-xs font-bold">🏠 Home Electric Bill</span><span id="expenseKhat2" class="block text-[11px] text-white/70 mt-0.5">এই মাসে বাকি</span></button>
-                                    <button onclick="goExpenseKhat('Shop Rent')" class="bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl px-3 py-2.5 text-left"><span class="block text-xs font-bold">🏪 Shop Rent</span><span id="expenseKhat3" class="block text-[11px] text-white/70 mt-0.5">এই মাসে বাকি</span></button>
-                                    <button onclick="goExpenseKhat('Wifi Bill')" class="col-span-2 bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl px-3 py-2.5 text-left"><span class="block text-xs font-bold">📶 Wifi Bill</span><span id="expenseKhat4" class="block text-[11px] text-white/70 mt-0.5">এই মাসে বাকি</span></button>
-                                </div>
-                            </div>
-                            <div id="atmExpenseLedgerWrap" class="bg-black/25 border border-white/20 rounded-2xl overflow-hidden mt-3">
-                                <p class="px-3 py-2 text-[11px] font-bold text-white/85 border-b border-white/15"><i class="fas fa-book mr-1.5"></i>এই মাসের Expense Ledger (bKash + Medicine)</p>
-                                <div class="overflow-auto" style="max-height:260px">
-                                    <table class="w-full text-[11px]">
-                                        <thead class="sticky top-0 bg-indigo-950/90 text-white/70">
-                                            <tr><th class="text-left px-3 py-2 font-bold">তারিখ</th><th class="text-left px-2 py-2 font-bold">বিবরণ</th><th class="text-right px-2 py-2 font-bold">Dr</th><th class="text-right px-2 py-2 font-bold">Cr</th><th class="text-right px-3 py-2 font-bold">Balance</th></tr>
-                                        </thead>
-                                        <tbody id="atmExpenseLedger"></tbody>
-                                    </table>
-                                </div>
-                            </div>
-                            <button onclick="openDashboardPosting('expense')" class="w-full mt-3 bg-orange-500 hover:bg-orange-400 text-white font-bold py-3.5 rounded-2xl shadow-lg text-sm"><i class="fas fa-plus-circle mr-1.5"></i>Add Expense</button>
                         </div>
                         <div class="flex items-end justify-between mt-5 pt-4 border-t border-white/25">
                             <div>
@@ -1187,11 +1227,13 @@
                     <button onclick="closeMoreMenu()" class="text-slate-400 hover:text-white p-2"><i class="fas fa-times text-lg"></i></button>
                 </div>
 
-                <div class="grid grid-cols-4 gap-3 mb-5">
+                <div class="grid grid-cols-3 gap-3 mb-5">
                     <button onclick="switchView('reportView')" class="more-item bg-slate-900 border border-slate-800 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200"><span class="w-10 h-10 rounded-full bg-yellow-500/15 text-yellow-400 flex items-center justify-center text-lg"><i class="fas fa-file-invoice"></i></span>রিপোর্ট</button>
                     <button onclick="switchView('medicineShortListView')" class="more-item bg-slate-900 border border-slate-800 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200"><span class="w-10 h-10 rounded-full bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-lg"><i class="fas fa-list-ol"></i></span>শর্ট লিস্ট</button>
                     <button onclick="switchView('settingsView')" class="more-item bg-slate-900 border border-slate-800 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200"><span class="w-10 h-10 rounded-full bg-slate-500/15 text-slate-300 flex items-center justify-center text-lg"><i class="fas fa-cog"></i></span>সেটিংস</button>
                     <button onclick="closeMoreMenu(); forceManualSync();" class="more-item bg-slate-900 border border-slate-800 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200"><span class="w-10 h-10 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg"><i class="fas fa-sync-alt"></i></span>সিংক</button>
+                    <button onclick="switchView('profitView')" class="more-item bg-gradient-to-br from-emerald-500 to-teal-700 border border-emerald-300/40 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200"><span class="w-10 h-10 rounded-full bg-white/20 text-white flex items-center justify-center text-lg"><i class="fas fa-chart-line"></i></span>Profit</button>
+                    <button onclick="switchView('expenseView')" class="more-item bg-gradient-to-br from-orange-500 to-red-700 border border-orange-300/40 rounded-2xl py-3 px-1 flex flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-200"><span class="w-10 h-10 rounded-full bg-white/20 text-white flex items-center justify-center text-lg"><i class="fas fa-receipt"></i></span>Expense</button>
                 </div>
 
                 <h4 class="text-sm font-bold text-pink-400 mb-3">bKash Business</h4>
@@ -1215,24 +1257,24 @@
 
         <!-- Mobile Bottom App Bar -->
         <div class="mobile-bottom-bar md:hidden fixed bottom-0 left-0 right-0 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 flex justify-around items-center py-2 px-1 z-30 no-print shadow-2xl">
-            <button onclick="switchView('dashboardView')" data-nav="dashboardView" class="bottom-nav-btn active-nav flex flex-col items-center justify-center text-slate-400 hover:text-pink-400 py-1 px-2 text-[11px] font-medium transition">
-                <i class="fas fa-home text-lg mb-0.5 transition-transform"></i>
+            <button onclick="switchView('dashboardView')" data-nav="dashboardView" class="bottom-nav-btn active-nav flex flex-col items-center justify-center py-1 px-1 text-[11px] font-bold transition">
+                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-green-600 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 mb-1"><i class="fas fa-home text-lg"></i></span>
                 <span>হোম</span>
             </button>
-            <button onclick="switchView('bkashTransactionView')" data-nav="bkashTransactionView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-pink-400 py-1 px-2 text-[11px] font-medium transition">
-                <i class="fas fa-wallet text-lg mb-0.5 transition-transform"></i>
+            <button onclick="switchView('bkashTransactionView')" data-nav="bkashTransactionView" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-1 text-[11px] font-bold transition">
+                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center shadow-lg shadow-pink-500/30 mb-1"><i class="fas fa-wallet text-lg"></i></span>
                 <span>বিকাশ</span>
             </button>
-            <button onclick="switchView('medicineCashBookView')" data-nav="medicineCashBookView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-pink-400 py-1 px-2 text-[11px] font-medium transition">
-                <i class="fas fa-pills text-lg mb-0.5 transition-transform"></i>
+            <button onclick="switchView('medicineCashBookView')" data-nav="medicineCashBookView" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-1 text-[11px] font-bold transition">
+                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center shadow-lg shadow-sky-500/30 mb-1"><i class="fas fa-pills text-lg"></i></span>
                 <span>মেডিসিন</span>
             </button>
-            <button onclick="switchView('bakiKhataView')" data-nav="bakiKhataView" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-pink-400 py-1 px-2 text-[11px] font-medium transition">
-                <i class="fas fa-book-open text-lg mb-0.5 transition-transform"></i>
+            <button onclick="switchView('bakiKhataView')" data-nav="bakiKhataView" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-1 text-[11px] font-bold transition">
+                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 text-white flex items-center justify-center shadow-lg shadow-amber-500/30 mb-1"><i class="fas fa-book-open text-lg"></i></span>
                 <span>ট্যালি</span>
             </button>
-            <button onclick="openMoreMenu()" data-nav="more" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-400 hover:text-pink-400 py-1 px-2 text-[11px] font-medium transition">
-                <i class="fas fa-ellipsis-h text-lg mb-0.5 transition-transform"></i>
+            <button onclick="openMoreMenu()" data-nav="more" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-1 text-[11px] font-bold transition">
+                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-700 text-white flex items-center justify-center shadow-lg shadow-violet-500/30 mb-1"><i class="fas fa-ellipsis-h text-lg"></i></span>
                 <span>আরও</span>
             </button>
         </div>
@@ -1708,7 +1750,7 @@
             closeMoreMenu();
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
             document.getElementById(vid).classList.add('active');
-            const navMap = { bkashCapitalView: 'bkashTransactionView', bkashSimView: 'bkashTransactionView', bkashARView: 'bkashTransactionView', bkashCashView: 'bkashTransactionView', bkashBankView: 'bkashTransactionView', outOfInvestmentView: 'bkashTransactionView', medicineShortListView: 'medicineCashBookView', reportView: 'more', settingsView: 'more' };
+            const navMap = { bkashCapitalView: 'bkashTransactionView', bkashSimView: 'bkashTransactionView', bkashARView: 'bkashTransactionView', bkashCashView: 'bkashTransactionView', bkashBankView: 'bkashTransactionView', outOfInvestmentView: 'bkashTransactionView', medicineShortListView: 'medicineCashBookView', reportView: 'more', settingsView: 'more', profitView: 'more', expenseView: 'more' };
             const activeNav = navMap[vid] || vid;
             document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
                 if (btn.getAttribute('data-nav') === activeNav) btn.classList.add('active-nav');
@@ -2740,11 +2782,7 @@
         }
 
         // Total Profit / Total Expense click goes to that hisab (ledger)
-        function goAtmLedger(tab) {
-            switchAtmTab(tab);
-            const wrap = document.getElementById(tab === 'expense' ? 'atmExpenseLedgerWrap' : 'atmProfitLedgerWrap');
-            if (wrap) setTimeout(() => wrap.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
-        }
+        function goAtmLedger(tab) { switchView(tab === 'expense' ? 'expenseView' : 'profitView'); }
 
         // ATM card: separate Profit / Expense options
         function switchAtmTab(tab) {
@@ -2883,6 +2921,10 @@
             setAtm('atmMcProfit', fmtMoney(mcMonthProfit));
             setAtm('atmTotalProfit', fmtMoney(totalMonthProfit));
             setAtm('atmTotalExpense', fmtMoney(monthExpense));
+            setAtm('profitViewBkash', fmtMoney(monthAdjustment));
+            setAtm('profitViewMc', fmtMoney(mcProfit));
+            setAtm('profitViewTotal', fmtMoney(totalMonthProfit));
+            setAtm('expenseViewTotal', fmtMoney(monthExpense));
             // Monthly fixed khaat status: posted this month or still due
             ['Tanvir Salary', 'Shop Electric Bill', 'Home Electric Bill', 'Shop Rent', 'Wifi Bill'].forEach((name, i) => {
                 const paid = appData.mcTransactions
