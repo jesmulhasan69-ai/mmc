@@ -1297,10 +1297,10 @@
         function localToday() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' }); }
         let today = localToday();
         let appKey = '';
-        try { appKey = sessionStorage.getItem('mmcAppKey') || ''; } catch (e) {}
+        try { appKey = sessionStorage.getItem('mmcAppKey') || localStorage.getItem('mmcAppKey') || ''; } catch (e) {}
         function clearAppKey() {
             appKey = '';
-            try { sessionStorage.removeItem('mmcAppKey'); } catch (e) {}
+            try { sessionStorage.removeItem('mmcAppKey'); localStorage.removeItem('mmcAppKey'); } catch (e) {}
         }
         function getAppKey(allowPrompt = false) {
             return appKey;
@@ -1342,7 +1342,7 @@
                 return false;
             }
             appKey = value;
-            try { sessionStorage.setItem('mmcAppKey', appKey); } catch (e) {}
+            try { sessionStorage.setItem('mmcAppKey', appKey); localStorage.setItem('mmcAppKey', appKey); } catch (e) {}
             loadInitialData();
             return false;
         }
