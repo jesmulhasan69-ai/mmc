@@ -47,7 +47,7 @@
             const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
             const manifestEl = document.createElement('link');
             manifestEl.rel = 'manifest';
-            manifestEl.href = URL.createObjectURL(manifestBlob);
+            manifestEl.href = (URL.createObjectURL ? URL.createObjectURL(manifestBlob) : '');
             document.head.appendChild(manifestEl);
         })();
     </script>
@@ -1382,8 +1382,9 @@
 
         function normalizeSheetData(raw) {
             const src = unwrapSheetResponse(raw) || {};
-            const ledger = arr => Array.isArray(arr) ? arr.map(i => ({ ...i, transactions: Array.isArray(i.transactions) ? i.transactions : [] })) : [];
-            const simple = arr => Array.isArray(arr) ? arr.map(i => ({ ...i, amount: Number(i.amount) || 0, isEditing: false })) : [];
+            const objs = arr => Array.isArray(arr) ? arr.filter(i => i && typeof i === 'object') : [];
+            const ledger = arr => objs(arr).map(i => ({ ...i, transactions: objs(i.transactions) }));
+            const simple = arr => objs(arr).map(i => ({ ...i, amount: Number(i.amount) || 0, isEditing: false }));
             return {
                 lastUpdated: Number(src.lastUpdated) || 0,
                 admins: Array.isArray(src.admins) ? src.admins : [],
@@ -1394,11 +1395,11 @@
                 sim: simple(src.sim),
                 cash: simple(src.cash),
                 bank: simple(src.bank),
-                baki: Array.isArray(src.baki) ? src.baki.map(c => ({ ...c, mobile: c.mobile || '', address: c.address || '', transactions: Array.isArray(c.transactions) ? c.transactions : [] })) : [],
-                mcTransactions: Array.isArray(src.mcTransactions) ? src.mcTransactions : [],
-                shortList: Array.isArray(src.shortList) ? src.shortList : [],
-                bkashExpense: Array.isArray(src.bkashExpense) ? src.bkashExpense : [],
-                bkashProfitReports: Array.isArray(src.bkashProfitReports) ? src.bkashProfitReports : []
+                baki: objs(src.baki).map(c => ({ ...c, mobile: c.mobile || '', address: c.address || '', transactions: objs(c.transactions) })),
+                mcTransactions: objs(src.mcTransactions),
+                shortList: objs(src.shortList),
+                bkashExpense: objs(src.bkashExpense),
+                bkashProfitReports: objs(src.bkashProfitReports)
             };
         }
 
@@ -1531,9 +1532,10 @@
             try {
                 const parsed = JSON.parse(text);
                 handleUnauthorized(parsed);
+                if (parsed && parsed.status === 'error') throw new Error('Server error: ' + (parsed.message || 'unknown'));
                 return parsed;
             } catch (e) {
-                if (e && e.message === 'Unauthorized') throw e;
+                if (e && (e.message === 'Unauthorized' || String(e.message).startsWith('Server error:'))) throw e;
                 throw new Error('Invalid Google Sheet response');
             }
         }
@@ -1683,7 +1685,7 @@
                     document.getElementById('loaderTitle').classList.remove('hidden');
                     document.getElementById('loaderText').classList.remove('hidden');
                     document.getElementById('loaderTitle').innerText = 'ডাটা লোড হয়নি';
-                    document.getElementById('loaderText').innerText = 'Google Sheet থেকে ডাটা আনা যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।';
+                    document.getElementById('loaderText').innerText = 'Google Sheet থেকে ডাটা আনা যায়নি। Error: ' + (err && err.message ? err.message : err);
                     document.getElementById('loaderRetryBtn').classList.remove('hidden');
                 }
             }
@@ -2921,8 +2923,8 @@
             setAtm('atmMcProfit', fmtMoney(mcMonthProfit));
             setAtm('atmTotalProfit', fmtMoney(totalMonthProfit));
             setAtm('atmTotalExpense', fmtMoney(monthExpense));
-            setAtm('profitViewBkash', fmtMoney(monthAdjustment));
-            setAtm('profitViewMc', fmtMoney(mcProfit));
+            setAtm('profitViewBkash', fmtMoney(bkashMonthProfit));
+            setAtm('profitViewMc', fmtMoney(mcMonthProfit));
             setAtm('profitViewTotal', fmtMoney(totalMonthProfit));
             setAtm('expenseViewTotal', fmtMoney(monthExpense));
             // Monthly fixed khaat status: posted this month or still due
